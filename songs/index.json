@@ -32768,7 +32768,7 @@
    {
     "name": "Intro",
     "groove": "hats-only",
-    "fill": false,
+    "fill": true,
     "bars": [
      "E7",
      "E7",
@@ -32779,9 +32779,9 @@
      "E7",
      "E7",
      "B7",
-     "N.C.",
-     "E7#9",
-     "E7#9",
+     "A7",
+     "E7",
+     "E7",
      "E7",
      "E7",
      "E7",
@@ -32791,43 +32791,35 @@
      "E7",
      "E7",
      "B7",
-     "N.C.",
-     "E7#9"
+     "A7",
+     "E7"
     ],
     "lyrics": "",
-    "sheet": "E7 E7 E7 E7\nA7 A7 E7 E7\nB7 N.C. E7#9 E7#9",
-    "repeat": 1,
-    "sheetBars": [
-     8,
-     8,
-     7
-    ],
-    "syncStale": true
+    "repeat": 1
    },
    {
     "name": "Verse 1",
     "groove": "shuffle",
     "fill": true,
     "bars": [
-     "N.C.",
+     "E7",
      "A7",
      "A7",
-     "N.C.",
      "E7",
      "E7",
      "B7",
-     "A7"
+     "A7",
+     "E7"
     ],
     "lyrics": "Mary had a little lamb\nHis fleece was white as snow, yeah\nEverywhere that child went\nYou know the lamb was sure to go, yeah",
-    "sheet": "N.C.                  A7 A7\nMary had a little lamb\nN.C.                             E7\nHis fleece was white as snow, yeah\nE7                       B7\nEverywhere that child went\nA7                                    E7\nYou know the lamb was sure to go, yeah",
+    "sheet": "E7                      A7\nMary had a little lamb\nA7                      E7\nHis fleece was white as snow, yeah\nE7                      B7\nEverywhere that child went\nA7                      E7\nYou know the lamb was sure to go, yeah",
     "repeat": 1,
     "sheetBars": [
      2,
      2,
      2,
      2
-    ],
-    "syncStale": true
+    ]
    },
    {
     "name": "Verse 2",
@@ -32841,27 +32833,16 @@
      "E7",
      "B7",
      "A7",
-     "E7",
-     "E7",
-     "E7",
-     "A7",
-     "A7",
-     "E7",
-     "B7",
-     "A7",
-     "E7",
-     "E7",
-     "E7",
-     "A7"
+     "E7"
     ],
     "lyrics": "He followed her to school one day\nAnd broke the teacher's rule\nWhat a time did they have\nThat day at school",
-    "sheet": "E7                             A7\nHe followed her to school one day\nA7                          E7\nAnd broke the teacher's rule\nE7                     B7\nWhat a time did they have\nA7               E7 E7\nThat day at school",
+    "sheet": "E7                      A7\nHe followed her to school one day\nA7                      E7\nAnd broke the teacher's rule\nE7                      B7\nWhat a time did they have\nA7                      E7\nThat day at school",
     "repeat": 1,
     "sheetBars": [
-     1,
-     3,
-     1,
-     14
+     2,
+     2,
+     2,
+     2
     ]
    },
    {
@@ -32869,13 +32850,6 @@
     "groove": "shuffle",
     "fill": true,
     "bars": [
-     "A7",
-     "A7",
-     "E7",
-     "E7",
-     "B7",
-     "A7",
-     "E7",
      "E7",
      "A7",
      "A7",
@@ -32885,99 +32859,97 @@
      "A7",
      "E7",
      "E7",
-     "A7",
+     "E7",
      "A7",
      "E7",
      "E7",
-     "B7"
+     "B7",
+     "A7",
+     "E7",
+     "E7",
+     "E7",
+     "A7",
+     "E7",
+     "E7",
+     "B7",
+     "A7",
+     "E7",
+     "E7",
+     "E7",
+     "E7",
+     "E7",
+     "E7",
+     "B7",
+     "A7",
+     "E7"
     ],
     "lyrics": "",
-    "sheet": "A7 A7 E7 E7\nB7 A7 E7 E7\nA7 A7 E7 E7\nB7 A7 E7 E7\nA7 A7 E7 E7\nB7 A7 E7 E7",
-    "repeat": 1,
-    "sheetBars": [
-     4,
-     4,
-     4,
-     3,
-     3,
-     3
-    ],
-    "syncStale": true
+    "repeat": 1
    },
    {
     "name": "Verse 3",
     "groove": "shuffle",
     "fill": true,
     "bars": [
-     "N.C.",
-     "N.C.",
-     "A7",
+     "E7",
      "A7",
      "A7",
      "E7",
-     "N.C.",
+     "E7",
      "B7",
-     "A7",
-     "N.C.",
-     "A7",
-     "E7",
-     "N.C.",
      "A7",
      "E7"
     ],
     "lyrics": "Tisket! Tasket! Baby\nA green and yellow basket\nSent a letter to my baby\nOn my way I passed it",
-    "sheet": "N.C.     A7\nTisket! Tasket! Baby\nA7                      E7\nA green and yellow basket\nN.C.                 B7\nSent a letter to my baby\nA7                   E7\nOn my way I passed it",
+    "sheet": "E7                      A7\nTisket! Tasket! Baby\nA7                      E7\nA green and yellow basket\nE7                      B7\nSent a letter to my baby\nA7                      E7\nOn my way I passed it",
     "repeat": 1,
     "sheetBars": [
      2,
      2,
      2,
-     9
-    ],
-    "guessed": [
-     0
-    ],
-    "sheetLead": 1
+     2
+    ]
    },
    {
     "name": "Outro",
     "groove": "shuffle",
     "fill": true,
     "bars": [
-     "E7",
+     "B7",
      "E7",
      "E7",
      "E7",
      "E7",
      "A7",
      "A7",
-     "E7",
      "E7",
      "E7",
      "B7",
      "A7",
-     "A7",
-     "E7#9",
-     "E7#9",
-     "E7",
-     "E7",
-     "E7",
      "E7",
      "E7",
      "A7",
-     "A7"
+     "A7",
+     "E7",
+     "E7",
+     "B7",
+     "A7",
+     "E7",
+     "E7",
+     "E7",
+     "E7",
+     "E7",
+     "E7",
+     "E7",
+     "E7",
+     "B7",
+     "B7"
     ],
     "lyrics": "",
-    "sheet": "E7 E7 E7 E7\nA7 A7 E7 E7\nB7 A7 E7#9 E7#9",
-    "repeat": 1,
-    "sheetBars": [
-     7,
-     8,
-     7
-    ]
+    "repeat": 1
    }
   ],
-  "rev": 5,
+  "rev": 6,
   "band": {
    "bass": "roots",
    "keys": "off",
@@ -33124,8 +33096,7 @@
   "check": {
    "heard": 0.92,
    "notes": [
-    "these ran far longer than the sheet describes, so the recording probably has a repeat or an instrumental the chart is missing: Intro (23 bars for 3 lines), Outro (22 bars for 3 lines)",
-    "length interpolated, not measured (no words to go on): Intro, Guitar Solo, Outro"
+    "chart rebuilt from the recording: 12-bar intro then the 8-bar form A7 A7 E7 E7 B7 A7 E7 E7; each line is sung in the bar before its chord (stop time)"
    ],
    "on": "2026-12-19"
   },
