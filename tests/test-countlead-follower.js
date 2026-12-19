@@ -1,9 +1,9 @@
 // The iPad counts with the room: when the host skips a silent beat after the count, the follower's
 // count ends when the host's sticks end, and it picks up on beat 2 of bar 1 with the record.
-const { chromium } = require('playwright');
+const { chromium, SD_BROWSER } = require('./harness');
 const F = (b, m) => { console.log((b ? 'PASS  ' : 'FAIL  ') + m); if (!b) process.exitCode = 1; };
 (async () => {
-  const br = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
+  const br = await chromium.launch({ ...SD_BROWSER, args: ['--autoplay-policy=no-user-gesture-required'] });
   const host = await br.newPage(), fol = await br.newPage();
   for (const pg of [host, fol]) { pg.on('pageerror', e => console.log('PAGEERROR ' + e.message)); await pg.goto('http://localhost:8099/?t=' + Date.now()); }
   await host.waitForTimeout(1500);

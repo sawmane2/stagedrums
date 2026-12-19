@@ -35,7 +35,7 @@ code { background: var(--panel2); padding: 1px 5px; border-radius: 4px; }
 .role { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 
 body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
-.layout { display: grid; grid-template-columns: 260px 1fr; flex: 1; min-height: 0; }
+.layout { display: grid; grid-template-columns: 250px 310px 1fr; flex: 1; min-height: 0; }
 /* The sidebar itself no longer scrolls as one long column: the song list used to carry the mixer,
    the pedal settings and everything else along with it, so hunting for a song scrolled the controls
    off the screen and vice versa. Now the list gets the space that is left and scrolls inside it,
@@ -43,7 +43,7 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
 .sidebar { background: var(--panel); border-right: 1px solid var(--line); padding: 12px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 #paneSongs { display: flex; flex-direction: column; min-height: 120px; flex: 1 1 auto; gap: 8px; }
 #paneSongs .songlist { flex: 1 1 auto; min-height: 60px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
-.sidebar-rest { flex: 0 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 10px; }
+.sidebar-rest { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 10px; }
 .sidebar-rest > *, .sidebar-rest .mix, .sidebar-rest .midi, .sidebar-rest .pedal, .sidebar-rest .stems { min-width: 0; max-width: 100%; }
 .sidebar > *, .sidebar .mix, .sidebar .midi, .sidebar .pedal, .sidebar .stems { min-width: 0; max-width: 100%; }
 .sidebar select, .sidebar input[type=range], .sidebar input[type=number], .sidebar code { max-width: 100%; }
@@ -105,14 +105,15 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .sidebar { max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  .layout { grid-template-rows: auto auto 1fr; }
+  .sidebar { max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--line); }
   #paneSongs { flex: 1 1 40%; }
   .now-chord { font-size: 3rem; }
   .bars { grid-template-columns: repeat(4, 1fr); }
   .bar { font-size: 1.25rem; min-height: 54px; }
 }
 body.perform .sidebar { display: none; }
-body.perform .layout { grid-template-columns: 1fr; }
+body.perform .layout { grid-template-columns: 1fr; grid-template-rows: 1fr; }
 
 .midi { display: flex; flex-direction: column; gap: 6px; }
 .midi select { width: 100%; }
@@ -401,3 +402,8 @@ dialog:has(> .wavedlg) { width: min(1400px, 97vw); }
 canvas.wvover { width: 100%; height: 44px; display: block; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; touch-action: none; }
 canvas.wvmain { width: 100%; height: 240px; display: block; margin-top: 6px; border: 1px solid var(--line); border-radius: 6px; cursor: crosshair; touch-action: none; }
 #wvInfo { min-height: 1.2em; font-variant-numeric: tabular-nums; }
+
+/* two full-height columns: songs, then the stem mixer and the rest of the backing settings */
+.songcol #paneSongs { flex: 1 1 auto; min-height: 0; }
+.mixcol { padding-top: 6px; }
+.mixcol .stems { margin-top: 6px; }

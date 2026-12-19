@@ -1,8 +1,8 @@
 /* Drive changes the sound, not the volume: at any mic level, the drive's output is as loud as its input.
    Before 0.55.2 the make-up gain was fixed for a -12 dBFS sine, so a real mic (quieter) came out 6-10 dB hotter. */
-const { chromium } = require('playwright');
+const { chromium, SD_BROWSER } = require('./harness');
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--autoplay-policy=no-user-gesture-required'] })
+  const browser = await chromium.launch({ ...SD_BROWSER, args: ['--autoplay-policy=no-user-gesture-required'] })
     .catch(() => chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }));
   const page = await browser.newPage(); const errs = [];
   page.on('pageerror', e => errs.push(e.message));

@@ -11,7 +11,7 @@
   // replaces the song object wholesale, and anything kept in there — faders, mutes, effects, the
   // key, the fade — went with it. Sections are keyed by name so re-cutting an arrangement doesn't
   // scramble them. Nothing here is ever written by an update.
-  const MIX_KEYS = ['mix', 'mute', 'fx', 'key', 'fade', 'splitDrums', 'offset', 'standard', 'edit'];   // edit = waveform editor's trim/cuts
+  const MIX_KEYS = ['mix', 'mute', 'fx', 'key', 'fade', 'splitDrums', 'offset', 'standard', 'edit', 'bar1'];   // edit = waveform editor's trim/cuts; bar1 = bar 1 dragged there
   let mixStore = {};
   try { mixStore = JSON.parse(localStorage.getItem(LS_MIX) || '{}') || {}; } catch { mixStore = {}; }
   function saveMix() {
@@ -151,6 +151,7 @@
       const keys = Object.keys(audioFiles(s.audio));
       for (const k of MIX_KEYS) if (e[k] != null) s.audio[k] = JSON.parse(JSON.stringify((k === 'mix' || k === 'mute') ? carryLevels(e[k], keys) : e[k]));
       if (e.sections) for (const sec of s.sections) if (e.sections[sec.name]) sec.stems = JSON.parse(JSON.stringify(carryLevels(e.sections[sec.name], keys)));
+      applyBar1(s.audio);
     }
     if (e.vox) s.vox = JSON.parse(JSON.stringify(e.vox));
     if (e.voxSections) for (const sec of s.sections) if (Object.prototype.hasOwnProperty.call(e.voxSections, sec.name)) sec.vox = e.voxSections[sec.name] ? JSON.parse(JSON.stringify(e.voxSections[sec.name])) : null;
@@ -557,6 +558,30 @@
       (editMap.cutBars ? ` · ${editMap.cutBars} bar${editMap.cutBars === 1 ? '' : 's'} left out${cuts ? ` in ${cuts} cut${cuts === 1 ? '' : 's'}` : ''}` : '') + ` · plays ${clock(songSeconds(song))}`;
   }
   /** Called by the editor with a new edit list (or null): save it, re-map it, redraw the chart, tell the iPad. */
+  /**
+   * Bar 1 moved by hand in the waveform editor: `audio.bar1 = { t, was }`, recording seconds. Only bar 1's line
+   * moves — every later bar line stays where it was measured — so it is for putting the count-in's "1" on the
+   * song's real downbeat, not for re-gridding. Kept with your mix, outside the song, so an update doesn't lose
+   * it; if an update re-measures bar 1 itself (`was` no longer matches), the update wins and this is dropped.
+   */
+  function applyBar1(a) {
+    const b = a && a.bar1, bt = a && a.barTimes;
+    if (!b || !bt || bt.length < 3) return;
+    if (Math.abs(bt[0] - b.t) < 1e-4) return;
+    if (Math.abs(bt[0] - b.was) > 0.02 || !(b.t >= 0 && b.t < bt[1] - 0.2)) { delete a.bar1; return; }
+    a.barTimes = bt.slice(); a.barTimes[0] = b.t;
+  }
+  function setBar1(t) {
+    if (!song || !song.audio || !song.audio.barTimes) return;
+    const a = song.audio, was = a.bar1 ? a.bar1.was : a.barTimes[0];
+    a.barTimes = a.barTimes.slice();
+    if (t == null || Math.abs(t - was) < 0.002) { a.barTimes[0] = was; delete a.bar1; }
+    else { t = Math.max(0, Math.min(a.barTimes[1] - 0.2, +t)); a.bar1 = { t: +t.toFixed(3), was }; a.barTimes[0] = a.bar1.t; }
+    transport.stop(true); setPlayUI();
+    applyEditMap(); persistSongs(); broadcastSong();
+    renderChart(); renderPads(); updateNow(transport._pausedPos || 0, true);
+    applyBacking();   // the transport takes its bar grid when the recording is attached
+  }
   function setSongEdit(edit) {
     if (!song || !song.audio) return;
     const e = SD.Edit.normalize(edit);
@@ -2230,6 +2255,7 @@
     out: () => transport.out || ctx.destination,
     tempo: () => (song && song.audio && song.audio.tempo && song.audio.tempo.ratio) || 1,
     setEdit: setSongEdit,
+    setBar1,
     playFrom: bar => { if (role === 'follower' || !tl) return; transport.stop(true); const ci = transport.countIn; transport.countIn = false; transport.start(bar); transport.countIn = ci; setPlayUI(); },
     stop: () => { if (transport.playing) { transport.stop(); setPlayUI(); } },
   });

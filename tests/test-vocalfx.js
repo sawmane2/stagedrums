@@ -1,9 +1,9 @@
 // The song puts an effect on the singer, not on the recording: it must follow the chart section by
 // section, never touch the mic until the switch is on, and scale with one amount knob.
-const { chromium } = require('playwright');
+const { chromium, SD_BROWSER } = require('./harness');
 const F = (b, m) => console.log((b ? 'PASS  ' : 'FAIL  ') + m);
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] })
+  const browser = await chromium.launch({ ...SD_BROWSER, args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] })
     .catch(() => chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] }));
   const page = await browser.newPage();
   page.on('pageerror', e => console.log('PAGEERROR: ' + e.message));

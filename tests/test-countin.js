@@ -1,10 +1,10 @@
 // A count-in is a tempo reference: the gap from the last click to the downbeat must be one more beat
 // of the same pulse. If the count is at a different tempo from the song, the band appears to come in
 // late no matter how well the recording is aligned.
-const { chromium } = require('playwright');
+const { chromium, SD_BROWSER } = require('./harness');
 const F = (b, m) => console.log((b ? 'PASS  ' : 'FAIL  ') + m);
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
+  const b = await chromium.launch({ ...SD_BROWSER, args: ['--autoplay-policy=no-user-gesture-required'] });
   const p = await b.newPage();
   p.on('pageerror', e => console.log('PAGEERROR ' + e.message));
   await p.goto('http://localhost:8099/?t=' + Date.now()); await p.waitForTimeout(1800);

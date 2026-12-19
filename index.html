@@ -47,7 +47,7 @@
 </header>
 
 <main class="layout">
-  <aside class="sidebar">
+  <aside class="sidebar songcol">
     <div id="paneSongs">
       <div class="sidebar-head">
         <h2>Songs</h2>
@@ -56,13 +56,15 @@
       <input id="songSearch" class="search" placeholder="Search songs…">
       <ul id="songList" class="songlist"></ul>
     </div>
-    <div class="sidebar-rest">
     <div class="sidebar-foot">
       <button id="btnLyrics" class="small">Paste lyrics</button>
       <button id="btnEdit" class="small">Edit song JSON</button>
       <button id="btnExport" class="small">Export</button>
       <button id="btnDelete" class="small danger">Delete</button>
     </div>
+  </aside>
+  <aside class="sidebar mixcol">
+    <div class="sidebar-rest">
     <h3>Backing track</h3>
     <div class="mix backing">
       <label>Source <select id="backingMode"><option value="audio">Recording (audio file)</option><option value="synth">Synth drums + band</option></select></label>
@@ -399,9 +401,10 @@ Here comes the sun..."></textarea>
     <canvas id="wvOverview" class="wvover"></canvas>
     <canvas id="wvMain" class="wvmain"></canvas>
     <p class="hint" id="wvInfo"></p>
-    <p class="hint">Drag the green <b>start</b> flag to where the song should begin; the count-in counts into the first bar after it (hold ⌥ Option while dragging to place it between bar lines, e.g. to keep a pickup when there's no count-in). Drag across the waveform to select bars, then <b>Cut</b>. Click a red cut to select it and <b>Restore</b> it. Your recording files are never changed.</p>
+    <p class="hint">Drag the green <b>start</b> flag to where the song should begin; the count-in counts into the first bar after it (hold ⌥ Option while dragging to place it between bar lines, e.g. to keep a pickup when there's no count-in). Drag across the waveform to select bars, then <b>Cut</b>. Click a red cut to select it and <b>Restore</b> it. Drag the purple <b>bar 1</b> flag (grab it near the top) onto the song's real first downbeat if the count-in feels a beat off — only bar 1 moves, the rest of the bars stay where they are. Your recording files are never changed.</p>
     <div class="actions">
       <button type="button" id="wvReset" class="small danger">Remove all edits</button>
+      <button type="button" id="wvBar1Reset" class="small" hidden title="Put bar 1 back where it was measured">Bar 1 back</button>
       <button value="ok" class="primary">Done</button>
     </div>
   </form>

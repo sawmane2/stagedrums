@@ -6,7 +6,7 @@
 //   follower — the iPad hides the cut and walks across the seam with the host
 //   undo / redo / restore in the editor (mouse on the canvas), and the edit survives a reload and a shipped revision
 // Needs `node server.js 8099` and local/audio/dolly-parton-jolene/.
-const { chromium } = require('playwright');
+const { chromium, SD_BROWSER } = require('./harness');
 let fails = 0;
 const F = (b, m) => { console.log((b ? 'PASS  ' : 'FAIL  ') + m); if (!b) { fails++; process.exitCode = 1; } };
 const URL = 'http://localhost:8099/';
@@ -14,10 +14,7 @@ const SONG = /Jolene/;
 
 async function launch() {
   const args = ['--autoplay-policy=no-user-gesture-required'];
-  for (const p of ['/opt/pw-browsers/chromium', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', undefined]) {
-    try { return await chromium.launch(p ? { executablePath: p, args } : { args }); } catch (e) {}
-  }
-  throw new Error('no chromium');
+  return chromium.launch({ ...SD_BROWSER, args });
 }
 async function openSong(br, ctx) {
   ctx = ctx || await br.newContext();

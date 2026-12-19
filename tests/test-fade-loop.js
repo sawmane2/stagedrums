@@ -1,9 +1,9 @@
 // A recorded fade must not be inside the section you loop. Hold the instrumental and every pass has to
 // come from the same full-level bars — never from the bars where the record is fading away.
-const { chromium } = require('playwright');
+const { chromium, SD_BROWSER } = require('./harness');
 const F = (b, m) => console.log((b ? 'PASS  ' : 'FAIL  ') + m);
 (async () => {
-  const br = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
+  const br = await chromium.launch({ ...SD_BROWSER, args: ['--autoplay-policy=no-user-gesture-required'] });
   const p = await br.newPage();
   p.on('pageerror', e => console.log('PAGEERROR ' + e.message));
   await p.goto('http://localhost:8099/?t=' + Date.now()); await p.waitForTimeout(1800);

@@ -398,6 +398,11 @@ def review(a, s):
         for line in txt.split('\n'):
             if re.search(r'(mismatch|off by|semitone|disagree)', line, re.I): out.append(line.strip())
     except Exception: pass
+    # bar 1 on the song's real downbeat: a count-in ends on it, so a bar 1 a beat out feels like the whole song is
+    try:
+        sys.path.insert(0, f'{ROOT}/tools'); from check_downbeat import notes as downbeat_notes
+        out += downbeat_notes(s)
+    except Exception: pass
     # sheet lines the parser could not classify are the usual cause of a mangled chart
     raw = open(a.sheet, errors='replace').read().split('\n') if getattr(a, 'sheet', None) else []
     odd = [l.strip() for l in raw if re.match(r'^[\s|]*[A-G][#b]?[^\s]*(\s+[/0-9x|+]+){3,}\s*$', l)]

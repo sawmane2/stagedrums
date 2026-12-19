@@ -20,6 +20,7 @@
   const audio = () => { const s = song(); return s && s.audio; };
   const barTimes = () => (audio() && audio().barTimes) || [];
   const edit = () => audio() && audio().edit || null;
+  const bar1 = () => audio() && audio().bar1 || null;   // bar 1 moved by hand: { t, was }
   function sections() {
     const tl = H.tl(), bt = barTimes(); if (!tl) return [];
     return tl.sections.map(s => ({ name: s.name, start: s.start, end: s.end, t0: bt[s.start], t1: bt[s.end] }));
@@ -150,6 +151,17 @@
     };
     flag(S0, '#3be07a', 'start', false);
     flag(Math.min(E0, st.dur), '#ff5a5a', 'end', true);
+    // bar 1: a flag at the top, purple, dragged freely (it marks the song's downbeat, not a bar line to snap to)
+    if (bt.length > 1) {
+      const t1 = st.drag && st.drag.kind === 'bar1' ? st.drag.t : bt[0], x = tx(t1, W);
+      if (x > -10 && x < W + 10) {
+        const d = 9 * dpr, b = bar1();
+        if (b) { const xw = tx(b.was, W); g.fillStyle = 'rgba(180,140,255,.35)'; g.fillRect(Math.round(xw), 0, dpr, Hh); }
+        g.fillStyle = '#b48cff'; g.fillRect(Math.round(x) - dpr, 0, 2 * dpr, Hh);
+        g.beginPath(); g.moveTo(x, d * 0.4); g.lineTo(x + d * 1.4, d * 0.9); g.lineTo(x, d * 1.4); g.fill();
+        g.font = `600 ${11 * dpr}px system-ui, sans-serif`; g.fillText(b ? 'bar 1 (moved)' : 'bar 1', x + 4 * dpr, d * 2.6);
+      }
+    }
     // cursor + playhead
     const cx = tx(st.cursor, W); g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(Math.round(cx), 0, 1, Hh);
     const ph = playhead(); if (ph != null) { const x = tx(ph, W); g.fillStyle = '#ffe14d'; g.fillRect(Math.round(x) - dpr, 0, 2 * dpr, Hh); }
@@ -181,6 +193,8 @@
     $('wvCut').disabled = !st.sel; $('wvRestore').disabled = !st.sel || !selTouchesCut();
     $('wvUndo').disabled = !st.undo.length; $('wvRedo').disabled = !st.redo.length;
     $('wvTitle').textContent = S ? S.title : '';
+    const b = bar1(); if ($('wvBar1Reset')) $('wvBar1Reset').hidden = !b;
+    if (b) $('wvInfo').textContent += `   |   bar 1 moved ${b.t < b.was ? 'earlier' : 'later'} by ${Math.round(Math.abs(b.t - b.was) * 1000)} ms`;
   }
   function selTouchesCut() { if (!st.sel) return false; const R = regions(), [a, b] = st.sel; return a < R.start - 0.01 || b > R.end + 0.01 || R.cuts.some(([u, v]) => u < b - 0.01 && v > a + 0.01); }
 
@@ -251,8 +265,10 @@
   function evT(ev, cv) { const r = cv.getBoundingClientRect(), W = cv.width; return { x: (ev.clientX - r.left) * W / r.width, W, t: xt((ev.clientX - r.left) * W / r.width, W) }; }
   function onDown(ev) {
     const cv = mainCv(); const { x, W, t } = evT(ev, cv); cv.setPointerCapture(ev.pointerId);
-    const R = regions(), grab = 9 * (global.devicePixelRatio || 1);
-    if (Math.abs(x - tx(R.start, W)) < grab) st.drag = { kind: 'start', t: R.start };
+    const R = regions(), grab = 9 * (global.devicePixelRatio || 1), bt = barTimes();
+    const top = (ev.clientY - cv.getBoundingClientRect().top) / cv.getBoundingClientRect().height < 0.4;   // bar 1's flag is at the top
+    if (bt.length > 1 && Math.abs(x - tx(bt[0], W)) < grab && (top || Math.abs(x - tx(R.start, W)) >= grab)) st.drag = { kind: 'bar1', t: bt[0] };
+    else if (Math.abs(x - tx(R.start, W)) < grab) st.drag = { kind: 'start', t: R.start };
     else if (Math.abs(x - tx(Math.min(R.end, st.dur), W)) < grab) st.drag = { kind: 'end', t: Math.min(R.end, st.dur) };
     else st.drag = { kind: 'sel', a: t, x0: x, moved: false };
     draw();
@@ -260,14 +276,16 @@
   function onMove(ev) {
     if (!st.drag) return; const { x, t } = evT(ev, mainCv());
     const d = st.drag;
-    if (d.kind === 'start') d.t = Math.max(0, Math.min(regions().end - 0.5, ev.altKey ? t : snap(t)));
+    if (d.kind === 'bar1') { const bt = barTimes(); d.t = Math.max(0, Math.min(bt[1] - 0.2, t)); }
+    else if (d.kind === 'start') d.t = Math.max(0, Math.min(regions().end - 0.5, ev.altKey ? t : snap(t)));
     else if (d.kind === 'end') d.t = Math.max(regions().start + 0.5, Math.min(st.dur, snap(t)));
     else { if (Math.abs(x - d.x0) > 4) d.moved = true; if (d.moved) { const a = snap(d.a), b = snap(t); st.sel = a === b ? null : [Math.min(a, b), Math.max(a, b)]; } }
     draw();
   }
   function onUp(ev) {
     const d = st.drag; st.drag = null; if (!d) return;
-    if (d.kind === 'start') commit(SD.Edit.setStart(edit(), d.t));
+    if (d.kind === 'bar1') { if (H.setBar1) H.setBar1(d.t); }
+    else if (d.kind === 'start') commit(SD.Edit.setStart(edit(), d.t));
     else if (d.kind === 'end') commit(SD.Edit.setEnd(edit(), d.t >= st.dur - 0.05 || d.t >= barTimes()[barTimes().length - 1] - 0.01 ? null : d.t));
     else if (!d.moved) {
       // a click: move the cursor; clicking inside a cut (or a trimmed end) selects it, ready for Restore
@@ -333,6 +351,7 @@
     $('wvZoomIn').onclick = () => zoom(0.5); $('wvZoomOut').onclick = () => zoom(2);
     $('wvZoomAll').onclick = () => { st.v0 = 0; st.vd = st.dur; clampView(); draw(); };
     $('wvSnap').onchange = draw;
+    if ($('wvBar1Reset')) $('wvBar1Reset').onclick = () => { if (H.setBar1) H.setBar1(null); draw(); };
     $('wvReset').onclick = () => { if (!edit()) return; if (confirm('Remove every cut and put the start back at the top of the recording?')) { st.sel = null; commit(null); } };
     $('dlgWave').addEventListener('close', () => { stopRaw(); cancelAnimationFrame(st.raf); });
     global.addEventListener('resize', () => { st.fine = null; draw(); });

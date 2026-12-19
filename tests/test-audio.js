@@ -1,6 +1,6 @@
-const { chromium } = require('playwright');
+const { chromium, SD_BROWSER } = require('./harness');
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream'] }).catch(async e => {
+  const browser = await chromium.launch({ ...SD_BROWSER, args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream'] }).catch(async e => {
     console.log('fallback launch', e.message.split('\n')[0]);
     return chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   });

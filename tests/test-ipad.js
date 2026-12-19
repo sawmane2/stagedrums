@@ -1,6 +1,6 @@
-const { chromium } = require('playwright');
+const { chromium, SD_BROWSER } = require('./harness');
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
+  const browser = await chromium.launch({ ...SD_BROWSER, args: ['--autoplay-policy=no-user-gesture-required'] });
   const errs = [];
   const mk = async (iPad) => {
     const ctx = iPad ? await browser.newContext({ viewport: { width: 1024, height: 768 }, isMobile: true, hasTouch: true }) : await browser.newContext();

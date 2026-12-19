@@ -1,6 +1,6 @@
-const { chromium } = require('playwright');
+const { chromium, SD_BROWSER } = require('./harness');
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
+  const browser = await chromium.launch({ ...SD_BROWSER, args: ['--autoplay-policy=no-user-gesture-required'] });
   const errs = [];
   const mk = async () => { const p = await browser.newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); await p.goto('http://localhost:8099/?t=' + Date.now()); await p.waitForTimeout(1000); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1200); return p; };
   const host = await mk(), fol = await mk();

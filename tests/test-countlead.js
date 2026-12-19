@@ -1,9 +1,9 @@
 // The count ends and the song sounds on the next beat. Jolene's band comes in a full beat after the
 // grid's bar 1; the count used to end into that beat of silence. Now the silent beat is skipped.
-const { chromium } = require('playwright');
+const { chromium, SD_BROWSER } = require('./harness');
 const F = (b, m) => { console.log((b ? 'PASS  ' : 'FAIL  ') + m); if (!b) process.exitCode = 1; };
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
+  const b = await chromium.launch({ ...SD_BROWSER, args: ['--autoplay-policy=no-user-gesture-required'] });
   const p = await b.newPage();
   p.on('pageerror', e => console.log('PAGEERROR ' + e.message));
   await p.goto('http://localhost:8099/?t=' + Date.now()); await p.waitForTimeout(1800);

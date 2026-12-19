@@ -1,10 +1,10 @@
 // What sits on the tape before the drummer's first hit.
 // With no count-in it belongs to the song: it plays, and the grid waits for the downbeat rather than
 // running ahead of it. With a count-in the clicks replace it: the count ends and the song starts.
-const { chromium } = require('playwright');
+const { chromium, SD_BROWSER } = require('./harness');
 const F = (b, m) => console.log((b ? 'PASS  ' : 'FAIL  ') + m);
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--autoplay-policy=no-user-gesture-required'] })
+  const browser = await chromium.launch({ ...SD_BROWSER, args: ['--autoplay-policy=no-user-gesture-required'] })
     .catch(() => chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }));
   const page = await browser.newPage();
   page.on('pageerror', e => console.log('PAGEERROR: ' + e.message));
