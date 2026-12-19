@@ -1,6 +1,8 @@
 // What sits on the tape before the drummer's first hit.
 // With no count-in it belongs to the song: it plays, and the grid waits for the downbeat rather than
-// running ahead of it. With a count-in the clicks replace it: the count ends and the song starts.
+// running ahead of it. With a count-in the clicks replace it: the count ends and the song starts —
+// except a real pickup (up to ~2 beats of music right before bar 1, out of silence), which plays under
+// the end of the count so the song lands on its "1" (Transport.pickup, 2026-12-19).
 const { chromium, SD_BROWSER } = require('./harness');
 const F = (b, m) => console.log((b ? 'PASS  ' : 'FAIL  ') + m);
 (async () => {
@@ -28,13 +30,15 @@ const F = (b, m) => console.log((b ? 'PASS  ' : 'FAIL  ') + m);
       const t = window.stagedrums.transport;
       const b0 = window.__bars.find(b => b[0] === 0);
       const seg = t._aSegs[0];
-      return { b0, seg: { ctx: seg.ctx, offset: seg.offset }, lead: t.audio.barTimes[0], first: t.audio.firstSound || 0, press: window.__press };
+      return { b0, seg: { ctx: seg.ctx, offset: seg.offset }, lead: t.audio.barTimes[0], first: t.audio.firstSound || 0, press: window.__press,
+        pickup: t.pickup(0), beat: t.barSec(0) / t.tl.sig.beats };
     });
     await page.evaluate(() => window.stagedrums.transport.stop(true));
     // where in the recording were we when bar 0's line fired?
     const at = r.seg.offset + (r.b0[1] - r.seg.ctx);
     F(Math.abs(at - r.lead) < 0.03, `count-in ${countIn ? 'on ' : 'off'}: bar 1 fires at ${at.toFixed(3)}s into the recording, downbeat is at ${r.lead.toFixed(3)}s`);
-    if (countIn) F(r.seg.offset > r.lead - 0.09, `count-in on : nothing sounds under the clicks — the recording starts at ${r.seg.offset.toFixed(3)}s, the downbeat is at ${r.lead.toFixed(3)}s`);
+    if (countIn && r.pickup == null) F(r.seg.offset > r.lead - 0.09, `count-in on : no pickup, so nothing sounds under the clicks — the recording starts at ${r.seg.offset.toFixed(3)}s, the downbeat is at ${r.lead.toFixed(3)}s`);
+    else if (countIn) F(Math.abs(r.seg.offset - r.pickup) < 0.03 && r.lead - r.seg.offset <= 2.3 * r.beat, `count-in on : the pickup plays under the end of the count — the recording starts at ${r.seg.offset.toFixed(3)}s, ${((r.lead - r.seg.offset) / r.beat).toFixed(2)} beats before the downbeat at ${r.lead.toFixed(3)}s`);
     else {
       F(r.seg.offset <= Math.max(0.03, r.first), `count-in off: the lead-in is played, not skipped (starts at ${r.seg.offset.toFixed(3)}s; the first sound is at ${r.first.toFixed(3)}s)`);
       F(r.seg.offset >= r.first - 0.03, `count-in off: the file's leading silence is not played (starts at ${r.seg.offset.toFixed(3)}s)`);
