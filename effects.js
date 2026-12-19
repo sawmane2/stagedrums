@@ -14,7 +14,7 @@
     for (let i = 0; i < n; i++) { const x = (i * 2) / (n - 1) - 1; c[i] = ((1 + k) * x) / (1 + k * Math.abs(x)); }
     return c;
   }
-  /** Make-up gain so a typical vocal (≈ −12 dBFS sine) keeps its loudness whatever the drive. */
+  /** Fixed make-up gain for a −12 dBFS sine. Only the fallback now: it's right at that one level and too loud below it. */
   function driveMakeup(k) {
     let inR = 0, outR = 0; const N = 512, A = 0.25;
     for (let i = 0; i < N; i++) { const x = A * Math.sin((i / N) * 2 * Math.PI); const y = ((1 + k) * x) / (1 + k * Math.abs(x)); inR += x * x; outR += y * y; }
@@ -50,15 +50,33 @@
       label: 'Drive / fuzz', defaults: { drive: 0.5, tone: 0.5 },
       params: { drive: [0, 1, 'Drive'], tone: [0, 1, 'Tone'] },
       make(ctx) {
+        // Drive changes the character, not the volume. A soft-clipper adds a lot of gain to quiet signals and
+        // little to loud ones, so no fixed make-up gain can be right for a live mic whose level you don't know.
+        // Instead the level matcher (punch-worklet.js) follows the loudness going in and coming out and sets the
+        // make-up gain so they stay equal, moment to moment, quiet lines and loud ones alike. No look-ahead, so
+        // no added latency. Without the worklet it falls back to the old fixed make-up.
+        const inp = ctx.createGain();
         const shaper = ctx.createWaveShaper(); shaper.oversample = '4x';
         const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.7;
         const makeup = ctx.createGain();
-        shaper.connect(lp); lp.connect(makeup);
+        inp.connect(shaper); shaper.connect(lp); lp.connect(makeup);
+        let match = null;
+        if (SD.FX && SD.FX.punchOk) {
+          try {
+            match = new AudioWorkletNode(ctx, 'stagedrums-levelmatch', { numberOfInputs: 2, numberOfOutputs: 1, outputChannelCount: [1] });
+            inp.connect(match, 0, 0); lp.connect(match, 0, 1);
+            makeup.gain.value = 0; match.connect(makeup.gain); // the matcher's output *is* the make-up gain
+          } catch (e) { match = null; makeup.gain.value = 1; }
+        }
         let lastK = -1;
-        return { input: shaper, output: makeup, set(p, I) {
+        return { input: inp, output: makeup, set(p, I) {
           const k = lerp(0, 60, Math.pow(Math.max(0, Math.min(1, p.drive * I)), 1.6));
-          if (Math.abs(k - lastK) > 0.05) { shaper.curve = driveCurve(k); lastK = k; ramp(makeup.gain, driveMakeup(k), ctx); }
+          if (Math.abs(k - lastK) > 0.05) { shaper.curve = driveCurve(k); lastK = k; if (!match) ramp(makeup.gain, driveMakeup(k), ctx); }
           ramp(lp.frequency, lerp(20000, lerp(1800, 12000, p.tone), I), ctx);
+        }, dispose() {
+          if (!match) return;
+          try { inp.disconnect(); lp.disconnect(match); match.disconnect(); } catch (e) {}
+          try { match.port.postMessage('stop'); } catch (e) {}
         } };
       },
     },
@@ -94,6 +112,82 @@
         return { input: c, output: g, set(p, I) {
           ramp(c.threshold, lerp(0, p.threshold, I), ctx); ramp(c.ratio, lerp(1, p.ratio, I), ctx); ramp(c.attack, p.attack, ctx); ramp(c.release, p.release, ctx);
           ramp(g.gain, Math.pow(10, (p.makeup * I) / 20), ctx);
+        } };
+      },
+    },
+    delay: {
+      label: 'Echo / slapback', defaults: { time: 0.12, feedback: 0.15, wet: 0.3, tone: 0.6, pingpong: 0 },
+      params: { time: [0.02, 1.2, 'Time s'], feedback: [0, 0.85, 'Repeats'], wet: [0, 1, 'Wet'], tone: [0, 1, 'Brightness'], pingpong: [0, 1, 'Stereo spread'] },
+      make(ctx) {
+        // One slap at `time` with `feedback` of itself fed back — a 90ms slap with no feedback is the
+        // rockabilly sound (Susie Q), a 400ms quarter-note with feedback is the long echo. The repeats
+        // get darker each pass, the way tape does, so they sit behind the voice instead of fighting it.
+        const inp = ctx.createGain(), out = ctx.createGain(), dry = ctx.createGain(), wet = ctx.createGain();
+        const dl = ctx.createDelay(2.0), dr = ctx.createDelay(2.0), fb = ctx.createGain();
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.7;
+        const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 180; hp.Q.value = 0.7;
+        const pan = ctx.createStereoPanner(), panR = ctx.createStereoPanner();
+        inp.connect(dry); dry.connect(out);
+        inp.connect(dl); dl.connect(hp); hp.connect(lp); lp.connect(fb); fb.connect(dl);
+        const tapB = ctx.createGain();                          // second tap, opposite side
+        lp.connect(pan); pan.connect(wet);
+        lp.connect(dr); dr.connect(tapB); tapB.connect(panR); panR.connect(wet);
+        wet.connect(out);
+        return { input: inp, output: out, set(p, I) {
+          ramp(dl.delayTime, p.time, ctx, 0.05); ramp(dr.delayTime, p.time * 2, ctx, 0.05);
+          ramp(fb.gain, Math.min(0.85, p.feedback) * I, ctx);
+          ramp(lp.frequency, lerp(1400, 9000, p.tone), ctx);
+          ramp(wet.gain, p.wet * I, ctx); ramp(dry.gain, 1, ctx);
+          // the offside tap only exists to make an echo travel across the stage; at spread 0 a slapback
+          // is one slap, not two
+          ramp(tapB.gain, p.pingpong * I, ctx);
+          ramp(pan.pan, -p.pingpong * I, ctx); ramp(panR.pan, p.pingpong * I, ctx);
+        } };
+      },
+    },
+    double: {
+      label: 'Doubler (ADT / chorus)', defaults: { spread: 0.5, depth: 0.35, wet: 0.5 },
+      params: { spread: [0, 1, 'Width'], depth: [0, 1, 'Detune'], wet: [0, 1, 'Amount'] },
+      make(ctx) {
+        // Two short delays either side of the voice, each slowly wandering by a few cents. That is what
+        // a manually doubled take sounds like from the audience — one singer, two of them.
+        const inp = ctx.createGain(), out = ctx.createGain(), dry = ctx.createGain(), wet = ctx.createGain();
+        const taps = [0.019, 0.031].map((base, i) => {
+          const d = ctx.createDelay(0.2), g = ctx.createGain(), p = ctx.createStereoPanner();
+          const lfo = ctx.createOscillator(), amt = ctx.createGain();
+          lfo.frequency.value = 0.21 + 0.13 * i; lfo.type = 'sine';
+          lfo.connect(amt); amt.connect(d.delayTime); try { lfo.start(); } catch (e) {}
+          d.delayTime.value = base; p.pan.value = i ? 1 : -1;
+          inp.connect(d); d.connect(g); g.connect(p); p.connect(wet);
+          return { d, g, p, amt, base };
+        });
+        inp.connect(dry); dry.connect(out); wet.connect(out);
+        return { input: inp, output: out, set(p, I) {
+          for (const t of taps) { ramp(t.amt.gain, 0.004 * p.depth * I, ctx); ramp(t.p.pan, (t.p.pan.value < 0 ? -1 : 1) * p.spread * I, ctx); ramp(t.g.gain, 1, ctx); }
+          ramp(wet.gain, p.wet * I * 0.7, ctx); ramp(dry.gain, 1, ctx);
+        } };
+      },
+    },
+    chorus: {
+      label: 'Chorus', defaults: { rate: 0.9, depth: 0.45, mix: 0.4, width: 0.8 },
+      params: { rate: [0.1, 3, 'Speed Hz'], depth: [0, 1, 'Depth'], mix: [0, 1, 'Mix'], width: [0, 1, 'Width'] },
+      make(ctx) {
+        // The classic pedal: two copies 8–14 ms behind the dry sound, their delay swept by one slow sine in
+        // opposite directions (so one is a touch sharp while the other is flat), spread left and right.
+        // The dry signal is untouched, so the guitar itself arrives with no added delay.
+        const inp = ctx.createGain(), out = ctx.createGain(), dry = ctx.createGain(), wet = ctx.createGain();
+        const lfo = ctx.createOscillator(); lfo.type = 'sine'; try { lfo.start(); } catch (e) {}
+        const voices = [[0.009, 1, -1], [0.012, -1, 1]].map(([base, dir, side]) => {
+          const d = ctx.createDelay(0.05), amt = ctx.createGain(), p = ctx.createStereoPanner();
+          d.delayTime.value = base; lfo.connect(amt); amt.connect(d.delayTime);
+          inp.connect(d); d.connect(p); p.connect(wet);
+          return { amt, p, dir, side };
+        });
+        inp.connect(dry); dry.connect(out); wet.connect(out);
+        return { input: inp, output: out, set(p, I) {
+          ramp(lfo.frequency, p.rate, ctx);
+          for (const v of voices) { ramp(v.amt.gain, v.dir * 0.0035 * p.depth, ctx); ramp(v.p.pan, v.side * p.width, ctx); }
+          ramp(wet.gain, p.mix * I * 0.8, ctx); ramp(dry.gain, 1, ctx);
         } };
       },
     },
@@ -160,7 +254,7 @@
         const I = Math.max(0, Math.min(1, s.intensity ?? 1));
         (s.chain || []).forEach((e, i) => { const f = fx[i]; if (!f || f.type !== e.type) return; f.node.set(Object.assign({}, TYPES[e.type].defaults, e), I); });
       },
-      dispose() { try { input.disconnect(); output.disconnect(); for (const f of fx) { f.node.input.disconnect(); f.node.output.disconnect(); } } catch (e) {} },
+      dispose() { try { input.disconnect(); output.disconnect(); for (const f of fx) { f.node.input.disconnect(); f.node.output.disconnect(); } } catch (e) {} for (const f of fx) if (f.node.dispose) try { f.node.dispose(); } catch (e) {} },
     };
     chain.update(spec);
     return chain;
@@ -171,6 +265,14 @@
 
   PRESETS['punch-kit'] = { label: 'Punchy drums', intensity: 0.7, chain: [ { type: 'punch', attack: 0.6, sustain: 0.3, tilt: 0.3 } ] };
   PRESETS['plate-vocal'] = { label: 'Plate on the vocal', intensity: 0.6, chain: [ { type: 'verb', wet: 0.3, decay: 1.8, tone: 0.7, kind: 'plate', predelay: 0.02 } ] };
+  PRESETS['slapback'] = { label: 'Slapback (rockabilly)', intensity: 0.7, chain: [ { type: 'delay', time: 0.095, feedback: 0.08, wet: 0.32, tone: 0.5, pingpong: 0 } ] };
+  PRESETS['tape-echo'] = { label: 'Tape echo (long)', intensity: 0.6, chain: [ { type: 'delay', time: 0.38, feedback: 0.34, wet: 0.28, tone: 0.42, pingpong: 0.3 } ] };
+  PRESETS['doubled'] = { label: 'Doubled vocal (ADT)', intensity: 0.7, chain: [ { type: 'double', spread: 0.6, depth: 0.35, wet: 0.5 } ] };
+  // for an acoustic guitar on a live channel (fx button on the strip)
+  PRESETS['acoustic-chorus'] = { label: 'Acoustic: chorus', intensity: 0.8, chain: [ { type: 'chorus', rate: 0.9, depth: 0.45, mix: 0.45, width: 0.8 } ] };
+  PRESETS['acoustic-room'] = { label: 'Acoustic: warm room', intensity: 0.8, chain: [ { type: 'verb', wet: 0.22, decay: 1.1, tone: 0.55, kind: 'room', predelay: 0.012 } ] };
+  PRESETS['acoustic-ballad'] = { label: 'Acoustic: ballad (chorus + hall)', intensity: 0.75, chain: [ { type: 'chorus', rate: 0.6, depth: 0.5, mix: 0.4, width: 0.9 }, { type: 'verb', wet: 0.28, decay: 2.6, tone: 0.6, kind: 'hall', predelay: 0.03 } ] };
+  PRESETS['acoustic-slap'] = { label: 'Acoustic: country slap', intensity: 0.7, chain: [ { type: 'delay', time: 0.085, feedback: 0.05, wet: 0.22, tone: 0.55, pingpong: 0 } ] };
   SD.FX = { TYPES, PRESETS, build, shapeOf, active, loadIR, userIRs, IR_KINDS, punchOk: false,
     async init(ctx) { try { await ctx.audioWorklet.addModule('punch-worklet.js'); SD.FX.punchOk = true; } catch (e) { console.warn('punch worklet unavailable', e); } } };
 })(window);

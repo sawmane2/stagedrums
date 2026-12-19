@@ -1,0 +1,377 @@
+{
+ "id": "paul-mccartney-maybe-im-amazed",
+ "title": "Maybe I'm Amazed",
+ "artist": "Paul McCartney",
+ "bpm": 78,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "A",
+    "D/F# Dm/F",
+    "Em7",
+    "A"
+   ],
+   "lyrics": "",
+   "sheet": "| A | D/F# Dm/F | Em7 | A |",
+   "repeat": 1,
+   "sheetBars": [
+    4
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Bb F/A",
+    "C G/C",
+    "Bb F/A",
+    "C",
+    "Bb F/A",
+    "C G/B",
+    "Bb F/A",
+    "Ab Eb/G",
+    "C"
+   ],
+   "lyrics": "Maybe I'm amazed at the way you love me all the time\nAnd maybe I'm a fraid of the way I love you\nMaybe I'm a mazed at the way you pulled me out of time\nYou hung me on a line and maybe I'm amazed\nAt the way I really need you",
+   "sheet": "Bb            F/A                  C               G/C\n   Maybe I'm amazed at the way you love me all the time\nBb                F/A                C\n  And maybe I'm a fraid of the way I love you\nBb             F/A                  C                G/B\n   Maybe I'm a mazed at the way you pulled me out of time\n    Bb           F/A      Ab\nYou hung me on a line and maybe I'm amazed\n   Eb/G             C\nAt the way I really need you",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D A/D",
+    "D7 D7/F#",
+    "G",
+    "D7#9",
+    "D A/D",
+    "D7 D7/F#",
+    "G",
+    "D/F# Dm/F",
+    "Em7 A7"
+   ],
+   "lyrics": "Baby, I'm a man,\nmaybe I'm a lonely man who's in the middle of something\nthat he doesn't really understand\nBaby, I'm a man,\nAnd maybe you're the only woman who could ever help me\nBaby won't you help me to understand  oo oo oo ooo ooo",
+   "sheet": "D             A/D\n  Baby, I'm a man,\n            D7                                D7/F#\nmaybe I'm a lonely man who's in the middle of something\nG                              D7#9\n that he doesn't really understand\nD             A/D\n  Baby, I'm a man,\n                     D7                        D7/F#\nAnd maybe you're the only woman who could ever help me\nG                               D/F#   Dm/F   Em7   A7\n Baby won't you help me to understand  oo oo oo ooo ooo",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    3
+   ],
+   "guessed": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Solo 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Bb F/A",
+    "C G/C",
+    "Bb F/A",
+    "C",
+    "Bb F/A",
+    "C G/B",
+    "Bb F/A",
+    "Ab Eb/G",
+    "C"
+   ],
+   "lyrics": "",
+   "sheet": "| Bb F/A | C G/C |\n| Bb F/A | C |\n| Bb F/A | C G/B |\n| Bb F/A | Ab Eb/G | C |",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D A/D",
+    "D7 D7/F#",
+    "G",
+    "D7#9",
+    "D A/D",
+    "D7 D7/F#",
+    "G",
+    "D/F# Dm/F",
+    "Em7 A7"
+   ],
+   "lyrics": "Baby, I'm a man,\nmaybe I'm a lonely man who's in the middle of something\nthat he doesn't really understand\nBaby, I'm a man,\nand maybe you're the only woman who could ever help me\nBaby won't you help me to understand  oo oo  oo oo oooo",
+   "sheet": "D             A/D\n  Baby, I'm a man,\n            D7                                D7/F#\nmaybe I'm a lonely man who's in the middle of something\nG                              D7#9\n  that he doesn't really understand\nD             A/D\n  Baby, I'm a man,\n                     D7                        D7/F#\nand maybe you're the only woman who could ever help me\nG                               D/F#   Dm/F   Em7   A7\n Baby won't you help me to understand  oo oo  oo oo oooo",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    3
+   ],
+   "guessed": [
+    0,
+    3
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Bb F/A",
+    "C G/C",
+    "Bb F/A",
+    "C",
+    "Bb F/A",
+    "C G/B",
+    "Bb F/A",
+    "Ab Eb/G",
+    "C"
+   ],
+   "lyrics": "Maybe I'm amazed at the way you're with me all the time\nAnd maybe I'm afraid of the way I leave you\nMaybe I'm a mazed at the way you help me sing my song\nYou right me when I'm wrong and maybe I'm amazed\nAt the way I really need you",
+   "sheet": "Bb              F/A                     C               G/C\n   Maybe I'm amazed at the way you're with me all the time\nBb                 F/A               C\n   And maybe I'm afraid of the way I leave you\nBb            F/A                  C               G/B\n  Maybe I'm a mazed at the way you help me sing my song\n    Bb                F/A       Ab\nYou right me when I'm wrong and maybe I'm amazed\n       Eb/G         C\nAt the way I really need you",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Interlude",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D A/D",
+    "D7 D7/F#",
+    "G",
+    "D7#9",
+    "D A/D",
+    "D7 D7/F#",
+    "G",
+    "D/F# Dm/F",
+    "Em7 A",
+    "A"
+   ],
+   "lyrics": "",
+   "sheet": "| D A/D | D7 D7/F# | G | D7#9 |\n| D A/D | D7 D7/F# | G |\n| D/F# Dm/F | Em7 A | A |",
+   "repeat": 1,
+   "sheetBars": [
+    4,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "Solo 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Bb F/A",
+    "C G/C",
+    "Bb F/A",
+    "C",
+    "Bb F/A",
+    "C G/B",
+    "Bb F/A",
+    "Ab Eb/G",
+    "C"
+   ],
+   "lyrics": "",
+   "sheet": "| Bb F/A | C G/C |\n| Bb F/A | C |\n| Bb F/A | C G/B |\n| Bb F/A | Ab Eb/G | C |",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "rock",
+   "fill": false,
+   "bars": [
+    "D A/D",
+    "D7",
+    "G",
+    "D",
+    "D A/D",
+    "D7"
+   ],
+   "lyrics": "",
+   "sheet": "| D A/D | D7 | G | D |\n| D A/D | D7 |",
+   "repeat": 1,
+   "sheetBars": [
+    4,
+    2
+   ],
+   "fade": true
+  }
+ ],
+ "rev": 11,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "chartBars": 106,
+ "audio": {
+  "stems": {
+   "drums": "local/audio/paul-mccartney-maybe-im-amazed/drums.mp3",
+   "guitar": "local/audio/paul-mccartney-maybe-im-amazed/guitar.mp3",
+   "piano": "local/audio/paul-mccartney-maybe-im-amazed/piano.mp3",
+   "other": "local/audio/paul-mccartney-maybe-im-amazed/other.mp3",
+   "vocals": "local/audio/paul-mccartney-maybe-im-amazed/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "guitar": 0,
+   "piano": 1,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   3.491,
+   6.891,
+   10.462,
+   14.291,
+   17.521,
+   20.712,
+   23.892,
+   26.971,
+   30.021,
+   33.142,
+   36.272,
+   39.412,
+   42.522,
+   45.562,
+   48.592,
+   51.572,
+   54.612,
+   57.642,
+   60.632,
+   63.632,
+   66.752,
+   69.982,
+   73.052,
+   76.101,
+   79.152,
+   82.172,
+   85.252,
+   88.302,
+   91.392,
+   94.442,
+   97.512,
+   100.552,
+   103.592,
+   106.571,
+   109.622,
+   112.722,
+   115.732,
+   118.732,
+   121.802,
+   124.952,
+   128.122,
+   131.162,
+   134.231,
+   137.282,
+   140.302,
+   143.372,
+   146.472,
+   149.582,
+   152.671,
+   155.701,
+   158.742,
+   161.722,
+   164.722,
+   167.622,
+   170.612,
+   173.652,
+   176.682,
+   179.671,
+   183.131,
+   186.772,
+   189.942,
+   193.032,
+   196.171,
+   199.162,
+   202.291,
+   205.362,
+   208.451,
+   211.562,
+   214.641,
+   217.701,
+   220.722,
+   223.821,
+   226.891,
+   229.961,
+   232.844
+  ],
+  "fills": [
+   19,
+   21,
+   25,
+   38,
+   43,
+   45,
+   52,
+   62
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 27.5,
+   "attack_ms": -26.3
+  },
+  "firstSound": 1.98,
+  "startsAt": 1.98,
+  "level": {
+   "db": 3.6,
+   "lufs": -21.6,
+   "peak": 0.1,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [],
+  "on": "2026-10-11",
+  "byEar": "every lyric line checked against the vocal stem; instrumental lengths and bar chords read from the band stems (local/hand/paul-mccartney-maybe-im-amazed.json)"
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: McCartney's raw, bluesy belt over borrowed chords (Bb and Ab in C, D7#9 in the chorus); chromatic keeps the cracks and slides"
+ }
+}

@@ -94,7 +94,20 @@
       }
     }
 
-    // Collapse repeated chord-line + lyric-line pairs: nothing to do, bars already accumulated.
+    // A chord sheet writes verse 1 out in full and then says "verse 2, same pattern". Taken
+    // literally that loses the whole section — no chord line means no bars, and a section with no
+    // bars used to be dropped, so the chart went blank exactly where you are deepest in the song.
+    // Give such a section the pattern of the last section of its own kind (verse from verse,
+    // chorus from chorus), or failing that the last section that had one.
+    const kindOf = n => (String(n).match(/[a-z]+/i) || [''])[0].toLowerCase();
+    for (let i = 0; i < sections.length; i++) {
+      const s = sections[i];
+      if (s.bars.length || !s.lyrics.length) continue;
+      let src = null;
+      for (let j = i - 1; j >= 0 && !src; j--) if (sections[j].bars.length && kindOf(sections[j].name) === kindOf(s.name)) src = sections[j];
+      for (let j = i - 1; j >= 0 && !src; j--) if (sections[j].bars.length) src = sections[j];
+      if (src) { s.bars = src.bars.slice(); s.inherited = src.name; }
+    }
     const groove = opts.groove || 'rock';
     const song = {
       id: 'song-' + Date.now().toString(36),
@@ -104,6 +117,7 @@
         name: s.name, groove: guessGroove(s.name, groove),
         fill: !/intro/i.test(s.name), bars: s.bars,
         lyrics: s.lyrics.join('\n'), sheet: s.sheet.join('\n'),
+        ...(s.inherited ? { inherited: s.inherited } : {}),
       })),
     };
     if (!song.sections.length) throw new Error('No chord lines found. Paste the chords text (not the URL) — chords like G, Am, D7 on their own lines.');

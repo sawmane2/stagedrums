@@ -2,11 +2,11 @@
  "id": "chris-stapleton-white-horse",
  "title": "White Horse",
  "artist": "Chris Stapleton",
- "bpm": 86,
+ "bpm": 73,
  "time": "4/4",
  "groove": "rock-heavy",
  "feel": "loose",
- "rev": 3,
+ "rev": 16,
  "band": {
   "bass": "roots",
   "keys": "off",
@@ -15,12 +15,14 @@
  "sections": [
   {
    "name": "Intro",
-   "groove": "half-time",
+   "groove": "rock-heavy",
    "bars": [
     "C#m C#sus2",
+    "C#m C#sus2",
     "C#m",
     "C#m C#sus2",
     "C#m",
+    "C#m C#sus2",
     "C#m C#sus2",
     "C#m",
     "C#m C#sus2",
@@ -34,51 +36,39 @@
   },
   {
    "name": "Verse 1",
-   "groove": "half-time",
+   "groove": "rock-heavy",
    "bars": [
     "A E",
     "B",
-    "C#m",
-    "C#m",
     "A E",
-    "B",
-    "B",
     "B",
     "A E",
     "B",
-    "C#m",
-    "C#m",
     "A E",
-    "B",
-    "B",
     "B"
    ],
    "fill": true,
-   "sheetBars": [
-    3,
-    3,
-    3,
-    3,
-    2,
-    2
-   ],
    "sheet": "A      E\n This love\nB                  C#m\n Is getting kinda dangerous\nA       E                  B     Badd9   B\n Feels like it's a loaded gun\nA    E\n My mind,\nB                      C#m\n It's turning like a cloud of dust\nA    E                     B    Badd9   B\n My heart always wants to run",
-   "lyrics": "This love\nIs getting kinda dangerous\nFeels like it's a loaded gun\nMy mind,\nIt's turning like a cloud of dust\nMy heart always wants to run"
+   "lyrics": "This love\nIs getting kinda dangerous\nFeels like it's a loaded gun\nMy mind,\nIt's turning like a cloud of dust\nMy heart always wants to run",
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2
+   ]
   },
   {
    "name": "Chorus 1",
    "groove": "rock-heavy",
    "bars": [
     "C#m",
-    "C#m",
     "B",
     "C#5 A",
-    "E",
     "A B",
     "B",
-    "C#5 A",
     "E",
-    "A E/G#",
     "B",
     "B",
     "C#m",
@@ -86,51 +76,52 @@
    ],
    "crash": true,
    "fill": true,
+   "sheet": "C#m\nOh-oh-oh-oh\nN.C.           B            C#5   A\nIf you want a cowboy on a white  horse\n E                   A     B\nRidin' off into the sun---set\n               B                    C#5   A\nIf that's the kinda love you wanna wait  for\n E                      A     E/G#  B\nHold on tight, girl, I ain't there yet\n                   B\nNo, I ain't there yet\n                   C#m\nNo, I ain't there yet\n       C#m\nWhite horse",
+   "lyrics": "Oh-oh-oh-oh\nIf you want a cowboy on a white  horse\nRidin' off into the sun---set\nIf that's the kinda love you wanna wait  for\nHold on tight, girl, I ain't there yet\nNo, I ain't there yet\nNo, I ain't there yet\nWhite horse",
    "sheetBars": [
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
     1,
+    1,
+    1,
+    1,
+    1,
+    2,
     1
    ],
-   "sheet": "C#m\nOh-oh-oh-oh\nN.C.           B            C#5   A\nIf you want a cowboy on a white  horse\n E                   A     B\nRidin' off into the sun---set\n               B                    C#5   A\nIf that's the kinda love you wanna wait  for\n E                      A     E/G#  B\nHold on tight, girl, I ain't there yet\n                   B\nNo, I ain't there yet\n                   C#m\nNo, I ain't there yet\n       C#m\nWhite horse",
-   "lyrics": "Oh-oh-oh-oh\nIf you want a cowboy on a white  horse\nRidin' off into the sun---set\nIf that's the kinda love you wanna wait  for\nHold on tight, girl, I ain't there yet\nNo, I ain't there yet\nNo, I ain't there yet\nWhite horse"
+   "sheetLead": 1
+  },
+  {
+   "name": "Link",
+   "groove": "rock-heavy",
+   "bars": [
+    "B"
+   ],
+   "fill": true
   },
   {
    "name": "Verse 2",
    "groove": "rock-heavy",
    "bars": [
     "A E",
-    "B",
     "C#m",
     "C#m",
     "A E",
-    "B",
-    "B",
-    "B",
     "A E",
-    "B",
-    "C#m",
-    "C#m",
     "A E",
-    "B",
     "B",
     "B"
    ],
    "fill": true,
-   "sheetBars": [
-    3,
-    3,
-    3,
-    3,
-    2,
-    2
-   ],
    "sheet": "A     E\n Someday,\nB                 C#m\n Maybe you could have your way\nA       E                  B    Badd9   B\n Right now's just not the time\nA       E\n Some things\nB              C#m\n A man's just got to do\nA   E                      B     Badd9   B\n I wish you could change my mind",
-   "lyrics": "Someday,\nMaybe you could have your way\nRight now's just not the time\nSome things\nA man's just got to do\nI wish you could change my mind"
+   "lyrics": "Someday,\nMaybe you could have your way\nRight now's just not the time\nSome things\nA man's just got to do\nI wish you could change my mind",
+   "sheetBars": [
+    1,
+    1,
+    1,
+    2,
+    1,
+    2
+   ]
   },
   {
    "name": "Chorus 2",
@@ -138,48 +129,41 @@
    "bars": [
     "C#m",
     "C#m",
-    "B",
-    "C#5 A",
-    "E",
-    "A B",
-    "B",
-    "C#5 A",
-    "E",
-    "A E/G#",
-    "B",
-    "B",
     "C#m",
+    "B",
+    "E",
+    "B",
+    "E",
+    "B",
+    "B",
     "C#m"
    ],
    "crash": true,
    "fill": true,
+   "sheet": "C#m\nOh-oh-oh-oh\nN.C.           B            C#5   A\nIf you want a cowboy on a white  horse\n E                   A     B\nRidin' off into the sun---set\n               B                    C#5   A\nIf that's the kinda love you wanna wait  for\n E                      A     E/G#  B\nHold on tight, girl, I ain't there yet\n                   B\nNo, I ain't there yet\n                   C#m\nNo, I ain't there yet\n       C#m\nWhite horse",
+   "lyrics": "Oh-oh-oh-oh\nIf you want a cowboy on a white  horse\nRidin' off into the sun---set\nIf that's the kinda love you wanna wait  for\nHold on tight, girl, I ain't there yet\nNo, I ain't there yet\nNo, I ain't there yet\nWhite horse",
    "sheetBars": [
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
     1,
+    1,
+    1,
+    1,
+    1,
+    2,
     1
    ],
-   "sheet": "C#m\nOh-oh-oh-oh\nN.C.           B            C#5   A\nIf you want a cowboy on a white  horse\n E                   A     B\nRidin' off into the sun---set\n               B                    C#5   A\nIf that's the kinda love you wanna wait  for\n E                      A     E/G#  B\nHold on tight, girl, I ain't there yet\n                   B\nNo, I ain't there yet\n                   C#m\nNo, I ain't there yet\n       C#m\nWhite horse",
-   "lyrics": "Oh-oh-oh-oh\nIf you want a cowboy on a white  horse\nRidin' off into the sun---set\nIf that's the kinda love you wanna wait  for\nHold on tight, girl, I ain't there yet\nNo, I ain't there yet\nNo, I ain't there yet\nWhite horse"
+   "sheetLead": 1
   },
   {
    "name": "Bridge (double time)",
-   "groove": "rock-16",
+   "groove": "rock-heavy",
    "bars": [
     "B",
-    "C#5 A",
-    "E",
-    "A B",
     "B",
     "C#5 A",
-    "E",
-    "A E"
+    "C#5 A",
+    "E"
    ],
-   "crash": true,
    "fill": true
   },
   {
@@ -187,77 +171,74 @@
    "groove": "rock-heavy",
    "bars": [
     "C#m",
-    "C#m",
-    "B",
     "C#5 A",
-    "E",
+    "B",
     "A B",
-    "B",
-    "C#5 A",
     "E",
-    "A B",
-    "B",
     "C#5 A",
-    "E",
-    "A B",
-    "B",
-    "C#5 A",
-    "E",
     "A E/G#",
     "B",
-    "B",
     "C#m",
-    "C#m"
+    "C#m",
+    "C#5 A",
+    "C#5 A",
+    "C#5 A",
+    "C#5 A"
    ],
    "crash": true,
    "fill": true,
    "sheet": "B              B            C#5   A\nIf you want a cowboy on a white  horse\n E                   A     B\nRidin' off into the sun---set\n               B                    C#5   A\nIf that's the kinda love you wanna wait  for\n E                      A     B\nHold on tight, girl, I ain't there\n               B            C#5   A\nIf you want a cowboy on a white  horse\n E                   A     B\nRidin' off into the sun---set\n               B                    C#5   A\nIf that's the kinda love you wanna wait  for\n E                      A     E/G#  B\nHold on tight, girl, I ain't there yet\n                   B\nNo, I ain't there yet\n                   C#m\nNo, I ain't there yet\n       C#m\nWhite horse",
    "lyrics": "If you want a cowboy on a white  horse\nRidin' off into the sun---set\nIf that's the kinda love you wanna wait  for\nHold on tight, girl, I ain't there\nIf you want a cowboy on a white  horse\nRidin' off into the sun---set\nIf that's the kinda love you wanna wait  for\nHold on tight, girl, I ain't there yet\nNo, I ain't there yet\nNo, I ain't there yet\nWhite horse",
+   "repeat": 1,
    "sheetBars": [
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    4
    ]
   },
   {
    "name": "Ending (double time)",
-   "groove": "rock-16",
-   "bars": [
-    "B",
-    "C#5 A",
-    "E",
-    "A B",
-    "B",
-    "C#5 A",
-    "E",
-    "A E"
-   ],
-   "fill": true
-  },
-  {
-   "name": "Ending",
    "groove": "rock-heavy",
    "bars": [
     "B",
     "B",
-    "C#m"
+    "C#5 A",
+    "E",
+    "E"
    ],
-   "fill": true
+   "fill": true,
+   "repeat": 1
+  },
+  {
+   "name": "Fade out",
+   "groove": "rock-heavy",
+   "bars": [
+    "A B",
+    "B",
+    "C#5 A",
+    "E",
+    "E",
+    "A E",
+    "B"
+   ],
+   "fill": false,
+   "repeat": 1,
+   "fade": true
   }
  ],
  "audio": {
   "mix": {
    "drums": 1,
    "bass": 1,
-   "guitar": 1,
+   "guitar": 0,
    "piano": 1,
    "other": 1,
    "vocals": 0
@@ -270,13 +251,148 @@
    "other": "local/audio/chris-stapleton-white-horse/other.mp3",
    "vocals": "local/audio/chris-stapleton-white-horse/vocals.mp3"
   },
-  "kit": {
+  "format": "vbr",
+  "note": "Re-separated from a CD-quality FLAC (16-bit/44.1 kHz, Higher), 20 Oct 2026: Demucs htdemucs + hdemucs_mmi averaged, guitar/piano split by htdemucs_6s ratios, folded onto the stems this song already had and lined up sample for sample with the old ones (old rip ran at the same speed, offset 0.03 s), so the chart is unchanged. Previous stems (from a lyric-video rip) kept in local/audio/<id>/v1/.",
+  "barTimes": [
+   1.815,
+   4.99,
+   8.165,
+   11.295,
+   14.455,
+   17.645,
+   20.855,
+   24.055,
+   27.255,
+   30.485,
+   33.745,
+   36.975,
+   40.165,
+   43.345,
+   46.515,
+   49.775,
+   53.035,
+   56.325,
+   59.565,
+   62.875,
+   66.155,
+   69.475,
+   72.775,
+   76.145,
+   79.505,
+   82.835,
+   86.165,
+   88.645,
+   91.985,
+   95.295,
+   98.595,
+   101.875,
+   105.185,
+   108.455,
+   111.845,
+   115.175,
+   118.495,
+   121.805,
+   125.145,
+   128.455,
+   131.775,
+   135.085,
+   138.415,
+   141.755,
+   145.105,
+   148.435,
+   150.925,
+   154.255,
+   157.565,
+   160.855,
+   164.145,
+   167.455,
+   170.725,
+   174.005,
+   177.265,
+   180.545,
+   183.815,
+   187.165,
+   190.505,
+   193.795,
+   197.085,
+   200.415,
+   203.725,
+   207.025,
+   210.345,
+   213.695,
+   217.835,
+   221.135,
+   224.405,
+   227.635,
+   230.875,
+   234.125,
+   237.385,
+   240.645,
+   243.945,
+   247.305,
+   250.585,
+   253.865,
+   257.145,
+   260.425,
+   263.705,
+   266.985,
+   270.265
+  ],
+  "fills": [
+   13,
+   24,
+   29,
+   31,
+   47,
+   49,
+   65,
+   68
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 30.0,
+   "attack_ms": -24.8
+  },
+  "firstSound": 0.33,
+  "level": {
+   "db": -0.4,
+   "lufs": -17.6,
+   "peak": -0.2,
+   "target": -18.0
+  },
+  "separation": "flac-1",
+  "kitOld": {
    "kick": "local/audio/chris-stapleton-white-horse/kit/kick.mp3",
    "snare": "local/audio/chris-stapleton-white-horse/kit/snare.mp3",
    "toms": "local/audio/chris-stapleton-white-horse/kit/toms.mp3",
    "cymbals": "local/audio/chris-stapleton-white-horse/kit/cymbals.mp3"
-  },
-  "format": "vbr",
-  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git."
+  }
+ },
+ "check": {
+  "heard": 0.38,
+  "notes": [
+   "only 38% of the words were found — the line placement was left as the sheet had it, not measured. Worth doing by hand on the Sync page.",
+   "length interpolated, not measured (no words to go on): Intro, Bridge (double time), Ending (double time)"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Verse 2\": 7 -> 8 bars (starts bar 34)",
+    "\"Chorus 2\": 8 -> 10 bars (starts bar 42)",
+    "\"Bridge (double time)\": 8 -> 5 bars (starts bar 52)",
+    "\"Chorus 3\": 13 -> 14 bars (starts bar 57)",
+    "\"Fade out\": 8 -> 7 bars (starts bar 76)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: Stapleton's huge bluesy bends; chromatic, light, slow — just catches the long notes"
  }
 }

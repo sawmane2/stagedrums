@@ -1,0 +1,523 @@
+{
+ "id": "wings-let-em-in",
+ "title": "Let 'Em In",
+ "artist": "Wings (Paul McCartney)",
+ "bpm": 88,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "Amaj7",
+    "Amaj7",
+    "A6",
+    "Amaj7",
+    "Amaj7",
+    "A6",
+    "E7/A",
+    "E7/A",
+    "D/A",
+    "Amaj7",
+    "A6"
+   ],
+   "lyrics": "",
+   "sheet": "| Amaj7 | A6 | Amaj7 | A6 |\n| E7/A | D/A | Amaj7 | A6 |",
+   "sheetBars": [
+    6,
+    5
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Amaj7",
+    "A6",
+    "Amaj7",
+    "A6",
+    "E7/A",
+    "D/A",
+    "Amaj7",
+    "A6"
+   ],
+   "lyrics": "Someone's knockin' at the door\nSomebody's ringin' the bell\nSomeone's knockin' at the door\nSomebody's ringin' the bell\nDo me a favor\nOpen the door and let 'em in",
+   "sheet": "Amaj7\nSomeone's knockin' at the door\nA6\nSomebody's ringin' the bell\nAmaj7\nSomeone's knockin' at the door\nA6\nSomebody's ringin' the bell\nE7/A\nDo me a favor\nD/A                      Amaj7   A6\nOpen the door and let 'em in",
+   "sheetBars": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Amaj7",
+    "A6",
+    "Amaj7",
+    "A6",
+    "E7/A",
+    "D/A",
+    "Amaj7",
+    "A6"
+   ],
+   "lyrics": "Someone's knockin' at the door\nSomebody's ringin' the bell\nSomeone's knockin' at the door\nSomebody's ringin' the bell\nDo me a favor\nOpen the door and let 'em in, yeah-eah-eah, let 'em in",
+   "sheet": "Amaj7\nSomeone's knockin' at the door\nA6\nSomebody's ringin' the bell\nAmaj7\nSomeone's knockin' at the door\nA6\nSomebody's ringin' the bell\nE7/A\nDo me a favor\nD/A                      Amaj7   A6\nOpen the door and let 'em in, yeah-eah-eah, let 'em in",
+   "sheetBars": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Interlude 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Amaj7",
+    "A6",
+    "Amaj7",
+    "A6",
+    "E7/A",
+    "D/A",
+    "Amaj7",
+    "A6"
+   ],
+   "lyrics": "",
+   "sheet": "| Amaj7 | A6 | Amaj7 | A6 |\n| E7/A | D/A | Amaj7 | A6 |",
+   "sheetBars": [
+    4,
+    4
+   ]
+  },
+  {
+   "name": "Middle 8 no 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em",
+    "Em",
+    "Em",
+    "A",
+    "Emaj7",
+    "Emaj7",
+    "E7",
+    "E6",
+    "Em",
+    "Em",
+    "A",
+    "Em"
+   ],
+   "lyrics": "Sister Suzie, Brother John\nMartin Luther, Phil and Don\nBrother Michael, Auntie Gin\nOpen the door and let 'em i - i - in,   oh ye - ah",
+   "sheet": "Em             A\nSister Suzie, Brother John\nEm             A\nMartin Luther, Phil and Don\nEm                A\nBrother Michael, Auntie Gin\nEm                 E              Emaj7  E7   E6  E\nOpen the door and let 'em i - i - in,   oh ye - ah",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "name": "Solo",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Amaj7",
+    "A6",
+    "Amaj7",
+    "A6",
+    "E7/A"
+   ],
+   "lyrics": "",
+   "sheet": "| Amaj7 | A6 | Amaj7 | A6 |\n| E7/A | D/A | Amaj7 | A6 |",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    2
+   ]
+  },
+  {
+   "name": "Middle 8 no 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em",
+    "Em",
+    "A",
+    "Em",
+    "Em7",
+    "E",
+    "E7",
+    "E7",
+    "E6",
+    "E"
+   ],
+   "lyrics": "Sister Suzie, Brother John\nMartin Luther, Phil and Don\nUncle Ernie, Auntie Gin\nOpen the door and let 'em i - i - in,   oh ye - ah",
+   "sheet": "Em             A\nSister Suzie, Brother John\nEm             A\nMartin Luther, Phil and Don\nEm           A7\nUncle Ernie, Auntie Gin\nEm7                E              Emaj7  E7   E6  E\nOpen the door and let 'em i - i - in,   oh ye - ah",
+   "sheetBars": [
+    3,
+    2,
+    2,
+    3
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Verse 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Amaj7",
+    "A6",
+    "Amaj7",
+    "A6",
+    "E7/A",
+    "D/A",
+    "Amaj7",
+    "Amaj7",
+    "A6",
+    "A6",
+    "Amaj7",
+    "Amaj7",
+    "A6"
+   ],
+   "lyrics": "Someone's knockin' at the door\nSomebody's ringin' the bell\nSomeone's knockin' at the door\nSomebody's ringin' the bell\nDo me a favor\nOpen the door and let 'em in, oh yeah, yeah, let 'em in",
+   "sheet": "Amaj7\nSomeone's knockin' at the door\nA6\nSomebody's ringin' the bell\nAmaj7\nSomeone's knockin' at the door\nA6\nSomebody's ringin' the bell\nE7/A\nDo me a favor\nD/A                      Amaj7   A6\nOpen the door and let 'em in, oh yeah, yeah, let 'em in",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    7
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Interlude 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Amaj7",
+    "A6",
+    "Amaj7"
+   ],
+   "lyrics": "",
+   "sheet": "| Amaj7 | A6 | Amaj7 | A6 |\n| E7/A | D/A | Amaj7 | A6 |",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Middle 8 no 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em",
+    "Em",
+    "A",
+    "Em",
+    "A7",
+    "Em7",
+    "E",
+    "E7",
+    "E7",
+    "E6",
+    "E"
+   ],
+   "lyrics": "Sister Suzie, Brother John\nMartin Luther, Phil and Don\nUncle Ernie, Uncle Lin\nOpen the door and let 'em i - i - in,   oh ye - ah",
+   "sheet": "Em             A\nSister Suzie, Brother John\nEm             A\nMartin Luther, Phil and Don\nEm           A7\nUncle Ernie, Uncle Lin\nEm7                E              Emaj7  E7   E6  E\nOpen the door and let 'em i - i - in,   oh ye - ah",
+   "sheetBars": [
+    3,
+    2,
+    3,
+    3
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Verse 4",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Amaj7",
+    "Amaj7",
+    "E7/A",
+    "D/A",
+    "Amaj7",
+    "A6",
+    "A6",
+    "A6",
+    "A6",
+    "A6",
+    "A6",
+    "A6",
+    "A6",
+    "A6"
+   ],
+   "lyrics": "Someone's knockin' at the door\nSomebody's ringin' the bell\nSomeone's knockin' at the door\nSomebody's ringin' the bell\nDo me a favor\nOpen the door and let 'em in, yeah, yeah, yeah, yeah",
+   "sheet": "Amaj7\nSomeone's knockin' at the door\nA6\nSomebody's ringin' the bell\nAmaj7\nSomeone's knockin' at the door\nA6\nSomebody's ringin' the bell\nE7/A\nDo me a favor\nD/A                      Amaj7   A6\nOpen the door and let 'em in, yeah, yeah, yeah, yeah",
+   "sheetBars": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    9
+   ]
+  },
+  {
+   "name": "Interlude 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Amaj7",
+    "A6",
+    "Amaj7",
+    "A6"
+   ],
+   "lyrics": "",
+   "sheet": "| Amaj7 | A6 | Amaj7 | A6 |",
+   "sheetBars": [
+    4
+   ]
+  },
+  {
+   "name": "Coda",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "E7/A",
+    "Amaj7",
+    "E7/A",
+    "E7/A",
+    "D/A"
+   ],
+   "lyrics": "",
+   "sheet": "| E7/A | D/A | Amaj7 | A6 |\n| E7/A | D/A | Amaj7 | A6 |\n| E7/A | D/A | Amaj7 | A6 Amaj7 |",
+   "sheetBars": [
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Fade out",
+   "groove": "rock",
+   "fill": false,
+   "bars": [
+    "Amaj7",
+    "A6",
+    "E7/A"
+   ],
+   "fade": true
+  }
+ ],
+ "rev": 10,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "audio": {
+  "barTimes": [
+   0.911,
+   3.611,
+   6.311,
+   9.011,
+   11.671,
+   14.361,
+   17.071,
+   19.781,
+   22.501,
+   25.231,
+   27.961,
+   30.691,
+   33.391,
+   36.091,
+   38.771,
+   41.471,
+   44.191,
+   46.901,
+   49.681,
+   52.441,
+   55.171,
+   57.881,
+   60.601,
+   63.301,
+   66.061,
+   68.791,
+   71.511,
+   74.251,
+   76.991,
+   79.721,
+   82.461,
+   85.211,
+   87.941,
+   90.691,
+   93.431,
+   96.151,
+   98.901,
+   101.641,
+   104.351,
+   107.051,
+   109.731,
+   112.451,
+   115.131,
+   117.911,
+   119.731,
+   122.021,
+   124.741,
+   127.451,
+   130.181,
+   132.891,
+   135.611,
+   138.321,
+   141.021,
+   143.721,
+   146.451,
+   149.201,
+   151.911,
+   154.621,
+   157.351,
+   160.091,
+   162.761,
+   165.571,
+   167.831,
+   169.661,
+   172.341,
+   175.051,
+   177.791,
+   180.511,
+   183.261,
+   185.981,
+   188.731,
+   191.471,
+   194.201,
+   196.941,
+   199.681,
+   202.421,
+   205.141,
+   207.831,
+   210.501,
+   213.171,
+   215.861,
+   218.591,
+   221.321,
+   224.011,
+   226.731,
+   229.471,
+   232.171,
+   234.961,
+   236.761,
+   239.051,
+   241.751,
+   244.461,
+   247.171,
+   249.881,
+   252.611,
+   255.361,
+   258.111,
+   260.851,
+   263.591,
+   266.321,
+   269.051,
+   271.731,
+   274.451,
+   277.181,
+   279.901,
+   282.621,
+   285.351,
+   288.071,
+   290.801,
+   293.521,
+   296.261,
+   298.991,
+   301.721,
+   304.451,
+   307.181,
+   309.911
+  ],
+  "stems": {
+   "drums": "local/audio/wings-let-em-in/drums.mp3",
+   "bass": "local/audio/wings-let-em-in/bass.mp3",
+   "guitar": "local/audio/wings-let-em-in/guitar.mp3",
+   "piano": "local/audio/wings-let-em-in/piano.mp3",
+   "other": "local/audio/wings-let-em-in/other.mp3",
+   "vocals": "local/audio/wings-let-em-in/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs (htdemucs + hdemucs_mmi); guitar/piano split from the 6-source model's ratios. local/audio/ is not in git.",
+  "fills": [
+   2,
+   70,
+   96,
+   102,
+   104,
+   106,
+   108,
+   111
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 25.0,
+   "attack_ms": -14.4
+  },
+  "firstSound": 0.03,
+  "level": {
+   "db": 0.9,
+   "lufs": -18.9,
+   "peak": -1.5,
+   "target": -18.0
+  }
+ },
+ "capo": 1,
+ "check": {
+  "heard": 0.97,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Intro, Interlude 1, Solo, Interlude 2, Interlude 3, Coda"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Middle 8 no 1\": 13 -> 12 bars (starts bar 36)",
+    "\"Verse 3\": 12 -> 13 bars (starts bar 63)",
+    "\"Interlude 2\": 4 -> 3 bars (starts bar 76)",
+    "\"Verse 4\": 13 -> 14 bars (starts bar 90)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: A with Em and Emaj7 borrowed; chromatic"
+ }
+}

@@ -1,0 +1,353 @@
+{
+ "id": "gregg-allman-these-days",
+ "title": "These Days",
+ "artist": "Gregg Allman (Laid Back, 1973)",
+ "bpm": 74,
+ "time": "4/4",
+ "groove": "ballad",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "D",
+    "D",
+    "A",
+    "Bm",
+    "A",
+    "G",
+    "D",
+    "A"
+   ],
+   "lyrics": "",
+   "sheet": "D A Bm A G\nD A Bm A G",
+   "repeat": 1,
+   "sheetBars": [
+    5,
+    3
+   ]
+  },
+  {
+   "name": "Verse",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "D",
+    "D",
+    "Bm",
+    "D",
+    "D",
+    "D",
+    "A",
+    "G",
+    "D",
+    "A",
+    "D",
+    "Bm"
+   ],
+   "lyrics": "Well I've been out walking\nI don't do that much talking these days\nThese days, these days I seem to think a lot\nAbout the things I forgot to do, for you\nAnd all the times I had a chance to",
+   "sheet": "     D             Bm     G\nWell I've been out walking\n        D            Bm     G\nI don't do that much talking these days\nA           G\nThese days, these days I seem to think a lot\n                             D       A\nAbout the things I forgot to do, for you\n    D       Bm     G\nAnd all the times I had a chance to",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    1,
+    3,
+    3,
+    3
+   ],
+   "guessed": [
+    4
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Verse",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "D",
+    "D",
+    "Bm",
+    "Bm",
+    "Bm",
+    "G",
+    "G",
+    "D",
+    "D",
+    "D",
+    "Bm",
+    "Bm"
+   ],
+   "lyrics": "Well I've had a lover\nI don't think I'll risk another these days\nThese days, these days I seem to be afraid\nLive the life that I've made in song\nBut it's just that I have been losing, so long",
+   "sheet": "     D          Bm  G\nWell I've had a lover\n        D               Bm     G          A\nI don't think I'll risk another these days\n            G\nThese days, these days I seem to be afraid\n                                D    A\nLive the life that I've made in song\n         D           Bm       G\nBut it's just that I have been losing, so long",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "name": "Instrumental",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "D",
+    "D",
+    "A",
+    "A",
+    "Bm",
+    "Bm",
+    "Bm",
+    "Bm",
+    "A",
+    "A"
+   ],
+   "lyrics": "",
+   "sheet": "D A Bm A G\nD A Bm A G A",
+   "repeat": 1,
+   "sheetBars": [
+    4,
+    6
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "G",
+    "D",
+    "Bm",
+    "G",
+    "G",
+    "D"
+   ],
+   "lyrics": "These days I sit on the corner stone\nCount the time in quarter tones of ten, my friend\nAnd now I believe I want to see myself again",
+   "sheet": "      G\nThese days I sit on the corner stone\n                                   D       A\nCount the time in quarter tones of ten, my friend\n    D     Bm               G\nAnd now I believe I want to see myself again",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "name": "Instrumental",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "D",
+    "D",
+    "Bm",
+    "G",
+    "D",
+    "Bm",
+    "G",
+    "G",
+    "A",
+    "D",
+    "Bm"
+   ],
+   "lyrics": "",
+   "sheet": "D Bm G\nD Bm G A",
+   "repeat": 1,
+   "sheetBars": [
+    6,
+    5
+   ]
+  },
+  {
+   "name": "Chorus/Outro",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "G",
+    "Bm",
+    "Bm",
+    "A",
+    "D",
+    "D",
+    "G",
+    "A",
+    "A",
+    "D",
+    "Bm"
+   ],
+   "lyrics": "These days I sit on the corner stone\nCount the time in quarter tones till ten, my friend\nPlease don't confront me with my failure\nI'm aware of them",
+   "sheet": "      G\nThese days I sit on the corner stone\n                                     D       A\nCount the time in quarter tones till ten, my friend\n             D           Bm  A  G\nPlease don't confront me with my failure\n             D\nI'm aware of them",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "A",
+    "D"
+   ],
+   "lyrics": "",
+   "sheet": "A Bm A G D",
+   "repeat": 1,
+   "sheetBars": [
+    2
+   ]
+  }
+ ],
+ "rev": 15,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "audio": {
+  "stems": {
+   "drums": "local/audio/gregg-allman-these-days/drums.mp3",
+   "bass": "local/audio/gregg-allman-these-days/bass.mp3",
+   "guitar": "local/audio/gregg-allman-these-days/guitar.mp3",
+   "piano": "local/audio/gregg-allman-these-days/piano.mp3",
+   "other": "local/audio/gregg-allman-these-days/other.mp3",
+   "vocals": "local/audio/gregg-allman-these-days/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   1.14,
+   4.397,
+   7.642,
+   10.904,
+   14.132,
+   17.371,
+   20.622,
+   23.832,
+   27.234,
+   30.45,
+   33.706,
+   36.917,
+   40.167,
+   43.407,
+   46.628,
+   49.827,
+   53.06,
+   56.317,
+   59.597,
+   62.807,
+   66.011,
+   69.256,
+   72.472,
+   75.723,
+   78.945,
+   82.195,
+   85.452,
+   88.685,
+   91.942,
+   95.187,
+   98.432,
+   101.7,
+   104.968,
+   108.19,
+   111.383,
+   114.593,
+   117.78,
+   120.979,
+   124.189,
+   127.387,
+   130.603,
+   133.831,
+   137.145,
+   140.338,
+   143.519,
+   146.735,
+   149.951,
+   153.19,
+   156.401,
+   159.582,
+   162.798,
+   165.967,
+   169.108,
+   172.231,
+   175.4,
+   178.541,
+   181.757,
+   184.955,
+   188.136,
+   191.451,
+   194.638,
+   197.813,
+   201.012,
+   204.402,
+   207.548,
+   210.805,
+   213.963,
+   217.167,
+   220.435,
+   223.675,
+   226.891,
+   230.147,
+   233.375
+  ],
+  "fills": [
+   3,
+   19,
+   33,
+   37,
+   52,
+   55,
+   62,
+   69
+  ],
+  "grid": {
+   "attack_ms": -8.6
+  },
+  "firstSound": 0.23,
+  "level": {
+   "db": 9.1,
+   "lufs": -27.1,
+   "peak": -6.8,
+   "target": -18.0
+  }
+ },
+ "capo": 2,
+ "check": {
+  "heard": 0.88,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Intro, Instrumental, Instrumental, Outro"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Verse\": 18 -> 12 bars (starts bar 9)",
+    "\"Verse\": 7 -> 12 bars (starts bar 21)",
+    "\"Instrumental\": 9 -> 10 bars (starts bar 33)",
+    "\"Chorus/Outro\": 10 -> 11 bars (starts bar 60)",
+    "\"Outro\": 3 -> 2 bars (starts bar 71)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": -1,
+  "scale": 0,
+  "why": "in key: Gregg Allman's slow ballad in D; key mode but very light \u2014 his phrasing is the song"
+ }
+}

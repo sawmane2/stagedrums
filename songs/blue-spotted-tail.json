@@ -1,0 +1,228 @@
+{
+ "id": "fleet-foxes-blue-spotted-tail",
+ "title": "Blue Spotted Tail",
+ "artist": "Fleet Foxes (Helplessness Blues, 2011)",
+ "bpm": 100,
+ "time": "4/4",
+ "groove": "ballad",
+ "feel": "loose",
+ "rev": 2,
+ "band": {
+  "bass": "off",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "notes": "Capo 7 \u2014 the chord names are the shapes you play, not the sounding key. No recording yet: bar counts are a sensible guess and will be fitted to the take once the audio is added.",
+ "sections": [
+  {
+   "name": "Verse 1",
+   "groove": "ballad",
+   "bars": [
+    "C",
+    "F",
+    "C",
+    "C",
+    "Am",
+    "Em",
+    "F",
+    "F",
+    "Dm",
+    "Am",
+    "Em",
+    "F",
+    "C",
+    "F",
+    "Am",
+    "Am"
+   ],
+   "sheet": "C                F                  C\n Why in the night sky are the lights hung?\nAm               Em                F\n Why is the Earth moving 'round the sun?\nDm              Am             Em             F\n Floating in the vacuum with no purpose, not a one\nC                F                  Am\n Why in the night sky are the lights hung?",
+   "sheetBars": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "fill": true,
+   "lyrics": "Why in the night sky are the lights hung?\nWhy is the Earth moving 'round the sun?\nFloating in the vacuum with no purpose, not a one\nWhy in the night sky are the lights hung?"
+  },
+  {
+   "name": "Fill 1",
+   "groove": "ballad",
+   "bars": [
+    "C",
+    "C"
+   ],
+   "sheet": "C\n (walking fill: A string 0-2-3-2-0, E string 3-1-3-1, back to 3)",
+   "sheetBars": [
+    2
+   ],
+   "lyrics": "(walking fill: A string 0-2-3-2-0, E string 3-1-3-1, back to 3)"
+  },
+  {
+   "name": "Verse 2",
+   "groove": "ballad",
+   "bars": [
+    "C",
+    "F",
+    "C",
+    "C",
+    "Am",
+    "Em",
+    "F",
+    "F",
+    "Dm",
+    "Am",
+    "Em",
+    "F",
+    "C",
+    "F",
+    "Am",
+    "Am"
+   ],
+   "sheet": "C                F           C\n Why is life made only for to end?\nAm          Em               F\n Why do I do all this waiting then?\nDm                  Am                Em       F\n Why this frightened part of me that's fated to pretend?\nC                F           Am\n Why is life made only for to end?",
+   "sheetBars": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "fill": true,
+   "lyrics": "Why is life made only for to end?\nWhy do I do all this waiting then?\nWhy this frightened part of me that's fated to pretend?\nWhy is life made only for to end?"
+  },
+  {
+   "name": "Fill 2",
+   "groove": "ballad",
+   "bars": [
+    "C",
+    "C"
+   ],
+   "sheet": "C\n (walking fill: A string 0-2-3-2-0, E string 3-1-3-1, back to 3)",
+   "sheetBars": [
+    2
+   ],
+   "lyrics": "(walking fill: A string 0-2-3-2-0, E string 3-1-3-1, back to 3)"
+  },
+  {
+   "name": "Verse 3",
+   "groove": "ballad",
+   "bars": [
+    "C",
+    "F",
+    "C",
+    "C",
+    "Am",
+    "Em",
+    "F",
+    "F",
+    "Dm",
+    "Am",
+    "Em",
+    "F",
+    "C",
+    "F",
+    "Am",
+    "Am"
+   ],
+   "sheet": "C           F          C\n In the city only for a while\nAm               Em              F\n Here to face the fortune and the bile\nDm                 Am       Em                F\n I heard you on the radio, I couldn't help but smile\nC           F          Am\n In the city only for a while",
+   "sheetBars": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "fill": true,
+   "lyrics": "In the city only for a while\nHere to face the fortune and the bile\nI heard you on the radio, I couldn't help but smile\nIn the city only for a while"
+  },
+  {
+   "name": "Fill 3",
+   "groove": "ballad",
+   "bars": [
+    "C",
+    "C"
+   ],
+   "sheet": "C\n (walking fill: A string 0-2-3-2-0, E string 3-1-3-1, back to 3)",
+   "sheetBars": [
+    2
+   ],
+   "lyrics": "(walking fill: A string 0-2-3-2-0, E string 3-1-3-1, back to 3)"
+  },
+  {
+   "name": "Bridge",
+   "groove": "ballad",
+   "bars": [
+    "Bb6",
+    "Bb6",
+    "Bm7",
+    "Bm7",
+    "F#sus",
+    "F#",
+    "C/G",
+    "G"
+   ],
+   "sheet": "Bb6  Bm7\nF#sus  F#\nC/G  G\n (bridge)",
+   "sheetBars": [
+    3,
+    3,
+    2
+   ],
+   "lyrics": "(bridge)"
+  },
+  {
+   "name": "Verse 4 (outro)",
+   "groove": "ballad",
+   "bars": [
+    "C",
+    "F",
+    "C",
+    "C",
+    "Am",
+    "Em",
+    "F",
+    "F",
+    "Dm",
+    "Am",
+    "Em",
+    "F",
+    "C",
+    "F",
+    "Am",
+    "Am"
+   ],
+   "sheet": "C                F                  C\n Why in the night sky are the lights hung?\nAm               Em                F\n Why is the Earth moving 'round the sun?\nDm              Am             Em             F\n Floating in the vacuum with no purpose, not a one\nC                F                  Am\n Why in the night sky are the lights hung?",
+   "sheetBars": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "fill": true,
+   "lyrics": "Why in the night sky are the lights hung?\nWhy is the Earth moving 'round the sun?\nFloating in the vacuum with no purpose, not a one\nWhy in the night sky are the lights hung?"
+  },
+  {
+   "name": "Ending",
+   "groove": "ballad",
+   "bars": [
+    "C"
+   ],
+   "sheet": "C\n (end on C)",
+   "sheetBars": [
+    1
+   ],
+   "lyrics": "(end on C)"
+  }
+ ],
+ "capo": 7,
+ "check": {
+  "heard": null,
+  "notes": [],
+  "on": "2026-09-14"
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": -1,
+  "scale": 0,
+  "why": "in key: soft solo folk vocal; chart borrows Bb6 and F# but the melody stays in C; gentle and slow so it never sounds tuned"
+ }
+}

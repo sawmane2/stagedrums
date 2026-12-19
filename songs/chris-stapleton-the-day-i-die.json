@@ -1,0 +1,386 @@
+{
+ "id": "chris-stapleton-the-day-i-die",
+ "title": "The Day I Die",
+ "artist": "Chris Stapleton",
+ "bpm": 67,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "G",
+    "G",
+    "G",
+    "G"
+   ],
+   "lyrics": "",
+   "sheet": "G  Cadd9  G  Cadd9",
+   "repeat": 1,
+   "sheetBars": [
+    4
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "D",
+    "D",
+    "Am",
+    "Am",
+    "Am",
+    "G"
+   ],
+   "lyrics": "When my heart stops breakin'\nWhen my eyes won't cry\nWhen there's a day I can live without you, baby\nIt'll be the day I die",
+   "sheet": "        G           Cadd9\nWhen my heart stops breakin'\n        Em7        Dsus4 D\nWhen my eyes won't cry\n               Em7                Cadd9\nWhen there's a day I can live without you, baby\n        Am   Cadd9 G\nIt'll be the day I die",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "D",
+    "D",
+    "Cadd9",
+    "Cadd9",
+    "D",
+    "Em"
+   ],
+   "lyrics": "I had never ever, ever hurt this way\nThe pain is almost more than I can take\nI'd give anythin' for you to stay with me\nAnd never say, \"Goodbye\"",
+   "sheet": "D           Cadd9                G\nI had never ever, ever hurt this way\n    D              Cadd9           G\nThe pain is almost more than I can take\nD           Cadd9            Em\nI'd give anythin' for you to stay with me\n                    Dsus4 D\nAnd never say, \"Goodbye\"",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    1,
+    2,
+    1
+   ],
+   "guessed": [
+    0
+   ],
+   "sheetLead": 2
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "Em7",
+    "D",
+    "D",
+    "Cadd9",
+    "Cadd9",
+    "Cadd9",
+    "Em7"
+   ],
+   "lyrics": "When my heart stops breakin'\nWhen my eyes won't cry\nWhen there's a day I can live without you, baby\nIt'll be the day I die",
+   "sheet": "        G           Cadd9\nWhen my heart stops breakin'\n        Em7        Dsus4 D\nWhen my eyes won't cry\n               Em7                Cadd9\nWhen there's a day I can live without you, baby\n        Am   Cadd9 G\nIt'll be the day I die",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "G",
+    "G",
+    "D",
+    "Em",
+    "D",
+    "D"
+   ],
+   "lyrics": "I don't understand the reasons why\nWas every \"I love you\" a lover's lie?\nPlease, tell me that you felt it at the time\nAnd that what we had was real",
+   "sheet": "D            Cadd9             G\nI don't understand the reasons why\n    D             Cadd9          G\nWas every \"I love you\" a lover's lie?\n        D                Cadd9          Em\nPlease, tell me that you felt it at the time\n                         D\nAnd that what we had was real",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "Cadd9",
+    "Dsus4",
+    "D",
+    "Cadd9",
+    "Am",
+    "Cadd9",
+    "G",
+    "G",
+    "G",
+    "Cadd9"
+   ],
+   "lyrics": "When my heart stops breakin'\nWhen my eyes won't cry\nWhen there's a day I can live without you, baby\nIt'll be the day I die",
+   "sheet": "        G           Cadd9\nWhen my heart stops breakin'\n        Em7        Dsus4 D\nWhen my eyes won't cry\n               Em7                Cadd9\nWhen there's a day I can live without you, baby\n        Am   Cadd9 G\nIt'll be the day I die",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "name": "Solo",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G"
+   ],
+   "lyrics": "",
+   "sheet": "G  Cadd9  Am Cadd9 G",
+   "repeat": 1,
+   "sheetBars": [
+    1
+   ]
+  },
+  {
+   "name": "Bridge",
+   "groove": "half-time",
+   "fill": true,
+   "bars": [
+    "Cadd9",
+    "Em",
+    "D/F#"
+   ],
+   "lyrics": "I have nothin' if I don't have you\nThis is all I'm lookin' forward to",
+   "sheet": "Cadd9                          Em\nI have nothin' if I don't have you\nG                               D/F#\nThis is all I'm lookin' forward to",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "Em7",
+    "Em7",
+    "Cadd9",
+    "Am",
+    "G",
+    "G",
+    "Cadd9",
+    "Dsus4",
+    "D"
+   ],
+   "lyrics": "'Cause when my heart stops breakin'\nWhen my eyes won't cry\nWhen there's a day I can live without you, baby\nIt'll be the day I die\nOh, it'll be the day I die",
+   "sheet": "               G           Cadd9\n'Cause when my heart stops breakin'\n        Em7        Dsus4 D\nWhen my eyes won't cry\n               Em7                Cadd9\nWhen there's a day I can live without you, baby\n        Am   Cadd9 G\nIt'll be the day I die\n           Am    Cadd9 G\nOh, it'll be the day I die",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    1,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Cadd9",
+    "Cadd9",
+    "Cadd9",
+    "Cadd9",
+    "G",
+    "G",
+    "Cadd9"
+   ],
+   "lyrics": "",
+   "sheet": "Cadd9  G  Cadd9  G\nCadd9  G  Cadd9",
+   "repeat": 1,
+   "sheetBars": [
+    5,
+    2
+   ]
+  },
+  {
+   "name": "Fade out",
+   "groove": "rock",
+   "fill": false,
+   "bars": [
+    "Cadd9",
+    "G",
+    "G"
+   ],
+   "repeat": 1,
+   "fade": true
+  }
+ ],
+ "rev": 9,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "chartBars": 84,
+ "audio": {
+  "stems": {
+   "drums": "local/audio/chris-stapleton-the-day-i-die/drums.mp3",
+   "bass": "local/audio/chris-stapleton-the-day-i-die/bass.mp3",
+   "guitar": "local/audio/chris-stapleton-the-day-i-die/guitar.mp3",
+   "vocals": "local/audio/chris-stapleton-the-day-i-die/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   0.475,
+   4.005,
+   7.545,
+   11.045,
+   14.545,
+   18.185,
+   21.805,
+   25.395,
+   28.985,
+   32.515,
+   36.035,
+   39.615,
+   43.185,
+   46.775,
+   50.355,
+   53.945,
+   57.515,
+   61.105,
+   64.665,
+   68.215,
+   71.925,
+   75.575,
+   79.245,
+   82.825,
+   86.425,
+   90.035,
+   93.645,
+   97.255,
+   100.895,
+   104.515,
+   108.105,
+   111.675,
+   115.275,
+   118.865,
+   122.425,
+   126.115,
+   129.735,
+   133.335,
+   136.925,
+   140.565,
+   144.195,
+   147.795,
+   151.395,
+   154.955,
+   158.535,
+   162.145,
+   165.765,
+   169.335,
+   172.945,
+   176.515,
+   180.155,
+   183.755,
+   187.355,
+   190.845,
+   194.445,
+   197.995,
+   201.565,
+   205.125,
+   208.695,
+   212.255,
+   215.755,
+   219.295,
+   222.805,
+   226.345,
+   229.845,
+   233.395,
+   236.92,
+   240.445,
+   243.97
+  ],
+  "fills": [
+   11,
+   19,
+   23,
+   26,
+   42,
+   52,
+   54,
+   56
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 20.0,
+   "attack_ms": -15.4
+  },
+  "firstSound": 0.18,
+  "startsAt": 0.18,
+  "level": {
+   "db": 2.0,
+   "lufs": -20.0,
+   "peak": -0.4,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 0.96,
+  "notes": [
+   "these ran far longer than the sheet describes, so the recording probably has a repeat or an instrumental the chart is missing: Outro (19 bars for 2 lines)",
+   "length interpolated, not measured (no words to go on): Outro"
+  ],
+  "on": "2026-10-20",
+  "fit": {
+   "on": "2026-09-27",
+   "grid": "B",
+   "notes": [
+    "\"Intro\": 7 -> 4 bars (starts bar 1)",
+    "\"Chorus\": 6 -> 7 bars (starts bar 5)",
+    "\"Verse 1\": 5 -> 7 bars (starts bar 12)"
+   ]
+  }
+ },
+ "capo": 3,
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: ballad in B\u266d (capo 3) with long held notes; chromatic, light, slow"
+ }
+}

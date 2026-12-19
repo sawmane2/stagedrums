@@ -14,13 +14,14 @@
     "A5",
     "A5",
     "A5",
+    "A5",
     "A5"
    ],
    "crash": false,
    "sheet": "A5\n (main riff)",
    "lyrics": "(main riff)",
    "sheetBars": [
-    5
+    6
    ]
   },
   {
@@ -52,12 +53,11 @@
    "bars": [
     "G D",
     "G D",
-    "A5",
+    "G D",
+    "G D",
     "A5",
     "G D",
-    "A",
     "G D",
-    "A",
     "A"
    ],
    "crash": true,
@@ -66,7 +66,7 @@
     2,
     2,
     2,
-    3
+    2
    ],
    "sheet": "G     D    G     D\n Any time, any day,\nA5\n (main riff)\nG         D         A\n When the sun shines on its way,\nG         D          A\n This is what you'll hear me say",
    "lyrics": "Any time, any day,\n(main riff)\nWhen the sun shines on its way,\nThis is what you'll hear me say"
@@ -82,12 +82,13 @@
     "A5",
     "A5",
     "A5",
+    "A5",
     "A5"
    ],
    "sheet": "A5\n (lead)",
    "lyrics": "(lead)",
    "sheetBars": [
-    8
+    9
    ]
   },
   {
@@ -146,13 +147,14 @@
    "crash": true,
    "fill": true,
    "sheetBars": [
-    2,
-    2,
+    3,
+    1,
     2,
     3
    ],
    "sheet": "G     D    G     D\n Any time, any day,\nA5\n (main riff)\nG         D         A\n When the sun shines on its way,\nG         D          A\n This is what you'll hear me say",
-   "lyrics": "Any time, any day,\n(main riff)\nWhen the sun shines on its way,\nThis is what you'll hear me say"
+   "lyrics": "Any time, any day,\n(main riff)\nWhen the sun shines on its way,\nThis is what you'll hear me say",
+   "sheetLead": 2
   },
   {
    "name": "Lead 2",
@@ -183,98 +185,97 @@
     "A5",
     "A5",
     "A5",
-    "A5",
     "A5"
    ],
    "fill": true,
    "sheet": "A5\n (main riff, to the fade)",
    "lyrics": "(main riff, to the fade)",
    "sheetBars": [
-    8
+    7
    ]
   }
  ],
- "rev": 8,
+ "rev": 12,
  "audio": {
   "barTimes": [
-   1.091,
-   3.036,
-   4.981,
-   6.943,
-   8.934,
-   10.902,
-   12.893,
-   14.925,
-   16.927,
-   18.947,
-   20.944,
-   22.994,
-   25.054,
-   27.098,
-   29.141,
-   31.19,
-   33.222,
-   35.248,
-   37.291,
-   39.364,
-   41.395,
-   43.462,
-   45.581,
-   47.595,
-   49.72,
-   51.844,
-   53.923,
-   56.036,
-   58.12,
-   60.233,
-   62.346,
-   64.383,
-   66.444,
-   68.516,
-   70.577,
-   72.632,
-   74.704,
-   76.765,
-   78.814,
-   80.887,
-   82.982,
-   85.06,
-   87.121,
-   89.176,
-   91.278,
-   93.344,
-   95.399,
-   97.454,
-   99.538,
-   101.605,
-   103.712,
-   105.674,
-   107.584,
-   109.703,
-   111.816,
-   113.9,
-   115.943,
-   118.039,
-   120.111,
-   122.149,
-   124.175,
-   126.253,
-   128.325,
-   130.374,
-   132.441,
-   134.502,
-   136.574,
-   138.67
+   0.576,
+   2.526,
+   4.456,
+   6.426,
+   8.406,
+   10.406,
+   12.376,
+   14.396,
+   16.406,
+   18.426,
+   20.436,
+   22.476,
+   24.516,
+   26.566,
+   28.606,
+   30.666,
+   32.676,
+   34.726,
+   36.746,
+   38.816,
+   40.846,
+   42.906,
+   44.966,
+   47.066,
+   49.176,
+   51.286,
+   53.376,
+   55.486,
+   57.566,
+   59.666,
+   61.786,
+   63.816,
+   65.916,
+   67.996,
+   70.056,
+   72.096,
+   74.176,
+   76.226,
+   78.296,
+   80.346,
+   82.446,
+   84.506,
+   86.586,
+   88.626,
+   90.726,
+   92.786,
+   94.876,
+   96.916,
+   98.986,
+   101.046,
+   103.146,
+   105.166,
+   107.106,
+   109.146,
+   111.266,
+   113.366,
+   115.406,
+   117.496,
+   119.566,
+   121.606,
+   123.626,
+   125.716,
+   127.806,
+   129.856,
+   131.926,
+   133.966,
+   136.056,
+   138.116
   ],
   "fills": [
-   2,
    4,
-   12,
+   13,
    16,
-   31,
+   19,
    33,
-   41,
-   65
+   45,
+   48,
+   63
   ],
   "stems": {
    "drums": "local/audio/mountain-sittin-on-a-rainbow/drums.mp3",
@@ -292,11 +293,45 @@
   "mix": {
    "drums": 1,
    "bass": 1,
-   "guitar": 1,
+   "guitar": 0,
    "other": 1,
    "vocals": 0
   },
   "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
-  "format": "vbr"
+  "format": "vbr",
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 25.0,
+   "attack_ms": -28.7
+  },
+  "firstSound": 0.0,
+  "level": {
+   "db": 0.0,
+   "lufs": -18.0,
+   "peak": -2.3,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 0.5,
+  "notes": [
+   "only 50% of the words were found \u2014 the line placement was left as the sheet had it, not measured. Worth doing by hand on the Sync page."
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "sections kept where they were; lines re-placed in: Chorus 1, Verse 2, Chorus 2"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: A with a G (flat 7) \u2014 rock mixolydian; chromatic"
  }
 }

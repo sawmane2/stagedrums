@@ -1,0 +1,507 @@
+{
+ "id": "rhcp-wet-sand",
+ "title": "Wet Sand",
+ "artist": "Red Hot Chili Peppers (Stadium Arcadium, 2006)",
+ "bpm": 87,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "G",
+    "D",
+    "Em"
+   ],
+   "lyrics": "",
+   "sheet": "| G | D | Em | Bm |",
+   "sheetBars": [
+    3
+   ],
+   "repeat": 1,
+   "syncStale": true
+  },
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "D",
+    "Em",
+    "Bm",
+    "G",
+    "D",
+    "Em",
+    "Bm",
+    "G",
+    "D",
+    "Em",
+    "Em"
+   ],
+   "lyrics": "My shadow side, so amplified\nKeeps coming back dissatisfied\nElementary son, but it's so\nMy love affair with everywhere\nWas innocent, why do you care\nSomeone stop the car,\nTime to go\nYou're the best I know",
+   "sheet": "G\nMy shadow side, so amplified\nD\nKeeps coming back dissatisfied\nEm                       Bm\nElementary son, but it's so\nG\nMy love affair with everywhere\nD\nWas innocent, why do you care\nEm\nSomeone stop the car,\nBm\nTime to go\nG    D                  Em      Bm\nYou're the best I know",
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "D",
+    "Bm",
+    "G",
+    "D",
+    "Em",
+    "Bm",
+    "G"
+   ],
+   "lyrics": "My sunny side has up and died\nI'm betting there when we collide\nThe universe will shift into a low\nThe travesties that we have seen are\nTreating me like Benzedrine\nAutomatic laughter from a pro",
+   "sheet": "G\nMy sunny side has up and died\nD\nI'm betting there when we collide\nEm                         Bm\nThe universe will shift into a low\nG\nThe travesties that we have seen are\nD\nTreating me like Benzedrine\nEm                        Bm\nAutomatic laughter from a pro",
+   "sheetBars": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "Pre-chorus 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em",
+    "G",
+    "D",
+    "Em",
+    "Em",
+    "G",
+    "D",
+    "Em",
+    "Em"
+   ],
+   "lyrics": "My what a good day for a walk outside\nI'd like to get to know you a little better baby, God knows that I really tried\nMy what a good day for a take out bride\nI'd like to say we did it for the better of",
+   "sheet": "Em        G             D         Em\nMy what a good day for a walk outside\nEm                 G                             D                 Em\nI'd like to get to know you a little better baby, God knows that I really tried\nEm        G             D         Em\nMy what a good day for a take out bride\nEm                  G                     D\nI'd like to say we did it for the better of",
+   "sheetBars": [
+    3,
+    1,
+    3,
+    2
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "Verse 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "Em",
+    "Bm",
+    "G",
+    "D",
+    "Em",
+    "Bm",
+    "G",
+    "D"
+   ],
+   "lyrics": "I saw you there so unaware\nThose humming birds all in your hair\nElementary so, but it's so\nThe disrepair of Norma Jean\nCould not compare to your routine\nBallorama beauty going toe to toe",
+   "sheet": "G\nI saw you there so unaware\nD\nThose humming birds all in your hair\nEm                      Bm\nElementary so, but it's so\nG\nThe disrepair of Norma Jean\nD\nCould not compare to your routine\nEm                     Bm\nBallorama beauty going toe to toe",
+   "sheetBars": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    2
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "Pre-chorus 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em",
+    "G",
+    "D",
+    "D",
+    "D"
+   ],
+   "lyrics": "My what a good day for a let it slide\nI'd like to say we did it for the better of",
+   "sheet": "Em        G             D        Em\nMy what a good day for a let it slide\nEm                  G                     D\nI'd like to say we did it for the better of",
+   "sheetBars": [
+    2,
+    3
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "E",
+    "E",
+    "C",
+    "E",
+    "E",
+    "C",
+    "E",
+    "E"
+   ],
+   "lyrics": "I thought about it and I brought it out\nI'm motivated by the lack of doubt\nI'm consecrated but I'm not devout\nMother, the father, the daughter",
+   "sheet": "E                        C          E\nI thought about it and I brought it out\nE                    C       E\nI'm motivated by the lack of doubt\nE                       C     E\nI'm consecrated but I'm not devout\nE\nMother, the father, the daughter",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "Verse 4",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "D",
+    "Em",
+    "Bm",
+    "G",
+    "D",
+    "Em",
+    "Bm",
+    "G",
+    "D",
+    "Em",
+    "Bm"
+   ],
+   "lyrics": "Right on the verge of one more dose\nI'm travelling from coast to coast\nMy theory isn't perfect but it's close\nI'm almost there, why should I care\nMy heart is hurting when I share\nSomeone opened up, let it show",
+   "sheet": "G\nRight on the verge of one more dose\nD\nI'm travelling from coast to coast\nEm                              Bm\nMy theory isn't perfect but it's close\nG\nI'm almost there, why should I care\nD\nMy heart is hurting when I share\nEm                        Bm\nSomeone opened up, let it show",
+   "sheetBars": [
+    5,
+    1,
+    1,
+    2,
+    1,
+    2
+   ],
+   "repeat": 1,
+   "sheetLead": 3
+  },
+  {
+   "name": "Pre-chorus 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em",
+    "G",
+    "Em",
+    "Em",
+    "Em"
+   ],
+   "lyrics": "My what a good day for a walk outside\nI'd like to think we did it for the better of",
+   "sheet": "Em        G             D         Em\nMy what a good day for a walk outside\nEm                    G                     D\nI'd like to think we did it for the better of",
+   "sheetBars": [
+    2,
+    3
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "E",
+    "E",
+    "C",
+    "E",
+    "E",
+    "C",
+    "E"
+   ],
+   "lyrics": "I thought about it and I brought it out\nI'm motivated by the lack of doubt\nI'm consecrated but I'm not devout\nMother, the father, the daughter",
+   "sheet": "E                        C          E\nI thought about it and I brought it out\nE                    C       E\nI'm motivated by the lack of doubt\nE                        C    E\nI'm consecrated but I'm not devout\nE\nMother, the father, the daughter",
+   "sheetBars": [
+    1,
+    2,
+    3,
+    1
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "Bridge",
+   "groove": "half-time",
+   "fill": true,
+   "bars": [
+    "E",
+    "F#",
+    "G#m",
+    "E",
+    "F#",
+    "G#m",
+    "E",
+    "F#",
+    "G#m",
+    "F#",
+    "E",
+    "D#",
+    "E",
+    "F#",
+    "G#m",
+    "E"
+   ],
+   "lyrics": "Yeah, you don't form in the wet sand\nYou don't form at all\nWoah, you don't form in the wet sand, I do, yeah\nYou don't form in the wet sand\nYou don't form at all\nWoah, you don't form in the wet sand, I do, yeah",
+   "sheet": "E                F#          G#m\nYeah, you don't form in the wet sand\nE         F#      G#m\nYou don't form at all\nE          F#          G#m      F#  E  D#\nWoah, you don't form in the wet sand, I do, yeah\nE         F#          G#m\nYou don't form in the wet sand\nE          F#     G#m\nYou don't form at all\nE          F#         G#m      F#  E\nWoah, you don't form in the wet sand, I do, yeah",
+   "sheetBars": [
+    2,
+    2,
+    4,
+    2,
+    3,
+    3
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "Outro",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "E",
+    "F#",
+    "G#m",
+    "E",
+    "F#",
+    "G#m",
+    "E",
+    "F#",
+    "G#m F#",
+    "G#m",
+    "G#m",
+    "D#m",
+    "Emaj7",
+    "G#m",
+    "D#m",
+    "Emaj7",
+    "G#m"
+   ],
+   "lyrics": "",
+   "sheet": "| E | F# | G#m | E | F# | G#m | E | F# | G#m  F# | G#m |\n| G#m | D#m | Emaj7 | G#m | D#m | Emaj7 | G#m | D#m | Emaj7  D#m | G#m |\n| G#m | D#m | Emaj7 | G#m | D#m | Emaj7 | G#m | D#m | Emaj7  D#m | G#m |",
+   "sheetBars": [
+    6,
+    6,
+    5
+   ],
+   "repeat": 1,
+   "syncStale": true
+  }
+ ],
+ "rev": 6,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "audio": {
+  "barTimes": [
+   1.519,
+   4.276,
+   7.033,
+   9.79,
+   12.547,
+   15.304,
+   18.061,
+   20.818,
+   23.575,
+   26.332,
+   29.089,
+   31.846,
+   34.603,
+   37.442,
+   40.251,
+   43.044,
+   45.859,
+   48.663,
+   51.443,
+   54.189,
+   57.01,
+   59.803,
+   62.577,
+   65.399,
+   68.168,
+   70.983,
+   73.787,
+   76.579,
+   79.383,
+   82.175,
+   84.973,
+   87.759,
+   90.546,
+   93.303,
+   96.119,
+   98.928,
+   101.744,
+   104.53,
+   107.334,
+   110.132,
+   112.959,
+   115.763,
+   118.537,
+   121.318,
+   124.07,
+   126.844,
+   129.596,
+   132.388,
+   135.151,
+   137.909,
+   140.654,
+   143.4,
+   146.1,
+   148.805,
+   151.568,
+   154.372,
+   157.158,
+   159.956,
+   162.737,
+   165.535,
+   168.327,
+   171.131,
+   173.905,
+   176.703,
+   179.501,
+   182.305,
+   185.08,
+   187.832,
+   190.572,
+   193.317,
+   196.069,
+   198.844,
+   201.578,
+   204.341,
+   207.081,
+   209.838,
+   212.584,
+   215.301,
+   218.029,
+   220.769,
+   223.55,
+   226.313,
+   229.03,
+   231.746,
+   234.486,
+   237.191,
+   239.897,
+   242.608,
+   245.359,
+   248.064,
+   250.758,
+   253.474,
+   256.203,
+   258.902,
+   261.723,
+   264.498,
+   267.209,
+   269.903,
+   272.55,
+   275.249,
+   277.937,
+   280.601,
+   283.254,
+   285.93,
+   288.554,
+   291.224,
+   293.848,
+   296.495,
+   299.212,
+   301.882,
+   304.727,
+   307.513
+  ],
+  "stems": {
+   "drums": "local/audio/rhcp-wet-sand/drums.mp3",
+   "bass": "local/audio/rhcp-wet-sand/bass.mp3",
+   "guitar": "local/audio/rhcp-wet-sand/guitar.mp3",
+   "other": "local/audio/rhcp-wet-sand/other.mp3",
+   "vocals": "local/audio/rhcp-wet-sand/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs (htdemucs + hdemucs_mmi); guitar/piano split from the 6-source model's ratios. local/audio/ is not in git.",
+  "fills": [
+   39,
+   50,
+   52,
+   54,
+   60,
+   71,
+   86,
+   94
+  ],
+  "grid": {
+   "attack_ms": -11.7
+  },
+  "firstSound": 0.28,
+  "level": {
+   "db": -2.9,
+   "lufs": -15.1,
+   "peak": -0.7,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Outro"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "grid": "A",
+   "notes": [
+    "\"Verse 1\": 11 -> 12 bars (starts bar 4)",
+    "\"Verse 2\": 9 -> 8 bars (starts bar 16)",
+    "\"Pre-chorus 1\": 8 -> 9 bars (starts bar 24)",
+    "\"Verse 3\": 10 -> 9 bars (starts bar 33)",
+    "\"Pre-chorus 2\": 3 -> 5 bars (starts bar 42)",
+    "\"Chorus 1\": 9 -> 8 bars (starts bar 47)",
+    "\"Pre-chorus 3\": 4 -> 5 bars (starts bar 67)",
+    "\"Chorus 2\": 9 -> 7 bars (starts bar 72)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: E minor/E major with F# and G#m; chromatic"
+ }
+}

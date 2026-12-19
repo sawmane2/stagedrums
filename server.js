@@ -27,7 +27,15 @@ const ROOT = __dirname;
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.flac': 'audio/flac', '.m4a': 'audio/mp4', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 
-function isLocal(req) { const a = req.socket.remoteAddress || ''; return /^(::1|127\.0\.0\.1|::ffff:127\.0\.0\.1)$/.test(a); }
+// "This computer" means loopback OR one of this machine's own addresses: opening the app on the Mac by
+// its network address (the one the iPad uses) still comes from the Mac. The iPad's own address is never
+// in this list, so it still can't stop the server or install updates.
+function isLocal(req) {
+  const a = (req.socket.remoteAddress || '').replace(/^::ffff:/, '');
+  if (/^(::1|127\.0\.0\.1)$/.test(a)) return true;
+  for (const addrs of Object.values(os.networkInterfaces())) for (const x of addrs) if (x.address === a) return true;
+  return false;
+}
 function json(res, code, obj) { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(obj)); }
 let updating = false;
 async function api(req, res, p) {
@@ -95,7 +103,7 @@ const server = http.createServer((req, res) => {
 
 // ---------- minimal WebSocket implementation ----------
 const clients = new Set();
-let lastSong = null, lastState = null;
+let lastSong = null, lastState = null, lastSets = null, lastStateAt = 0;
 
 function encodeFrame(str) {
   const payload = Buffer.from(str);
@@ -139,7 +147,13 @@ server.on('upgrade', (req, sock) => {
       if (op === 1 && fin) handleMessage(sock, payload.toString('utf8'));
     }
   });
-  const drop = () => { clients.delete(sock); log(); };
+  const drop = () => {
+    clients.delete(sock);
+    // with no host connected there is nothing to follow: drop the cached transport state so a
+    // reconnecting iPad does not resume against a computer that is not there
+    if (![...clients].some(c => c.role === 'host')) { lastState = null; lastStateAt = 0; }
+    log();
+  };
   sock.on('close', drop); sock.on('error', drop); sock.on('end', drop);
   log();
 });
@@ -150,10 +164,19 @@ function handleMessage(sock, text) {
     case 'ping': return wsSend(sock, { type: 'pong', t0: m.t0, serverTime: performance.now() });
     case 'hello':
       sock.role = m.role; log();
-      if (m.role === 'follower') { if (lastSong) wsSend(sock, lastSong); if (lastState) wsSend(sock, lastState); }
+      if (m.role === 'follower') {
+        if (lastSets) wsSend(sock, lastSets);
+        if (lastSong) wsSend(sock, lastSong);
+        // A cached "playing" state goes stale the moment the host stops or drops: replaying it makes
+        // the iPad start a song the computer is not playing. Only a fresh one, or a stopped one, is safe.
+        if (lastState && (!lastState.playing || Date.now() - lastStateAt < 3000)) wsSend(sock, lastState);
+        // and ask the host for the truth either way
+        for (const c of clients) if (c.role === 'host') wsSend(c, { type: 'needState' });
+      }
       return;
     case 'song': lastSong = m; return broadcast(m, sock);
-    case 'state': lastState = m; return broadcast(m, sock);
+    case 'sets': lastSets = m; return broadcast(m, sock);
+    case 'state': lastState = m; lastStateAt = Date.now(); return broadcast(m, sock);
     case 'cmd': // follower → host
       for (const c of clients) if (c.role === 'host') wsSend(c, m);
       return;

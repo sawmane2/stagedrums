@@ -1,0 +1,276 @@
+{
+ "id": "dolly-parton-when-someone-wants-to-leave",
+ "title": "When Someone Wants To Leave",
+ "artist": "Dolly Parton (Jolene, 1974)",
+ "bpm": 98,
+ "time": "4/4",
+ "groove": "ballad",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "G",
+    "C",
+    "G D",
+    "G"
+   ],
+   "lyrics": "",
+   "sheet": "| G | C | G  D | G |",
+   "sheetBars": [
+    4
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "G",
+    "C",
+    "G",
+    "D",
+    "C",
+    "C",
+    "G",
+    "D"
+   ],
+   "lyrics": "When you love somebody with all your heart and soul\nAnd you want to keep them with you, but you know they want to go\nWhat do you do, what do you say\nWhen you know they want to leave, as bad as you want them to stay",
+   "sheet": "G                            C                  G\nWhen you love somebody with all your heart and soul\n                                             D                G\nAnd you want to keep them with you, but you know they want to go\n            C                 G\nWhat do you do, what do you say\n                                             D                G\nWhen you know they want to leave, as bad as you want them to stay",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "G",
+    "G",
+    "C",
+    "G",
+    "G",
+    "D",
+    "D",
+    "G",
+    "G",
+    "G"
+   ],
+   "lyrics": "And there's nothing quite as sad as a one-sided love\nWhen one doesn't care at all and the other cares too much\nIt's a sad situation, I must say\nWhen someone wants to leave, as bad as you want them to stay",
+   "sheet": "G                                      C\nAnd there's nothing quite as sad as a one-sided love\nG                                      D          G\nWhen one doesn't care at all and the other cares too much\n                              C\nIt's a sad situation, I must say\nG                      D                                G\nWhen someone wants to leave, as bad as you want them to stay",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Instrumental",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "G",
+    "C",
+    "G D",
+    "G"
+   ],
+   "lyrics": "",
+   "sheet": "| G | C | G  D | G |",
+   "sheetBars": [
+    4
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "G",
+    "D",
+    "G",
+    "D",
+    "G",
+    "G",
+    "C",
+    "G",
+    "D"
+   ],
+   "lyrics": "You know how much I love you, but I know you don't love me\nAnd I know it's just a matter of time before you leave\nBut I do, I stand aside and just let you walk away\nBut I know you want to leave, as bad as I want you to stay",
+   "sheet": "G                                    C                  G\nYou know how much I love you, but I know you don't love me\n                                  D               G\nAnd I know it's just a matter of time before you leave\n                                  C            G\nBut I do, I stand aside and just let you walk away\n                                        D              G\nBut I know you want to leave, as bad as I want you to stay",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Verse 4",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "G",
+    "C",
+    "G",
+    "D",
+    "G",
+    "C",
+    "G",
+    "D",
+    "G",
+    "C",
+    "D",
+    "G",
+    "G",
+    "C",
+    "G"
+   ],
+   "lyrics": "And there's nothing quite as sad as a one-sided love\nWhen one doesn't love at all and the other loves too much\nIt's a sad situation I must say\nWhen someone wants to leave as bad as you want them to stay\nOh, it's a sad situation I must say\nWhen someone wants to leave as bad as you want them to stay",
+   "sheet": "G                                      C\nAnd there's nothing quite as sad as a one-sided love\nG                                      D          G\nWhen one doesn't love at all and the other loves too much\n                        C\nIt's a sad situation I must say\nG                                      D                G\nWhen someone wants to leave as bad as you want them to stay\n                            C\nOh, it's a sad situation I must say\nG                                      D                G\nWhen someone wants to leave as bad as you want them to stay",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "rev": 8,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "audio": {
+  "stems": {
+   "drums": "local/audio/dolly-parton-when-someone-wants-to-leave/drums.mp3",
+   "bass": "local/audio/dolly-parton-when-someone-wants-to-leave/bass.mp3",
+   "guitar": "local/audio/dolly-parton-when-someone-wants-to-leave/guitar.mp3",
+   "piano": "local/audio/dolly-parton-when-someone-wants-to-leave/piano.mp3",
+   "other": "local/audio/dolly-parton-when-someone-wants-to-leave/other.mp3",
+   "vocals": "local/audio/dolly-parton-when-someone-wants-to-leave/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   0.886,
+   3.356,
+   5.805,
+   8.256,
+   10.716,
+   13.196,
+   15.656,
+   18.116,
+   20.596,
+   23.056,
+   25.526,
+   28.006,
+   30.466,
+   32.915,
+   35.386,
+   37.856,
+   40.305,
+   42.735,
+   45.176,
+   47.625,
+   50.036,
+   52.466,
+   54.905,
+   57.335,
+   59.765,
+   62.186,
+   64.615,
+   67.045,
+   69.515,
+   71.965,
+   74.425,
+   76.855,
+   79.325,
+   81.805,
+   84.265,
+   86.705,
+   89.186,
+   91.625,
+   94.025,
+   96.436,
+   98.855,
+   101.285,
+   103.695,
+   106.115,
+   108.525,
+   110.965,
+   113.355,
+   115.765,
+   118.186,
+   120.601,
+   123.016
+  ],
+  "fills": [
+   2,
+   21,
+   23,
+   35,
+   38,
+   43,
+   45
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 22.5,
+   "attack_ms": -16.5
+  },
+  "firstSound": 0.18,
+  "level": {
+   "db": 6.0,
+   "lufs": -24.0,
+   "peak": -5.1,
+   "target": -18.0
+  }
+ },
+ "capo": 1,
+ "check": {
+  "heard": 1.0,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Intro, Instrumental",
+   "When Someone Wants To Leav (capo 1)    chart agrees   0%   best +11  76%   <-- the record sounds -2 semitone(s) against the chart (set tuningSemis)"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "grid": "B",
+   "notes": [
+    "\"Verse 1\": 9 -> 8 bars (starts bar 5)",
+    "\"Verse 2\": 5 -> 10 bars (starts bar 13)",
+    "\"Verse 3\": 13 -> 9 bars (starts bar 27)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": -1,
+  "scale": 0,
+  "why": "in key: diatonic G country ballad; key mode, gentle"
+ }
+}

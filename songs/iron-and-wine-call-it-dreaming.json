@@ -1,0 +1,381 @@
+{
+ "id": "iron-and-wine-call-it-dreaming",
+ "title": "Call It Dreaming",
+ "artist": "Iron and Wine (Beast Epic, 2017)",
+ "bpm": 81,
+ "time": "4/4",
+ "groove": "ballad",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "E",
+    "A",
+    "E",
+    "A"
+   ],
+   "lyrics": "",
+   "sheet": "| E | A | E | A | E | A |",
+   "repeat": 1,
+   "sheetBars": [
+    4
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "E",
+    "A",
+    "E",
+    "A",
+    "E",
+    "A",
+    "E",
+    "A"
+   ],
+   "lyrics": "Say it's here where our pieces fall in place\nAny rain softly kisses us on the face\nAny wind means we're running\nWe can sleep and see 'em coming\nWhere we drift and call it dreaming\nWe can weep and call it singing",
+   "sheet": "E                             A\nSay it's here where our pieces fall in place\nE                           A\nAny rain softly kisses us on the face\nE\nAny wind means we're running\nA\nWe can sleep and see 'em coming\nE\nWhere we drift and call it dreaming\nA\nWe can weep and call it singing",
+   "sheetBars": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Interlude 1",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "E",
+    "A",
+    "E",
+    "A"
+   ],
+   "lyrics": "",
+   "sheet": "| E | A | E | A |",
+   "sheetBars": [
+    4
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "E",
+    "A",
+    "E",
+    "A",
+    "E",
+    "A",
+    "E",
+    "A"
+   ],
+   "lyrics": "Where we pray when our hearts are strong enough\nWe can bow 'cause our music's warmer than blood\nWhere we see enough to follow\nWe can hear when we are hollow\nWhere we keep the light we're given\nWe can lose and call it living",
+   "sheet": "E                                A\nWhere we pray when our hearts are strong enough\nE                                A\nWe can bow 'cause our music's warmer than blood\nE\nWhere we see enough to follow\nA\nWe can hear when we are hollow\nE\nWhere we keep the light we're given\nA\nWe can lose and call it living",
+   "sheetBars": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "F#m",
+    "B",
+    "F#m",
+    "B",
+    "G#m",
+    "C#m",
+    "A",
+    "C#m",
+    "B",
+    "A",
+    "C#m"
+   ],
+   "lyrics": "Where the sun isn't only sinking fast\nEvery night knows how long it's supposed to last\nWhere the time of our lives is all we have\nAnd we get a chance to say\nBefore we ease away\nFor all the love you've left behind\nYou can have mine",
+   "sheet": "F#m                    B\nWhere the sun isn't only sinking fast\nF#m                                 B\nEvery night knows how long it's supposed to last\nG#m                        C#m\nWhere the time of our lives is all we have\nA       C#m  B\nAnd we get a chance to say\nA   C#m   B\nBefore we ease away\nA            C#m    B\nFor all the love you've left behind\nE\nYou can have mine",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Interlude 2",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "E",
+    "A",
+    "E",
+    "A",
+    "E",
+    "A",
+    "E",
+    "A",
+    "F#m",
+    "B",
+    "F#m",
+    "B"
+   ],
+   "lyrics": "",
+   "sheet": "| E | A | E | A | E | A | E | A |\n| F#m | B | F#m | B |",
+   "sheetBars": [
+    6,
+    6
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "E",
+    "A",
+    "E",
+    "A",
+    "E",
+    "A",
+    "E",
+    "A"
+   ],
+   "lyrics": "Say it's here where our pieces fall in place\nWe can fear 'cause the feeling's fine to betray\nWhere our water isn't hidden\nWe can burn and be forgiven\nWhere our hands hurt from healing\nWe can laugh without a reason",
+   "sheet": "E                             A\nSay it's here where our pieces fall in place\nE                              A\nWe can fear 'cause the feeling's fine to betray\nE\nWhere our water isn't hidden\nA\nWe can burn and be forgiven\nE\nWhere our hands hurt from healing\nA\nWe can laugh without a reason",
+   "sheetBars": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "F#m",
+    "B",
+    "B",
+    "G#m",
+    "A",
+    "C#m",
+    "B",
+    "C#m",
+    "B",
+    "A",
+    "B"
+   ],
+   "lyrics": "'Cause the sun isn't only sinking fast\nEvery moon in our bodies make shining glass\nWhere the time of our lives is all we have\nAnd we get a chance to say\nBefore we ease away\nFor all the love you've left behind\nYou can have mine",
+   "sheet": "F#m                    B\n'Cause the sun isn't only sinking fast\nF#m                            B\nEvery moon in our bodies make shining glass\nG#m                         C#m\nWhere the time of our lives is all we have\nA       C#m  B\nAnd we get a chance to say\nA   C#m   B\nBefore we ease away\nA             C#m   B\nFor all the love you've left behind\nE\nYou can have mine",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "E",
+    "E",
+    "A",
+    "E",
+    "E",
+    "A",
+    "E",
+    "A"
+   ],
+   "lyrics": "",
+   "sheet": "| E | A | E | A | E | A | E | A |",
+   "sheetBars": [
+    8
+   ]
+  },
+  {
+   "name": "Fade out",
+   "groove": "ballad",
+   "fill": false,
+   "bars": [
+    "A",
+    "E",
+    "A"
+   ],
+   "fade": true
+  }
+ ],
+ "rev": 9,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "audio": {
+  "barTimes": [
+   0.334,
+   3.31,
+   6.248,
+   9.324,
+   12.233,
+   15.321,
+   18.38,
+   21.468,
+   24.551,
+   27.604,
+   30.675,
+   33.705,
+   36.73,
+   39.806,
+   42.86,
+   45.907,
+   48.92,
+   51.956,
+   54.969,
+   57.988,
+   60.983,
+   63.99,
+   66.991,
+   69.981,
+   72.994,
+   76.024,
+   79.054,
+   82.09,
+   85.12,
+   88.156,
+   91.186,
+   94.211,
+   97.206,
+   100.248,
+   103.243,
+   106.245,
+   109.188,
+   112.189,
+   115.155,
+   118.151,
+   121.065,
+   124.025,
+   126.933,
+   129.9,
+   132.837,
+   135.838,
+   138.793,
+   141.783,
+   144.743,
+   147.721,
+   150.699,
+   153.66,
+   156.643,
+   159.604,
+   162.553,
+   165.513,
+   168.439,
+   171.446,
+   174.424,
+   177.414,
+   180.339,
+   183.335,
+   186.313,
+   189.262,
+   192.24,
+   195.16,
+   198.172,
+   201.057,
+   203.977,
+   206.839,
+   209.707,
+   212.592,
+   215.465,
+   218.327,
+   221.183,
+   224.086,
+   226.965,
+   229.844
+  ],
+  "stems": {
+   "drums": "local/audio/iron-and-wine-call-it-dreaming/drums.mp3",
+   "bass": "local/audio/iron-and-wine-call-it-dreaming/bass.mp3",
+   "guitar": "local/audio/iron-and-wine-call-it-dreaming/guitar.mp3",
+   "piano": "local/audio/iron-and-wine-call-it-dreaming/piano.mp3",
+   "other": "local/audio/iron-and-wine-call-it-dreaming/other.mp3",
+   "vocals": "local/audio/iron-and-wine-call-it-dreaming/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs (htdemucs + hdemucs_mmi); guitar/piano split from the 6-source model's ratios. local/audio/ is not in git.",
+  "fills": [
+   36,
+   39,
+   42,
+   47,
+   58,
+   61,
+   64,
+   70
+  ],
+  "grid": {
+   "attack_ms": -10.2
+  },
+  "firstSound": 0.13,
+  "level": {
+   "db": -1.9,
+   "lufs": -16.1,
+   "peak": -0.2,
+   "target": -18.0
+  }
+ },
+ "capo": 1,
+ "check": {
+  "heard": 1.0,
+  "notes": [
+   "the chart is 84 bars and the recording is 77 \u2014 7 bars of chart with no song under them. The section lengths need settling before this one is stage-ready.",
+   "length interpolated, not measured (no words to go on): Intro, Interlude 1, Interlude 2, Outro"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "sections kept where they were; lines re-placed in: Verse 2, Chorus 1, Verse 3, Chorus 2"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": -1,
+  "scale": 0,
+  "why": "in key: diatonic E folk, soft; light and slow"
+ }
+}

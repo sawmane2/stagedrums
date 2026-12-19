@@ -1,0 +1,392 @@
+{
+ "id": "chris-stapleton-south-dakota",
+ "title": "South Dakota",
+ "artist": "Chris Stapleton",
+ "bpm": 76,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm"
+   ],
+   "lyrics": "",
+   "sheet": "Dm Dm Dm Dm"
+  },
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm"
+   ],
+   "lyrics": "Lord, this morning, when I woke up\nI wanted that whiskey in my coffee cup\nHad last night ringing in my head\nTelling me I oughta go back to bed",
+   "sheet": "Dm\nLord, this morning, when I woke up\nDm\nI wanted that whiskey in my coffee cup\nDm\nHad last night ringing in my head\nDm\nTelling me I oughta go back to bed",
+   "sheetBars": [
+    1,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Gm",
+    "Em",
+    "Em",
+    "Dm",
+    "Gm",
+    "F",
+    "Em",
+    "Em",
+    "Dm"
+   ],
+   "lyrics": "I'm in South Dakota\nI keep on staying  behind\nI'm in  South Dakota\nTrouble ain't hard  to find",
+   "sheet": "        Gm\nI'm in South Dakota\n    F       Em       Dm\nI keep on staying  behind\n         Gm\nI'm in  South Dakota\nF              Em       Dm\nTrouble ain't hard  to find",
+   "sheetBars": [
+    1,
+    2,
+    2,
+    4
+   ]
+  },
+  {
+   "name": "Interlude",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dm"
+   ],
+   "lyrics": "",
+   "sheet": "Dm"
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm"
+   ],
+   "lyrics": "I thought I might go take a ride\nChanged my mind when I looked outside\nI can't stay, but I can't leave\nOr get myself away from me",
+   "sheet": "Dm\nI thought I might go take a ride\nDm\nChanged my mind when I looked outside\nDm\nI can't stay, but I can't leave\nDm\nOr get myself away from me",
+   "sheetBars": [
+    2,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Gm",
+    "Em",
+    "Em",
+    "Dm",
+    "Gm",
+    "Gm",
+    "F",
+    "Em",
+    "Dm"
+   ],
+   "lyrics": "I'm in South Dakota\nI keep on staying  behind\nI'm in  South Dakota\nTrouble ain't hard  to find",
+   "sheet": "        Gm\nI'm in South Dakota\n    F       Em       Dm\nI keep on staying  behind\n         Gm\nI'm in  South Dakota\nF             Em        Dm\nTrouble ain't hard  to find",
+   "sheetBars": [
+    1,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Solo",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dm",
+    "Gsus4",
+    "G7",
+    "Em7",
+    "Eb",
+    "Dm",
+    "Ddim",
+    "Dm",
+    "Gsus2",
+    "F",
+    "Dm",
+    "Dm",
+    "Gsus4",
+    "G7",
+    "Em7",
+    "Eb",
+    "Dm",
+    "Ddim",
+    "Dm",
+    "Gsus2"
+   ],
+   "lyrics": "",
+   "sheet": "Dm Gsus4 G7 Em7 Eb Dm Ddim Dm Gsus2 F Dm"
+  },
+  {
+   "name": "Verse 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm"
+   ],
+   "lyrics": "Nights are long as the day is cold\nStaying alive is getting old\nNothing is everything I got left\nI'm staring down the devil, but I'm scared to death",
+   "sheet": "Dm\nNights are long as the day is cold\nDm\nStaying alive is getting old\nDm\nNothing is everything I got left\nDm\nI'm staring down the devil, but I'm scared to death",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Gm",
+    "F",
+    "Dm",
+    "Gm",
+    "F",
+    "Em",
+    "Dm",
+    "Gm",
+    "F",
+    "Em",
+    "Dm",
+    "Gm",
+    "F",
+    "Em",
+    "Dm"
+   ],
+   "lyrics": "I'm in South Dakota\nI keep on staying  behind\nI'm in  South Dakota\nTrouble ain't hard  to find\nI'm in South Dakota\nI keep on staying  behind\nI'm in  South Dakota\nTrouble ain't hard  to find",
+   "sheet": "        Gm\nI'm in South Dakota\n    F       Em       Dm\nI keep on staying  behind\n         Gm\nI'm in  South Dakota\nF             Em        Dm\nTrouble ain't hard  to find\n        Gm\nI'm in South Dakota\n    F       Em       Dm\nI keep on staying  behind\n         Gm\nI'm in  South Dakota\nF             Em        Dm\nTrouble ain't hard  to find",
+   "sheetBars": [
+    1,
+    1,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm",
+    "Dm"
+   ],
+   "lyrics": "",
+   "sheet": "Dm Dm Dm Dm Dm Dm Dm"
+  }
+ ],
+ "rev": 9,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "chartBars": 67,
+ "audio": {
+  "stems": {
+   "drums": "local/audio/chris-stapleton-south-dakota/drums.mp3",
+   "bass": "local/audio/chris-stapleton-south-dakota/bass.mp3",
+   "guitar": "local/audio/chris-stapleton-south-dakota/guitar.mp3",
+   "piano": "local/audio/chris-stapleton-south-dakota/piano.mp3",
+   "vocals": "local/audio/chris-stapleton-south-dakota/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   0.275,
+   3.435,
+   6.585,
+   9.735,
+   12.875,
+   16.045,
+   19.205,
+   22.355,
+   25.515,
+   28.675,
+   31.835,
+   35.015,
+   38.145,
+   41.335,
+   44.475,
+   47.635,
+   50.755,
+   53.915,
+   57.035,
+   60.205,
+   63.345,
+   66.535,
+   69.665,
+   72.855,
+   76.015,
+   79.185,
+   82.345,
+   85.515,
+   88.695,
+   91.875,
+   95.015,
+   98.195,
+   101.325,
+   104.495,
+   107.625,
+   110.815,
+   113.935,
+   117.135,
+   120.325,
+   123.465,
+   126.625,
+   129.785,
+   132.975,
+   136.175,
+   139.375,
+   142.595,
+   145.775,
+   148.975,
+   152.125,
+   155.345,
+   158.535,
+   161.755,
+   164.905,
+   168.085,
+   171.265,
+   174.465,
+   177.665,
+   180.845,
+   184.035,
+   187.265,
+   190.455,
+   193.635,
+   196.815,
+   200.015,
+   203.195,
+   206.375,
+   209.515,
+   212.715,
+   215.865,
+   219.045,
+   222.235,
+   225.405,
+   228.555,
+   231.725,
+   234.875,
+   238.065,
+   241.225,
+   244.395,
+   247.535,
+   250.735,
+   253.895,
+   257.065,
+   260.205,
+   263.375,
+   266.505,
+   269.675,
+   272.805,
+   275.925,
+   279.055
+  ],
+  "fills": [
+   15,
+   36,
+   39,
+   50,
+   65,
+   73,
+   77,
+   85
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 20.0,
+   "attack_ms": -14.6
+  },
+  "firstSound": 0.18,
+  "startsAt": 0.18,
+  "level": {
+   "db": 0.0,
+   "lufs": -18.0,
+   "peak": -0.6,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 0.82,
+  "notes": [
+   "these ran far longer than the sheet describes, so the recording probably has a repeat or an instrumental the chart is missing: Solo (20 bars for 1 lines)",
+   "length interpolated, not measured (no words to go on): Solo, Outro"
+  ],
+  "on": "2026-10-19",
+  "fit": {
+   "on": "2026-09-27",
+   "grid": "B",
+   "notes": [
+    "\"Chorus\": 16 -> 15 bars (starts bar 67)",
+    "\"Outro\": 6 -> 7 bars (starts bar 82)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: Stapleton's bluesy bends over a D minor vamp; chromatic, light, slow"
+ }
+}

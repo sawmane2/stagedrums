@@ -1,0 +1,345 @@
+{
+ "id": "steely-dan-dirty-work",
+ "title": "Dirty Work",
+ "artist": "Steely Dan (Can't Buy a Thrill, 1972)",
+ "bpm": 73,
+ "time": "4/4",
+ "groove": "shuffle",
+ "feel": "loose",
+ "rev": 15,
+ "capo": 1,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "shuffle",
+   "bars": [
+    "C Fmaj7 Am7 Bb",
+    "C Fmaj7 Am7 Bb",
+    "C Fmaj7 Am7 Bb",
+    "F C",
+    "C Fmaj7 Am7 Bb",
+    "C Fmaj7 Am7 Bb",
+    "C Fmaj7 Am7 Bb"
+   ],
+   "sheet": "C Fmaj7 Am7 Bb\nC Fmaj7 Am7 Bb\nC Fmaj7 Am7 Bb F C",
+   "sheetBars": [
+    2,
+    2,
+    3
+   ],
+   "crash": false,
+   "lyrics": ""
+  },
+  {
+   "name": "Verse 1",
+   "groove": "shuffle",
+   "bars": [
+    "Am7 Dm7",
+    "G Cmaj7",
+    "F Bb",
+    "C G/B Am7 G",
+    "Fmaj7 Am7 Dm7",
+    "G Cmaj7",
+    "F Bb",
+    "C Dm"
+   ],
+   "sheet": "Am7           Dm7\n  Times are hard\n        G                 Cmaj7\n You're afraid to pay the fee\n       F                 Bb\n So you find yourself somebody\n        C              G/B  Am7  G\n Who can do the job for free\nFmaj7    Am7            Dm7\n When you need a bit of lovin'\n           G             Cmaj7\n Cause your man is out of town\n           F               Bb\n That's the time you get me runnin'\n        C             Dm\n And you know I'll be around",
+   "sheetBars": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "fill": true,
+   "lyrics": "Times are hard\nYou're afraid to pay the fee\nSo you find yourself somebody\nWho can do the job for free\nWhen you need a bit of lovin'\nCause your man is out of town\nThat's the time you get me runnin'\nAnd you know I'll be around"
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "shuffle",
+   "bars": [
+    "C Fmaj7 Am7",
+    "Bb",
+    "C Fmaj7 Am7",
+    "Bb",
+    "Bb",
+    "C F Am7",
+    "Bb C F",
+    "C"
+   ],
+   "sheet": "C      Fmaj7           Am7\n I'm a fool to do your dirty work\n   Bb\n Oh yeah\nC        Fmaj7         Am7\n I don't wanna do your dirty work\n   Bb\n No more\nC      F               Am7\n I'm a fool to do your dirty work\n   Bb      C   F\n Oh yeah",
+   "sheetBars": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "crash": true,
+   "fill": true,
+   "lyrics": "I'm a fool to do your dirty work\nOh yeah\nI don't wanna do your dirty work\nNo more\nI'm a fool to do your dirty work\nOh yeah",
+   "guessed": [
+    2
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Verse 2",
+   "groove": "shuffle",
+   "bars": [
+    "Am7 Dm7",
+    "G Cmaj7",
+    "F Bb",
+    "C G/B Am7 G",
+    "Fmaj7 Am7 Dm7",
+    "G Cmaj7",
+    "F Bb",
+    "C Dm"
+   ],
+   "sheet": "Am7         Dm7\n Light the candle\n        G             Cmaj7\n Put the lock upon the door\n         F                  Bb\n You have sent the maid home early\n       C              G/B  Am7  G\n Like a thousand times before\nFmaj7     Am7            Dm7\n Like the castle in its corner\n     G        Cmaj7\n In a medieval game\n      F            Bb\n I foresee terrible trouble\n      C                  Dm\n And I stay here just the same",
+   "sheetBars": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "fill": true,
+   "lyrics": "Light the candle\nPut the lock upon the door\nYou have sent the maid home early\nLike a thousand times before\nLike the castle in its corner\nIn a medieval game\nI foresee terrible trouble\nAnd I stay here just the same"
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "shuffle",
+   "bars": [
+    "C Fmaj7 Am7",
+    "C Fmaj7 Am7",
+    "C Fmaj7 Am7",
+    "Bb",
+    "C F Am7",
+    "Bb C F",
+    "C",
+    "C"
+   ],
+   "sheet": "C      Fmaj7           Am7\n I'm a fool to do your dirty work\n   Bb\n Oh yeah\nC        Fmaj7         Am7\n I don't wanna do your dirty work\n   Bb\n No more\nC      F               Am7\n I'm a fool to do your dirty work\n   Bb      C   F\n Oh yeah",
+   "sheetBars": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "crash": true,
+   "fill": true,
+   "lyrics": "I'm a fool to do your dirty work\nOh yeah\nI don't wanna do your dirty work\nNo more\nI'm a fool to do your dirty work\nOh yeah",
+   "guessed": [
+    2,
+    4,
+    5
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Sax solo",
+   "groove": "shuffle",
+   "bars": [
+    "G",
+    "G",
+    "Em",
+    "Em",
+    "G",
+    "G A",
+    "D"
+   ],
+   "sheet": "G  Em  G  Em  F  G  Dm\n (sax)",
+   "sheetBars": [
+    7
+   ],
+   "fill": true,
+   "lyrics": "(sax)"
+  },
+  {
+   "name": "Chorus 3",
+   "groove": "shuffle",
+   "bars": [
+    "C Fmaj7 Am7",
+    "Bb",
+    "C Fmaj7 Am7",
+    "Bb",
+    "C F Am7",
+    "Bb C F",
+    "C Fmaj7 Am7",
+    "Bb"
+   ],
+   "sheet": "C      Fmaj7           Am7\n I'm a fool to do your dirty work\n   Bb\n Oh yeah\nC        Fmaj7         Am7\n I don't wanna do your dirty work\n   Bb\n No more\nC      F               Am7\n I'm a fool to do your dirty work\n   Bb      C   F\n Oh yeah\nC        Fmaj7         Am7\n I don't wanna do your dirty work\n   Bb\n No more",
+   "sheetBars": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "crash": true,
+   "fill": true,
+   "lyrics": "I'm a fool to do your dirty work\nOh yeah\nI don't wanna do your dirty work\nNo more\nI'm a fool to do your dirty work\nOh yeah\nI don't wanna do your dirty work\nNo more"
+  },
+  {
+   "name": "Outro",
+   "groove": "shuffle",
+   "bars": [
+    "C Fmaj7 Am7",
+    "Bb",
+    "Bb"
+   ],
+   "sheet": "C      Fmaj7           Am7\n I'm a fool to do your dirty work\n   Bb\n Oh yeah",
+   "sheetBars": [
+    1,
+    2
+   ],
+   "fill": true,
+   "lyrics": "I'm a fool to do your dirty work\nOh yeah"
+  }
+ ],
+ "audio": {
+  "barTimes": [
+   0.443,
+   3.683,
+   6.883,
+   10.123,
+   13.363,
+   16.593,
+   19.813,
+   23.083,
+   26.383,
+   29.703,
+   32.983,
+   36.323,
+   39.613,
+   42.893,
+   46.193,
+   49.483,
+   51.933,
+   55.233,
+   58.493,
+   61.803,
+   65.093,
+   68.413,
+   71.683,
+   74.983,
+   78.303,
+   81.623,
+   84.913,
+   88.253,
+   91.543,
+   94.843,
+   98.163,
+   101.493,
+   103.983,
+   107.303,
+   110.593,
+   113.893,
+   117.143,
+   120.433,
+   123.683,
+   126.963,
+   130.233,
+   133.483,
+   136.733,
+   139.943,
+   143.183,
+   146.393,
+   148.843,
+   152.113,
+   155.343,
+   158.623,
+   161.843,
+   165.103,
+   168.333,
+   171.613,
+   174.853,
+   178.143,
+   181.403,
+   184.663
+  ],
+  "stems": {
+   "drums": "local/audio/steely-dan-dirty-work/drums.mp3",
+   "bass": "local/audio/steely-dan-dirty-work/bass.mp3",
+   "guitar": "local/audio/steely-dan-dirty-work/guitar.mp3",
+   "piano": "local/audio/steely-dan-dirty-work/piano.mp3",
+   "other": "local/audio/steely-dan-dirty-work/other.mp3",
+   "vocals": "local/audio/steely-dan-dirty-work/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "fills": [
+   4,
+   15,
+   31,
+   33,
+   39,
+   49,
+   51,
+   53
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 15.0,
+   "attack_ms": -12.2
+  },
+  "firstSound": 0.23,
+  "level": {
+   "db": 1.6,
+   "lufs": -19.6,
+   "peak": -1.1,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 0.8,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Intro"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Chorus 2\": 7 -> 8 bars (starts bar 32)",
+    "\"Sax solo\": 4 -> 5 bars (starts bar 40)",
+    "\"Outro\": 7 -> 5 bars (starts bar 53)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: C with a big Bb (mixolydian); chromatic so the flat-7 notes in the melody stay flat"
+ },
+ "notes": ""
+}

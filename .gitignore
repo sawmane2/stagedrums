@@ -1,3 +1,8 @@
 node_modules/
 .DS_Store
 local/
+_to_delete/
+MP3s/
+_restore.tgz
+__pycache__/
+*.pyc

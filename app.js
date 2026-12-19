@@ -3,6 +3,7 @@
   'use strict';
   const SD = window.StageDrums;
   const $ = (id) => document.getElementById(id);
+  let shippedPitch = new Map(); // song id -> the pitch-fix settings shipped for it (songs/index.json)
   const LS_SONGS = 'stagedrums.songs', LS_PREFS = 'stagedrums.prefs', LS_MIX = 'stagedrums.mix';
 
   // ---------- your mixer settings ----------
@@ -10,29 +11,181 @@
   // replaces the song object wholesale, and anything kept in there — faders, mutes, effects, the
   // key, the fade — went with it. Sections are keyed by name so re-cutting an arrangement doesn't
   // scramble them. Nothing here is ever written by an update.
-  const MIX_KEYS = ['mix', 'mute', 'fx', 'key', 'fade', 'splitDrums', 'offset'];
+  const MIX_KEYS = ['mix', 'mute', 'fx', 'key', 'fade', 'splitDrums', 'offset', 'standard', 'edit'];   // edit = waveform editor's trim/cuts
   let mixStore = {};
   try { mixStore = JSON.parse(localStorage.getItem(LS_MIX) || '{}') || {}; } catch { mixStore = {}; }
   function saveMix() {
     if (!song) return;
-    if (!song.audio) { // the recording was removed: drop the settings rather than leaving them to reappear
-      if (mixStore[song.id]) { delete mixStore[song.id]; try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {} }
-      return;
+    const prev = mixStore[song.id] || {}, e = {};
+    // Word timing you placed by hand is the slowest thing in this app to redo, so it is kept here —
+    // outside the song — keyed by section name, along with how long the section was when you set it.
+    // It survives a song update, a library reset, and a section being renumbered.
+    const sync = {};
+    for (const sc of song.sections) {
+      if (!sc.synced || !Array.isArray(sc.sheetBars)) continue;
+      sync[sc.name] = { bars: sc.sheetBars.slice(), lead: sc.sheetLead | 0, of: sc.bars.length };
     }
-    const a = song.audio, e = {};
-    for (const k of MIX_KEYS) if (a[k] != null) e[k] = JSON.parse(JSON.stringify(a[k]));
-    const secs = {};
-    for (const s of song.sections) if (s.stems && Object.keys(s.stems).length) secs[s.name] = JSON.parse(JSON.stringify(s.stems));
-    if (Object.keys(secs).length) e.sections = secs;
-    mixStore[song.id] = e;
+    if (Object.keys(sync).length) e.sync = sync; else if (prev.sync) e.sync = prev.sync;
+    if (song.audio) {
+      const a = song.audio;
+      for (const k of MIX_KEYS) if (a[k] != null) e[k] = JSON.parse(JSON.stringify(a[k]));
+      const secs = {};
+      for (const s of song.sections) if (s.stems && Object.keys(s.stems).length) secs[s.name] = JSON.parse(JSON.stringify(s.stems));
+      if (Object.keys(secs).length) e.sections = secs;
+      if (prev.liveMixer) e.liveMixer = prev.liveMixer;   // the live-mixer snapshot lives here too
+    }
+    if (prev.pitch) e.pitch = prev.pitch;                 // pitch-fix settings you changed on this song
+    // what the song puts on your voice — the song's own sound, plus any section that differs
+    if (song.vox) e.vox = JSON.parse(JSON.stringify(song.vox));
+    const vsecs = {};
+    for (const sc of song.sections) if (Object.prototype.hasOwnProperty.call(sc, 'vox')) vsecs[sc.name] = sc.vox ? JSON.parse(JSON.stringify(sc.vox)) : null;
+    if (Object.keys(vsecs).length) e.voxSections = vsecs;
+    if (Object.keys(e).length) { e.title = song.title; mixStore[song.id] = e; } else delete mixStore[song.id];
     try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {}
+  }
+  // When a song's stems are rebuilt the set of stems can change — "other" split into guitar and piano, the drums
+  // into kit pieces, a backing-vocal stem appearing — and a fader you set on "other" has no stem of that name
+  // to land on any more, so it quietly went back to full. A new stem takes the level of the stem it came out
+  // of; a stem that was merged takes the level of the parts it came from.
+  const STEM_PARENT = { guitar: 'other', piano: 'other', keys: 'other', organ: 'other', rhythm: 'guitar', lead: 'guitar',
+    acoustic: 'guitar', kick: 'drums', snare: 'drums', toms: 'drums', hats: 'drums', cymbals: 'drums', perc: 'drums',
+    backing: 'vocals', center: 'mix', sides: 'mix' };
+  // You play the guitar live, so the record's guitar starts silent — like the vocal — in every song (0.55.1).
+  const GUITAR_STEMS = ['guitar', 'rhythm', 'lead', 'acoustic'];
+  /** Songs play at the same loudness: tools/level_songs.py measured each song's backing (as shipped — vocals and
+      guitar out) and stored the gain that brings it to -18 LUFS in audio.level.db. Your Level slider, stem faders and
+      the StageDrums fader all work on top of it. "Even out song volumes" (on unless you switch it off) applies it. */
+  const songTrim = a => (prefs.levelSongs !== false && a && a.level && isFinite(a.level.db)) ? Math.pow(10, a.level.db / 20) : 1;
+  const stemDefault = k => (k === 'vocals' || GUITAR_STEMS.includes(k)) ? 0 : 1;
+  /** Once: take the guitar out of every song you already have on this device, including mixes you saved
+      (a saved mix replaces the song's own, so the shipped change alone would not reach them). Per-section
+      levels you set by hand are left alone. */
+  /** Once, for the rebuilt pitch fix (0.56.1): pitch settings changed on a song under the old corrector were
+      fighting its robotic sound, so they're dropped and the song's new settings apply; songs with their own full
+      mixer get their pitch numbers carried over to the new meaning (Amount = share of the off-pitch removed,
+      Retune = how fast a note's correction glides in). The base mixer is done in mixer-ui.js. */
+  function pitchToV2() {
+    if (prefs.pitchV2) return;
+    const remap = c => { if (!c || c.pitchAmount == null) return; const a = +c.pitchAmount, r = +c.pitchRetune;
+      if (a > 0) c.pitchAmount = a >= 0.7 ? 1 : a >= 0.6 ? 0.9 : 0.85;
+      if (r >= 0.025) c.pitchRetune = Math.min(0.09, Math.max(0.04, Math.round(r * 600) / 1000)); };
+    for (const e of Object.values(mixStore)) {
+      if (!e) continue;
+      delete e.pitch;
+      if (e.liveMixer && Array.isArray(e.liveMixer.channels)) e.liveMixer.channels.forEach(remap);
+    }
+    try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {}
+    prefs.pitchV2 = 1; savePrefs();
+  }
+  /** Once (0.58.2): pitch fix lighter and slower on every song, 35% amount, 140 ms retune (Dalton). Pitch changes
+      saved on a song on this device are dropped so the new shipped settings reach every song; songs with their own
+      full mixer get the same numbers on their voice strip. The base mixer (and the 30 ms delay) is done in mixer-ui.js. */
+  function pitchToV3() {
+    if (prefs.pitchV3) return;
+    const set = c => { if (!c || c.pitchAmount == null) return; if (+c.pitchAmount > 0) c.pitchAmount = 0.35; c.pitchRetune = 0.14; };
+    for (const e of Object.values(mixStore)) {
+      if (!e) continue;
+      delete e.pitch;
+      if (e.liveMixer && Array.isArray(e.liveMixer.channels)) e.liveMixer.channels.forEach(set);
+    }
+    try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {}
+    prefs.pitchV3 = 1; savePrefs();
+  }
+  /** Once (0.62.2): pitch fix is OFF by default (Dalton). Every shipped song now says off; this turns it off in what
+      this device has saved too: a pitch change kept on a single song, and the voice strip of songs with their own
+      full mixer. Amount and retune are left alone, so ticking PITCH FIX brings back the same 35% / 140 ms.
+      The base mixer is done in mixer-ui.js. */
+  function pitchToV4() {
+    if (prefs.pitchV4) return;
+    const off = c => { if (c && c.pitchOn != null) c.pitchOn = false; };
+    for (const e of Object.values(mixStore)) {
+      if (!e) continue;
+      if (e.pitch) off(e.pitch);
+      if (e.liveMixer && Array.isArray(e.liveMixer.channels)) e.liveMixer.channels.forEach(off);
+    }
+    try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {}
+    prefs.pitchV4 = 1; savePrefs();
+  }
+  function guitarsToZero() {
+    if (prefs.guitarZero) return;
+    for (const s of songs) {
+      const a = s.audio; if (!a) continue;
+      const fam = Object.keys(audioFiles(a)).filter(k => GUITAR_STEMS.includes(k)); if (!fam.length) continue;
+      a.mix = a.mix || {}; for (const k of fam) a.mix[k] = 0;
+    }
+    for (const e of Object.values(mixStore)) {
+      if (!e || !e.mix) continue;
+      for (const k of GUITAR_STEMS) if (k === 'guitar' || e.mix[k] != null) e.mix[k] = 0;
+    }
+    try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {}
+    prefs.guitarZero = 1; savePrefs();
+  }
+  function carryLevels(saved, keys) {
+    if (!saved || typeof saved !== 'object') return saved;
+    const out = Object.assign({}, saved);
+    for (const k of keys) {
+      if (out[k] != null) continue;
+      let p = STEM_PARENT[k]; while (p && out[p] == null) p = STEM_PARENT[p];   // guitar -> other, lead -> guitar -> other
+      if (p && saved[p] != null) { out[k] = saved[p]; continue; }
+      const kids = Object.keys(saved).filter(c => STEM_PARENT[c] === k && typeof saved[c] === 'number');
+      if (kids.length) out[k] = kids.reduce((a, c) => a + saved[c], 0) / kids.length;
+    }
+    return out;
+  }
+  const normTitle = t => String(t || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '');
+  /** Your settings for a song: by its id, or — if a rebuild gave it a new id — by its title, moved to the new id. */
+  function mixEntryFor(s) {
+    if (!s) return null;
+    if (mixStore[s.id]) return mixStore[s.id];
+    const t = normTitle(s.title); if (!t) return null;
+    const old = Object.keys(mixStore).find(id => mixStore[id] && mixStore[id].title && normTitle(mixStore[id].title) === t);
+    if (!old) return null;
+    mixStore[s.id] = JSON.parse(JSON.stringify(mixStore[old]));      // copied, not moved: the old copy may still be listed
+    try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {}
+    return mixStore[s.id];
   }
   /** Lay your saved settings back over a song, whether it came from storage or a fresh update. */
   function applyMixStore(s) {
-    const e = s && s.audio && mixStore[s.id]; if (!e) return s;
-    for (const k of MIX_KEYS) if (e[k] != null) s.audio[k] = JSON.parse(JSON.stringify(e[k]));
-    if (e.sections) for (const sec of s.sections) if (e.sections[sec.name]) sec.stems = JSON.parse(JSON.stringify(e.sections[sec.name]));
+    const e = mixEntryFor(s); if (!e) return s;
+    if (s.audio) {
+      const keys = Object.keys(audioFiles(s.audio));
+      for (const k of MIX_KEYS) if (e[k] != null) s.audio[k] = JSON.parse(JSON.stringify((k === 'mix' || k === 'mute') ? carryLevels(e[k], keys) : e[k]));
+      if (e.sections) for (const sec of s.sections) if (e.sections[sec.name]) sec.stems = JSON.parse(JSON.stringify(carryLevels(e.sections[sec.name], keys)));
+    }
+    if (e.vox) s.vox = JSON.parse(JSON.stringify(e.vox));
+    if (e.voxSections) for (const sec of s.sections) if (Object.prototype.hasOwnProperty.call(e.voxSections, sec.name)) sec.vox = e.voxSections[sec.name] ? JSON.parse(JSON.stringify(e.voxSections[sec.name])) : null;
+    if (e.sync) for (const sec of s.sections) {
+      const t = e.sync[sec.name]; if (!t || !Array.isArray(t.bars)) continue;
+      const n = sec.bars.length;
+      const rows = Array.isArray(sec.sheetBars) ? sec.sheetBars.length : t.bars.length;
+      if (t.bars.length !== rows) continue;               // the section now has a different number of lines
+      if (t.of === n) {                                   // same length: your numbers still mean what they meant
+        sec.sheetBars = t.bars.slice(); if (t.lead) sec.sheetLead = t.lead; else delete sec.sheetLead;
+        sec.synced = true; delete sec.syncStale;
+      } else if (t.of > 0 && rows <= n) {                 // I re-cut the section: scale rather than bin it
+        // scale where each line STARTS, then take the differences — that always sums to the new
+        // length and keeps the lines in order, which juggling the widths directly does not
+        const k = n / t.of;
+        const starts = []; let acc = 0;
+        for (const b of t.bars) { starts.push(acc); acc += b; }
+        const scaled = starts.map((x, i) => Math.min(n - (rows - i), Math.round(x * k)));
+        for (let i = 1; i < scaled.length; i++) if (scaled[i] <= scaled[i - 1]) scaled[i] = scaled[i - 1] + 1;
+        const out = scaled.map((x, i) => (i + 1 < scaled.length ? scaled[i + 1] : n) - x);
+        if (out.every(x => x >= 1) && out.reduce((a, b) => a + b, 0) === n) {
+          sec.sheetBars = out;
+          const lead = Math.min(n - rows, Math.round((t.lead | 0) * k));
+          if (lead > 0) sec.sheetLead = lead; else delete sec.sheetLead;
+          sec.synced = true; sec.syncStale = true;        // scaled, so worth a listen
+        }
+      }
+    }
     return s;
+  }
+  /** Entries saved before titles were kept get their song's title now, while the id still matches. */
+  function tagMixTitles(list) {
+    let changed = false;
+    for (const s of list || []) { const e = mixStore[s.id]; if (e && !e.title && s.title) { e.title = s.title; changed = true; } }
+    if (changed) try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {}
   }
   /** One-time lift of whatever is already sitting in the saved songs, so nothing in flight is lost. */
   function seedMixStore(list) {
@@ -62,40 +215,136 @@
   // ---------- state ----------
   let songs = [], song = null, tl = null;
   let role = 'solo', sync = null;
-  let prefs = Object.assign({ voice: true, countIn: true, followerAudio: false, syncUrl: '' }, JSON.parse(localStorage.getItem(LS_PREFS) || '{}'));
+  let prefs = Object.assign({ voice: true, countIn: true, followerAudio: false, syncUrl: '',
+    pedalL: 'ArrowLeft', pedalR: 'ArrowRight', pedalActL: 'hold', pedalActR: 'nextSong' }, JSON.parse(localStorage.getItem(LS_PREFS) || '{}'));
   let currentBarEl = null, currentSectionIdx = -1, lastSpokenBar = null, lastSheetBar = -1;
   let wakeLock = null;
 
   function savePrefs() { localStorage.setItem(LS_PREFS, JSON.stringify(prefs)); }
 
+  /** Once (0.57.3): a song's voice sound used to be written into the Vocal strip's own effects, so it was saved
+      as yours and replaced anything you put there. Where a strip's saved effects are exactly some song's voice
+      sound, they were never yours: clear them (the song still puts its sound on, in front of your own effects). */
+  function unbakeVoxFx() {
+    if (prefs.voxUnbaked) return;
+    const chainOf = f => JSON.stringify((f && f.chain) || []);
+    const songChains = new Set();
+    for (const s of songs) { if (s.vox) songChains.add(chainOf(s.vox)); for (const sec of s.sections) if (sec.vox) songChains.add(chainOf(sec.vox)); }
+    const clean = snap => { let n = 0; for (const c of (snap && snap.channels) || []) if (c.fx && songChains.has(chainOf(c.fx))) { delete c.fx; n++; } return n; };
+    try {
+      const base = JSON.parse(localStorage.getItem('stagedrums.mixer') || 'null');
+      if (base && clean(base)) localStorage.setItem('stagedrums.mixer', JSON.stringify(base));
+      let n = 0; for (const e of Object.values(mixStore)) if (e && e.liveMixer) n += clean(e.liveMixer);
+      if (n) localStorage.setItem(LS_MIX, JSON.stringify(mixStore));
+      if (mixer && mixer.ui && mixer.ui.isReady()) for (const ch of mixer.channels) if (ch.s.fx && songChains.has(chainOf(ch.s.fx))) ch.setFX(null);
+    } catch (e) { console.warn('unbake vox fx', e); }
+    prefs.voxUnbaked = 1; savePrefs();
+  }
+  // ---------- words follow their sections ----------
+  const normWords = t => (t || '').toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim();
+  /** Pair each new section with the old section of the same name and the same repeat (the 2nd "Chorus" with the
+      2nd "Chorus"). A section with no namesake gets nothing — it is new, and new sections bring their own words. */
+  function sameNamed(oldSecs, newSecs) {
+    const byName = {};
+    oldSecs.forEach(o => (byName[o.name] = byName[o.name] || []).push(o));
+    const seen = {};
+    return newSecs.map(sec => { const k = seen[sec.name] = (seen[sec.name] || 0) + 1; return (byName[sec.name] || [])[k - 1] || null; });
+  }
+  /** True when an old section's words are already sung somewhere else in the new chart — carrying them would
+      show the same lines twice, once where they are sung and once where they are not. */
+  function wordsElsewhere(newSong, o, here) {
+    const w = normWords(o.lyrics || o.sheet); if (!w) return false;
+    return newSong.sections.some(sc => sc !== here && normWords(sc.lyrics || sc.sheet) === w);
+  }
+  /** Once (0.57.2): songs updated before the fix above can still be carrying words in the wrong sections — a
+      verse's words on a solo, a chorus showing an older layout. Where a section on this device has words the
+      shipped chart puts somewhere else, or words that differ from the shipped section's, take the shipped
+      section's words and line timing. Words found nowhere in the shipped song are yours, typed here, and stay.
+      The library as it was is kept in localStorage under stagedrums.songs.beforeWordsRepair. */
+  function repairWords(shipped) {
+    if (prefs.wordsRepair1) return;
+    try { localStorage.setItem(LS_SONGS + '.beforeWordsRepair', localStorage.getItem(LS_SONGS) || '[]');
+          localStorage.setItem(LS_MIX + '.beforeWordsRepair', localStorage.getItem(LS_MIX) || '{}'); } catch {}
+    const fixed = [];
+    for (const sh of shipped || []) {
+      const s = songs.find(x => x.id === sh.id); if (!s) continue;
+      // only where the arrangement on this device is the shipped one, so sections line up one for one
+      if (s.sections.length !== sh.sections.length || s.sections.some((x, i) => x.name !== sh.sections[i].name || x.bars.length !== sh.sections[i].bars.length)) continue;
+      const shippedWords = new Set(sh.sections.map(x => normWords(x.lyrics || x.sheet)).filter(Boolean));
+      let n = 0;
+      s.sections.forEach((sec, i) => {
+        const ref = sh.sections[i];
+        const mine = normWords(sec.lyrics || sec.sheet), theirs = normWords(ref.lyrics || ref.sheet);
+        if (mine === theirs) return;
+        if (mine && !shippedWords.has(mine) && !theirs) return;          // words you added to a section the sheet left empty
+        if (ref.sheet) sec.sheet = ref.sheet; else delete sec.sheet;
+        if (ref.lyrics) sec.lyrics = ref.lyrics; else delete sec.lyrics;
+        if (ref.sheetBars) sec.sheetBars = ref.sheetBars.slice(); else delete sec.sheetBars;
+        if (ref.sheetLead) sec.sheetLead = ref.sheetLead; else delete sec.sheetLead;
+        delete sec.synced; delete sec.syncStale;
+        const e = mixStore[s.id]; if (e && e.sync) delete e.sync[sec.name];   // timing placed for the wrong words
+        n++;
+      });
+      if (n) fixed.push(s.title + ' (' + n + ')');
+    }
+    try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {}
+    prefs.wordsRepair1 = 1; savePrefs();
+    if (fixed.length) console.log('[StageDrums] words put back in their sections: ' + fixed.join(', '));
+  }
+
   // ---------- songs ----------
   async function loadSongs() {
     const local = JSON.parse(localStorage.getItem(LS_SONGS) || 'null');
     let shipped = []; try { shipped = await (await fetch('songs/index.json', { cache: 'no-store' })).json(); } catch {}
+    shippedPitch = new Map(shipped.filter(s => s.pitchFix).map(s => [s.id, s.pitchFix]));
     if (local && local.length) {
       songs = local;
+      // the three shipped demos were scaffolding, not his songs — clear them once, and only them
+      if (!prefs.demosGone) {
+        songs = songs.filter(s => !['demo-jam-g', 'demo-blues-a', 'demo-ballad'].includes(s.id));
+        prefs.demosGone = 1; savePrefs();
+      }
       seedMixStore(local); // rescue any settings still living inside the saved songs, once
+      tagMixTitles(local);
       // an update may ship a newer revision of a built-in song: take it, but keep any lyrics/sheet the user attached
       for (const sh of shipped) {
         const i = songs.findIndex(s => s.id === sh.id);
-        if (i < 0) { songs.push(sh); continue; }
+        if (i < 0) { songs.push(applyMixStore(sh)); continue; }   // a song rebuilt under a new id finds your settings by title
         const old = songs[i];
         if ((sh.rev || 0) > (old.rev || 0)) {
           const merged = JSON.parse(JSON.stringify(sh));
-          merged.sections.forEach((sec, k) => { const o = old.sections.find(x => x.name === sec.name) || old.sections[k];
-            if (o) { if (o.sheet && !sec.sheet) sec.sheet = o.sheet; if (o.lyrics && !sec.lyrics) sec.lyrics = o.lyrics; } });
+          // Match sections by name (and which repeat of that name), never by position: a re-cut chart adds
+          // wordless intros and solos, and falling back to "the old section at the same index" pasted a verse's
+          // words into them and pushed every line after it out of place.
+          const pair = sameNamed(old.sections, merged.sections);
+          merged.sections.forEach((sec, k) => { const o = pair[k];
+            if (!o) return;
+            if (o.sheet && !sec.sheet && !wordsElsewhere(merged, o, sec)) { sec.sheet = o.sheet; if (o.lyrics) sec.lyrics = o.lyrics; }
+            // timing you placed by ear beats timing I measured — as long as the section is still the same length
+            if (o.synced && Array.isArray(o.sheetBars) && o.sheetBars.reduce((a, b) => a + b, 0) === sec.bars.length
+                && Array.isArray(sec.sheetBars) && sec.sheetBars.length === o.sheetBars.length) {
+              sec.sheetBars = o.sheetBars.slice(); sec.synced = true;
+              if (o.sheetLead) sec.sheetLead = o.sheetLead; else delete sec.sheetLead;
+            } });
           if (old.audio && !merged.audio) merged.audio = old.audio; // keep a recording the user attached
           songs[i] = applyMixStore(merged); // your faders, mutes and effects go back on top of the new copy
         } else {
+          // the loudness measurement is ours, not a setting of yours: take it at any revision
+          if (sh.audio && sh.audio.level && old.audio && JSON.stringify(old.audio.stems || old.audio.file) === JSON.stringify(sh.audio.stems || sh.audio.file)) old.audio.level = JSON.parse(JSON.stringify(sh.audio.level));
           // words are a pure addition: take a shipped sheet even at the same revision, so lyrics added
           // to a song you already have on this device still reach it. Never overwrite words you typed.
-          sh.sections.forEach((sec, k) => { const o = old.sections.find(x => x.name === sec.name) || old.sections[k];
+          const pair = sameNamed(old.sections, sh.sections);
+          sh.sections.forEach((sec, k) => { const o = pair[k];
             if (!o || !sec.sheet || o.sheet) return;
             o.sheet = sec.sheet; if (sec.lyrics) o.lyrics = sec.lyrics; if (sec.sheetBars) o.sheetBars = sec.sheetBars;
           });
         }
       }
     } else songs = shipped.map(applyMixStore); // a cleared library still gets your mixes back
+    repairWords(shipped);
+    unbakeVoxFx();
+    guitarsToZero();
+    pitchToV2(); pitchToV3(); pitchToV4();
     persistSongs();
     renderSongList();
     const lastId = prefs.lastSong;
@@ -107,53 +356,250 @@
   /** Chord as shown on stage: transposed when the song is playing in a different key than it was charted in. */
   const keySemis = () => (song && song.audio && song.audio.key && song.audio.key.semitones) || 0;
   const disp = name => keySemis() ? SD.transposeLine(name, keySemis()) : name;
+  /** A record cut below standard pitch can be lifted back up (`audio.standard`), so you play the chart's shapes in
+      standard tuning. That moves the recording only — the chart's chords are already the standard-tuning shapes. */
+  const liftSemis = () => (song && song.audio && song.audio.standard && song.tuningSemis) ? -(song.tuningSemis | 0) : 0;
+  /**
+   * How much of a chart is measured rather than guessed, in one mark you can read at a glance.
+   *   (nothing)  the words were found and placed from the recording
+   *   ~          placed, but worth a listen — some of it was interpolated
+   *   ?          the recording could not be transcribed; the chart is as the sheet had it
+   *   ·          no recording at all, running on the click track
+   * A mark is not a fault, it is how much to trust the chart when you are relying on it live.
+   */
+  function chartMark(s) {
+    if (!(s.audio && (s.audio.stems || s.audio.file))) return ' <i class="mk click" title="No recording yet — this one runs on the click track">·</i>';
+    const c = s.check;
+    if (!c) return '';
+    if (c.heard != null && c.heard < 0.55) return ` <i class="mk warn" title="Only ${Math.round(c.heard*100)}% of the words could be heard in the recording, so the lines sit where the chord sheet put them, not where they are sung. Worth an hour on the Sync page.">?</i>`;
+    if ((c.notes || []).length) return ` <i class="mk soft" title="${esc((c.notes||[]).join(' · '))}">~</i>`;
+    return '';
+  }
+  /**
+   * Fuzzy match: every letter you type has to appear in order, but not next to each other, so
+   * "wtl" finds Weight of Love and "fkpl" finds Fake Plastic Trees. Scoring rewards the things that
+   * make a match feel right — letters that start a word, runs that stay together, and a hit early
+   * in the title — so the song you meant comes first rather than merely appearing somewhere.
+   * Returns null when a letter is missing, which is what filters the list.
+   */
+  function fuzzy(q, text) {
+    const t = text.toLowerCase(); let score = 0, i = 0, run = 0, first = -1;
+    for (const ch of q) {
+      const at = t.indexOf(ch, i);
+      if (at < 0) return null;
+      if (first < 0) first = at;
+      const starts = at === 0 || /[^a-z0-9]/.test(t[at - 1]);
+      run = at === i ? run + 1 : 0;
+      score += 1 + (starts ? 6 : 0) + run * 2;
+      i = at + 1;
+    }
+    return score - first * 0.15 - (t.length - q.length) * 0.02;   // earlier and tighter wins
+  }
+  function searchScore(s, q) {
+    if (!q) return 0;
+    const title = fuzzy(q, s.title);
+    const rest = fuzzy(q, `${s.title} ${s.artist || ''} ${(s.tags || []).join(' ')}`);
+    if (title == null && rest == null) return null;
+    return Math.max(title == null ? -99 : title + 8, rest == null ? -99 : rest);  // the title counts for more
+  }
   function renderSongList() {
     const ul = $('songList'); ul.innerHTML = '';
     const q = ($('songSearch').value || '').trim().toLowerCase();
-    songs.forEach((s, idx) => {
-      if (q && !(`${s.title} ${s.artist || ''} ${(s.tags || []).join(' ')}`.toLowerCase().includes(q))) return;
-      const li = document.createElement('li'); li.draggable = !q;
-      li.innerHTML = `<div>${esc(s.title)}</div><div class="artist">${esc(s.artist || '')} · ${s.bpm} bpm · ${s.time || '4/4'}${s.audio && (s.audio.stems || s.audio.file) ? ' · ♪' : ''}</div>`;
+    // Alphabetical by title, so a song is where you expect it when you are looking for it in a hurry.
+    // A search re-orders by how well each one matches instead.
+    let list = songs.map(s => ({ s, score: searchScore(s, q) })).filter(x => x.score !== null);
+    if (q) list.sort((a, b) => b.score - a.score || a.s.title.localeCompare(b.s.title));
+    else list.sort((a, b) => a.s.title.localeCompare(b.s.title, undefined, { sensitivity: 'base' }));
+    for (const { s } of list) {
+      const li = document.createElement('li');
+      li.innerHTML = `<div>${esc(s.title)}${chartMark(s)}</div><div class="artist">${esc(s.artist || '')} · ${s.bpm} bpm · ${s.time || '4/4'}${s.audio && (s.audio.stems || s.audio.file) ? ' · \u266a' : ''}</div>`;
       li.className = song && s.id === song.id ? 'active' : '';
       li.onclick = () => {
         if (role === 'follower') { sendCmd({ cmd: 'song', id: s.id }); return; } // the iPad drives the computer
         transport.stop(); selectSong(s); broadcastSong();
       };
-      // drag to set the running order (the pedal's "next song" follows this order)
-      li.ondragstart = e => { e.dataTransfer.setData('text/plain', String(idx)); li.classList.add('dragging'); };
-      li.ondragend = () => li.classList.remove('dragging');
-      li.ondragover = e => { e.preventDefault(); li.classList.add('over'); };
-      li.ondragleave = () => li.classList.remove('over');
-      li.ondrop = e => { e.preventDefault(); li.classList.remove('over'); const from = +e.dataTransfer.getData('text/plain'); if (isNaN(from) || from === idx) return; const [m] = songs.splice(from, 1); songs.splice(idx, 0, m); persistSongs(); renderSongList(); };
+      ul.appendChild(li);
+    }
+    if (q && !list.length) ul.innerHTML = '<li class="hint" style="padding:14px">Nothing matches that.</li>';
+  }
+  $('songSearch').oninput = () => renderSongList();
+
+  // ---------- sets (running orders for a show) ----------
+  // The library is every song you own; a set is the order you'll play some of them tonight. Sets live in
+  // their own store so no song update can touch them, and the host sends them to the iPad so both show the
+  // same list. Only the computer edits them; the iPad taps a song to make the computer load it.
+  const LS_SETS = 'stagedrums.sets';
+  let setsState = { sets: [], current: null, live: null };
+  try { Object.assign(setsState, JSON.parse(localStorage.getItem(LS_SETS) || '{}') || {}); } catch {}
+  const setById = id => setsState.sets.find(x => x.id === id) || null;
+  const currentSet = () => setById(setsState.current);
+  const liveSet = () => setById(setsState.live);
+  function saveSets(broadcastToo) {
+    try { localStorage.setItem(LS_SETS, JSON.stringify(setsState)); } catch {}
+    if (broadcastToo !== false && role === 'host' && sync) sync.send({ type: 'sets', sets: setsState.sets, live: setsState.live });
+    renderSets(); renderSetBadge();
+  }
+  function broadcastSets() { if (role === 'host' && sync) sync.send({ type: 'sets', sets: setsState.sets, live: setsState.live }); }
+  function newSet() {
+    const name = prompt('Name for the new set', 'Set ' + (setsState.sets.length + 1)); if (!name) return;
+    const set = { id: 's' + Date.now().toString(36), name: name.trim(), songs: [] };
+    setsState.sets.push(set); setsState.current = set.id; saveSets();
+  }
+  /** How long a song runs: the recording if we have one, otherwise the bar count at its tempo. */
+  function songSeconds(sg) {
+    const bt = sg.audio && sg.audio.barTimes;
+    if (bt && bt.length > 1 && sg.audio.edit && SD.Edit) return SD.Edit.playedSeconds(sg.audio.edit, bt);
+    if (bt && bt.length > 1) return bt[bt.length - 1] - bt[0];
+    const bars = (sg.sections || []).reduce((a, sc) => a + (sc.bars ? sc.bars.length : 0) * (sc.repeat || 1), 0);
+    return bars * 4 * 60 / (sg.bpm || 120);
+  }
+  function clock(sec) { sec = Math.round(sec); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; }
+  /** "8 songs \u00b7 34 min \u00b7 2 without a recording" \u2014 what you want to know before a show. */
+  function setSummary(st) {
+    const list = st.songs.map(id => songs.find(x => x.id === id)).filter(Boolean);
+    if (!list.length) return '';
+    const secs = list.reduce((a, sg) => a + songSeconds(sg), 0);
+    const noAudio = list.filter(sg => !(sg.audio && (sg.audio.stems || sg.audio.file))).length;
+    return `${list.length} song${list.length === 1 ? '' : 's'} \u00b7 ${clock(secs)} of music`
+      + (noAudio ? ` \u00b7 ${noAudio} still on the click track` : '')
+      + ` \u00b7 about ${clock(secs + list.length * 45)} on stage with a little talking`;
+  }
+  function renderSets() {
+    const pick = $('setPick'); pick.innerHTML = '';
+    if (!setsState.sets.length) { const o = document.createElement('option'); o.textContent = 'No sets yet'; o.value = ''; pick.appendChild(o); }
+    for (const st of setsState.sets) { const o = document.createElement('option'); o.value = st.id; o.textContent = st.name + (st.id === setsState.live ? '  · live' : ''); pick.appendChild(o); }
+    const cur = currentSet() || setsState.sets[0] || null; if (cur) { setsState.current = cur.id; pick.value = cur.id; }
+    const editable = role !== 'follower';
+    $('btnNewSet').hidden = !editable; $('btnRenameSet').hidden = !editable || !cur; $('btnDeleteSet').hidden = !editable || !cur;
+    $('chkSetLive').checked = !!cur && cur.id === setsState.live; $('chkSetLive').disabled = !cur || !editable;
+    $('setAdd').hidden = !editable || !cur; $('setAddList').hidden = !editable || !cur;
+    const ol = $('setList'); ol.innerHTML = '';
+    $('setTotal').textContent = cur ? setSummary(cur) : '';
+    if (!cur) return;
+    const liveIdx = song && cur.id === setsState.live ? cur.songs.indexOf(song.id) : -1;
+    cur.songs.forEach((id, idx) => {
+      const sg = songs.find(x => x.id === id); if (!sg) return;
+      const li = document.createElement('li'); li.draggable = editable;
+      li.className = (song && sg.id === song.id ? 'active' : '') + (idx === liveIdx + 1 ? ' next' : '');
+      li.innerHTML = `<div class="t"><div>${esc(sg.title)}</div><div class="artist">${esc(sg.artist || '')} · ${sg.bpm} bpm${sg.audio && (sg.audio.stems || sg.audio.file) ? ' · ♪' : ''}</div></div>` + (editable ? `<button class="rm" title="Remove from this set">✕</button>` : '');
+      li.querySelector('.t').onclick = () => { if (role === 'follower') { sendCmd({ cmd: 'song', id: sg.id }); return; } transport.stop(); selectSong(sg); broadcastSong(); };
+      const rm = li.querySelector('.rm'); if (rm) rm.onclick = e => { e.stopPropagation(); cur.songs.splice(idx, 1); saveSets(); };
+      if (editable) {
+        li.ondragstart = e => { e.dataTransfer.setData('text/plain', String(idx)); li.classList.add('dragging'); };
+        li.ondragend = () => li.classList.remove('dragging');
+        li.ondragover = e => { e.preventDefault(); li.classList.add('over'); };
+        li.ondragleave = () => li.classList.remove('over');
+        li.ondrop = e => { e.preventDefault(); li.classList.remove('over'); const from = +e.dataTransfer.getData('text/plain'); if (isNaN(from) || from === idx) return; const [m] = cur.songs.splice(from, 1); cur.songs.splice(idx, 0, m); saveSets(); };
+      }
+      ol.appendChild(li);
+    });
+    renderSetAdd();
+  }
+  function renderSetAdd() {
+    const cur = currentSet(); const ul = $('setAddList'); ul.innerHTML = '';
+    const q = ($('setAdd').value || '').trim().toLowerCase(); if (!cur || !q) return;
+    songs.filter(sg => `${sg.title} ${sg.artist || ''}`.toLowerCase().includes(q)).slice(0, 12).forEach(sg => {
+      const li = document.createElement('li');
+      li.innerHTML = `<div>+ ${esc(sg.title)}</div><div class="artist">${esc(sg.artist || '')}${cur.songs.includes(sg.id) ? ' · already in this set' : ''}</div>`;
+      li.onclick = () => { cur.songs.push(sg.id); $('setAdd').value = ''; saveSets(); };
       ul.appendChild(li);
     });
   }
-  $('songSearch').oninput = () => renderSongList();
+  /** "Set: Friday · 3/12" in the header while a set is in use, so you always know where you are in the night. */
+  function renderSetBadge() {
+    const live = liveSet(); const el = $('setBadge'); if (!el) return;
+    if (!live) { el.hidden = true; return; }
+    const i = song ? live.songs.indexOf(song.id) : -1;
+    el.hidden = false; el.textContent = `${live.name} · ${i < 0 ? '–' : i + 1}/${live.songs.length}`;
+  }
+  /** Play is the stage view; Sets and Sync are workbenches that get the whole window. */
+  function showTab(which) {
+    if (!['play', 'sets', 'sync'].includes(which)) which = 'play';
+    prefs.tab = which; savePrefs();
+    for (const t of ['play', 'sets', 'sync']) $('nav' + t[0].toUpperCase() + t.slice(1)).classList.toggle('on', which === t);
+    document.querySelector('main.layout').hidden = which !== 'play';
+    $('pageSets').hidden = which !== 'sets'; $('pageSync').hidden = which !== 'sync';
+    document.body.classList.toggle('offstage', which !== 'play');
+    if (which === 'sets') renderSets();
+    if (which === 'sync' && typeof renderSync === 'function') { renderSync(true); if ($('syncMonitor').checked) syncMonitorOn(true); renderSyncNow(); }
+    else if (typeof syncMonitorOn === 'function') syncMonitorOn(false);
+  }
+  $('navPlay').onclick = () => showTab('play'); $('navSets').onclick = () => showTab('sets'); $('navSync').onclick = () => showTab('sync');
+  $('btnNewSet').onclick = newSet;
+  $('setPick').onchange = () => { setsState.current = $('setPick').value || null; saveSets(false); };
+  $('btnRenameSet').onclick = () => { const cur = currentSet(); if (!cur) return; const n = prompt('Rename this set', cur.name); if (n && n.trim()) { cur.name = n.trim(); saveSets(); } };
+  $('btnDeleteSet').onclick = () => { const cur = currentSet(); if (!cur) return; if (!confirm(`Delete the set "${cur.name}"? The songs themselves stay in the library.`)) return;
+    setsState.sets = setsState.sets.filter(x => x !== cur); if (setsState.live === cur.id) setsState.live = null; setsState.current = setsState.sets[0] ? setsState.sets[0].id : null; saveSets(); };
+  $('chkSetLive').onchange = () => { const cur = currentSet(); if (!cur) return; setsState.live = $('chkSetLive').checked ? cur.id : null; saveSets(); };
+  $('setAdd').oninput = renderSetAdd;
+
+  // ---------- waveform editor: trimmed start + cuts (edit.js, wave-editor.js) ----------
+  // The song keeps its full chart and timeline; bars the edit leaves out are skipped by the transport
+  // and hidden from the chart. editMap.cut[b] = 1 for a bar that doesn't play.
+  let editMap = null;
+  const isCut = b => !!(editMap && editMap.cut[b]);
+  const keptIn = (a, b) => { let n = 0; for (let i = a; i < b; i++) if (!isCut(i)) n++; return n; };
+  function applyEditMap() {
+    const a = song && song.audio;
+    editMap = (a && a.edit && tl && SD.Edit) ? SD.Edit.toBars(a.edit, a.barTimes, tl.total) : null;
+    if (editMap && !editMap.any) editMap = null;
+    const ratio = (a && a.tempo && a.tempo.ratio) || 1;
+    transport.setEdit(editMap ? { cut: editMap.cut, startSec: editMap.startSec / ratio } : null);
+    renderEditStatus();
+  }
+  function renderEditStatus() {
+    const el = $('editStatus'); if (!el) return;
+    const a = song && song.audio, has = !!(a && a.barTimes && Object.keys(audioFiles(a)).length);
+    $('btnWave').hidden = !has || role === 'follower';
+    if (!editMap) { el.textContent = ''; return; }
+    const cuts = SD.Edit.cuts(a.edit).length, sb = editMap.startSec;
+    el.textContent = `✂ Edited: ${sb > 0.05 ? `starts at ${clock(sb)} (bar ${editMap.top + 1})` : 'starts at the top'}` +
+      (editMap.cutBars ? ` · ${editMap.cutBars} bar${editMap.cutBars === 1 ? '' : 's'} left out${cuts ? ` in ${cuts} cut${cuts === 1 ? '' : 's'}` : ''}` : '') + ` · plays ${clock(songSeconds(song))}`;
+  }
+  /** Called by the editor with a new edit list (or null): save it, re-map it, redraw the chart, tell the iPad. */
+  function setSongEdit(edit) {
+    if (!song || !song.audio) return;
+    const e = SD.Edit.normalize(edit);
+    if (e) song.audio.edit = e; else delete song.audio.edit;
+    applyEditMap(); persistSongs(); broadcastSong();
+    renderChart(); renderPads(); updateNow(transport.playing ? Math.max(0, transport.position()) : (transport._pausedPos || 0), true);
+  }
+
   function selectSong(s) {
     if (!s) { song = null; tl = null; $('chart').innerHTML = '<p class="hint" style="padding:20px">Import a song to get started.</p>'; return; }
-    song = s; transport.setSong(s); tl = transport.tl;
+    song = s; transport.setSong(s); tl = transport.tl; applyEditMap();
     prefs.lastSong = s.id; savePrefs();
     $('bpm').value = transport.bpm;
-    renderSongList(); renderChart(); renderBeats(); renderPads(); syncBandUI();
+    renderSongList(); renderChart(); renderBeats(); renderPads(); syncBandUI(); renderSets(); renderSetBadge(); renderKey();
     updateNow(0, true);
     applyBacking(); pushSongKey();
   }
   /** Tell the live mixer what key we're in so "follow song" pitch correction tunes to the right notes. */
   function pushSongKey() {
+    try { renderKey(); } catch (e) {}
+    try { applyLiveMixerForSong(); } catch (e) { console.warn('live mixer per song:', e); }
+    try { if (SD.applyVoxNow) SD.applyVoxNow(); } catch (e) { console.warn('vocal fx per song:', e); }
     if (!song || !mixer || !mixer.setSongKey) return;
-    const first = song.sections.map(sc => (sc.bars || []).find(b => /^[A-G]/.test(String(b).trim()))).find(Boolean) || 'C';
-    const tok = String(first).trim().split(/\s+/)[0];
-    const m = tok.match(/^([A-G](?:#|b)?)(m(?!aj)|min|dim)?/);
-    if (!m) return;
-    const root = ({ C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 })[m[1]] ?? 0;
-    mixer.setSongKey((((root + keySemis()) % 12) + 12) % 12, m[2] ? 2 : 1);
+    // The same key the now-bar shows: the song's stated key, else the one worked out from all of its chords.
+    // (It used to be the first chord, which for a song that opens on the IV or V — Heaven Sent, Trick To
+    // Happy, Rooster, Bob Away My Blues — tuned you to the wrong scale.) Pitch correction follows the key,
+    // never the chord of the moment, so a chart whose chord changes land late can't throw it off.
+    let root = null, minor = false;
+    const m = song.key && String(song.key).trim().match(/^([A-G](?:#|b)?)(m(?!aj)|min)?/);
+    if (m) { root = ({ C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 })[m[1]]; minor = !!m[2]; }
+    else { const d = SD.detectKey && SD.detectKey(song); if (d) { root = d.root; minor = d.mode === 'minor'; } }
+    if (root == null) return;
+    // what you actually hear: the chart's key, moved by a record cut below standard pitch and by any key change
+    const sounding = root + (song.tuningSemis | 0) + liftSemis() + keySemis();
+    mixer.setSongKey(((sounding % 12) + 12) % 12, minor ? 2 : 1);
   }
 
   // ---------- chart ----------
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
   // ---------- sheet view (chords over lyrics, like a UG chords page) ----------
   function hasSheet() { return !!(song && song.sections.some(s => s.sheet)); }
-  function viewMode() { return prefs.view === 'grid' || !hasSheet() ? 'grid' : 'sheet'; }
+  // Words whenever the song has them; the chord grid is only for songs without a sheet (no toggle since 0.55.1)
+  function viewMode() { return hasSheet() ? 'sheet' : 'grid'; }
   /** Build sheet lines for a section with each chord token mapped to a timeline bar index. */
   function sheetLines(secIdx, synth) {
     const secDef = synth ? Object.assign({}, song.sections[secIdx], synth) : song.sections[secIdx];
@@ -163,17 +609,31 @@
     for (let i = 0; i < raw.length; i++) {
       const l = raw[i]; if (!l.trim()) continue;
       if (SD.isChordLine(l.trim())) {
-        const tokens = []; const re = /\S+/g; let m; while ((m = re.exec(l))) if (!/^\(?x\d\)?$/i.test(m[0])) tokens.push({ col: m.index, name: m[0] });
+        // Bar pipes are punctuation on paper, not chords: the chips already read as separate bars,
+        // and a "|" chip you can tap for a shape is nonsense.
+        const tokens = []; const re = /\S+/g; let m;
+        while ((m = re.exec(l))) if (!/^(\(?x\d\)?|\|)$/i.test(m[0])) tokens.push({ col: m.index, name: m[0] });
         const next = raw[i + 1]; const hasText = next != null && next.trim() && !SD.isChordLine(next.trim());
         lines.push({ chordLine: l, text: hasText ? next : '', tokens }); if (hasText) i++;
       } else lines.push({ chordLine: '', text: l, tokens: [] });
+    }
+    // "%" means "same chord again" — the way it is written on paper. Keep it on the page, but remember
+    // what is actually ringing so that tapping it still shows you the shape.
+    let ringing = null;
+    for (const l of lines) for (const t of l.tokens) {
+      if (t.name === '%' || t.name === '/') t.play = ringing;
+      else ringing = t.play = t.name;
     }
     // map tokens → bars: sequential when the token count equals the bar count, else proportional per chord line
     const chordLines = lines.filter(l => l.tokens.length); const nTok = chordLines.reduce((n, l) => n + l.tokens.length, 0);
     const perRepeat = secDef.bars.length;
     if (Array.isArray(secDef.sheetBars) && secDef.sheetBars.length === chordLines.length) { // explicit bars per chord line
-      let start = 0;
-      chordLines.forEach((l, li) => { const lb = secDef.sheetBars[li]; const n = l.tokens.length, base = Math.floor(lb / n), rem = lb - base * n; let b = start;
+      // sheetLead: bars of the section that pass before the first line is sung (a verse that starts
+      // two bars in). The first line's share still counts from the section start, so the sum of
+      // sheetBars stays equal to the section length and every older chart reads exactly as before.
+      const lead = Math.max(0, Math.min(perRepeat - 1, secDef.sheetLead | 0));
+      let start = lead;
+      chordLines.forEach((l, li) => { const lb = Math.max(1, secDef.sheetBars[li] - (li === 0 ? lead : 0)); const n = l.tokens.length, base = Math.floor(lb / n), rem = lb - base * n; let b = start;
         l.tokens.forEach((t, i) => { t.bar = sec.start + Math.min(perRepeat - 1, n > lb ? start + Math.floor(i * lb / n) : b); b += base + (i === 0 ? rem : 0); }); start += lb; });
     } else if (nTok === perRepeat) { let b = 0; for (const l of chordLines) for (const t of l.tokens) t.bar = sec.start + b++; }
     else {
@@ -208,13 +668,15 @@
         const ch = document.createElement('div'); ch.className = 'sl-ch'; let pos = 0;
         for (const t of l.tokens) {
           ch.appendChild(document.createTextNode(l.chordLine.slice(pos, t.col)));
-          const b = document.createElement('span'); b.className = 'chd'; b.textContent = disp(t.name); b.dataset.bar = t.bar; b.onclick = () => transport.playing ? queueSection(tl.bars[t.bar].section, false) : jumpTo(t.bar);
+          const b = document.createElement('span'); b.className = 'chd'; b.textContent = disp(t.name); b.dataset.bar = t.bar; b.onclick = ev => { ev.stopPropagation(); if (t.play) showChordPop(t.play, t.bar, b); };
           ch.appendChild(b); pos = t.col + t.name.length;
         }
         row.appendChild(ch);
         row.dataset.from = Math.min(...l.tokens.map(t => t.bar));
       }
       const tx = document.createElement('div'); tx.className = 'sl-tx'; tx.textContent = l.text || ' '; row.appendChild(tx);
+      // a chords-only line (an instrumental) doesn't spend a second, empty line on words; a blank spacer stays short
+      if (!(l.text || '').trim()) row.classList.add(l.tokens.length ? 'nowords' : 'blank');
       wrap.appendChild(row);
     }
     div.appendChild(wrap);
@@ -276,30 +738,77 @@
     const ahead = i >= 0 ? all[Math.min(all.length - 1, i + LEAD)] : row;
     keepInView(row, 60, 140, ahead);
   }
+  // ---------- chord shapes ----------
+  // Tapping a chord used to jump the transport. On stage what you actually want from a chord you
+  // half-remember is the shape, so a tap shows it and the popover keeps the jump on a button.
+  let popJumpBar = null;
+  function showChordPop(name, bar, el) {
+    if (!SD.chordDiagram) return;
+    const pop = $('chordPop'), body = $('chordPopBody');
+    body.innerHTML = SD.chordDiagram(disp(name));
+    popJumpBar = bar;
+    $('chordPopJump').hidden = bar == null;
+    pop.hidden = false;
+    const r = el.getBoundingClientRect(), pr = pop.getBoundingClientRect();
+    let left = r.left + r.width / 2 - pr.width / 2, top = r.bottom + 8;
+    if (top + pr.height > innerHeight - 8) top = Math.max(8, r.top - pr.height - 8);
+    pop.style.left = Math.max(8, Math.min(left, innerWidth - pr.width - 8)) + 'px';
+    pop.style.top = top + 'px';
+  }
+  function hideChordPop() { $('chordPop').hidden = true; popJumpBar = null; }
+  $('chordPopClose').onclick = hideChordPop;
+  $('chordPopJump').onclick = () => { const b = popJumpBar; hideChordPop(); if (b == null) return;
+    transport.playing ? queueSection(tl.bars[b].section, false) : jumpTo(b); };
+  document.addEventListener('pointerdown', e => {
+    if ($('chordPop').hidden) return;
+    if (!$('chordPop').contains(e.target) && !e.target.closest('.chd,.chord')) hideChordPop();
+  }, true);
+  window.addEventListener('resize', hideChordPop);
+
+  /** "Key of A · capo 2" under the section name, so you know what you are walking into. */
+  function renderKey() {
+    const el = $('nowKey'); if (!el) return;
+    if (!song) { el.hidden = true; return; }
+    const stated = song.key, capo = song.capo, tune = song.tuningSemis | 0;
+    const k = stated || (SD.detectKey ? (SD.detectKey(song) || {}).name : null);
+    if (!k && !capo && !tune) { el.hidden = true; return; }
+    const shifted = keySemis() ? SD.transpose(k, keySemis()) : k;
+    // A record cut below standard pitch is the usual reason a chart's shapes fight the track. Say it
+    // as a guitarist would — the instruction, not the arithmetic — and note the alternative.
+    const half = Math.abs(tune) === 1 ? '\u00bd step' : Math.abs(tune) === 2 ? 'a whole step' : Math.abs(tune) + ' semitones';
+    el.hidden = false;
+    el.innerHTML = (k ? `Key of <b>${esc(shifted)}</b>${stated ? '' : '<span title="worked out from the chords in this chart, not from the recording"> ?</span>'}` : '')
+      + (capo ? `${k ? ' \u00b7 ' : ''}<span class="capo">capo ${esc(String(capo))}</span>` : '')
+      + (tune && !liftSemis() ? `${(k || capo) ? ' \u00b7 ' : ''}<span class="capo" title="the recording is pitched below standard, so these shapes only line up if you tune down too — or tick Raise to standard tuning in the backing panel">tune down ${half}</span>` : '')
+      + (tune && liftSemis() ? `${(k || capo) ? ' \u00b7 ' : ''}<span class="capo" title="the record is raised ${half} so these shapes work in standard tuning">standard tuning</span>` : '');
+  }
+
   // the same toggle sits in the header, because on the iPad the sidebar is closed while you play
-  const toggleView = () => { prefs.view = viewMode() === 'sheet' ? 'grid' : 'sheet'; savePrefs(); renderChart(); updateNow(transport.currentBar(), true); };
-  $('btnView').onclick = toggleView; $('btnViewTop').onclick = toggleView;
 
   function renderChart() {
     const chart = $('chart'); chart.innerHTML = '';
     const sheetOn = viewMode() === 'sheet';
-    $('btnView').textContent = sheetOn ? 'View: Sheet' : 'View: Grid'; $('btnView').hidden = !hasSheet();
-    $('btnViewTop').textContent = sheetOn ? '▦ Chords' : '📄 Words';
-    $('btnViewTop').title = sheetOn ? 'Show the chord grid' : 'Show the words';
-    $('btnViewTop').hidden = !hasSheet();
+    // the words get the screen: the now-bar shrinks to one line and stops repeating the line being sung
+    document.body.classList.toggle('words', sheetOn);
     tl.sections.forEach(sec => {
       const secDef = song.sections[sec.index];
       const div = document.createElement('div'); div.className = 'section'; div.dataset.section = sec.index;
       const rep = secDef.repeat > 1 ? ` ×${secDef.repeat}` : '';
+      if (secDef.fade) div.classList.add('fading');
+      const kept = editMap ? keptIn(sec.start, sec.end) : sec.count, cutHere = sec.count - kept;
       div.innerHTML = `<div class="section-head"><span class="name">${esc(sec.name)}</span>
-        <span class="meta">${sec.count} bars${rep} · ${esc(secDef.groove || song.groove || 'rock')}</span>
+        <span class="meta">${kept} bars${rep}${cutHere ? ` (${cutHere} cut)` : ''} · ${esc(secDef.groove || song.groove || 'rock')}${secDef.fade ? ' · the record is fading here' : ''}</span>
         <span class="jump">tap to jump</span></div>`;
-      div.querySelector('.section-head').onclick = () => transport.playing ? queueSection(sec.index, false) : jumpTo(sec.start);
+      if (!kept) {   // cut whole in the waveform editor: a thin marker, so you can see it's gone rather than wonder
+        div.classList.add('cutsec'); div.querySelector('.meta').textContent = `✂ cut (${sec.count} bars)`; chart.appendChild(div); return;
+      }
+      div.querySelector('.section-head').onclick = () => transport.playing ? queueSection(sec.index, false) : jumpTo(transport._keptFrom(sec.start));
       if (sheetOn && (secDef.sheet || sec.count)) {
         // An intro, interlude or solo usually has no words. Left as a grid it gave the sheet nothing to
         // light and nothing to scroll to, so the iPad sat still through the whole interlude. Sections
         // without words get a chord line built from their own bars instead, four to a row.
         renderSheetSection(sec, div, secDef.sheet ? null : instrumentalSheet(sec, secDef));
+        if (cutHere) markSheetCuts(div, sec);
         if (secDef.notes) { const nt = document.createElement('div'); nt.className = 'notes'; nt.textContent = secDef.notes; div.appendChild(nt); }
         chart.appendChild(div); return;
       }
@@ -312,6 +821,11 @@
           b.chords.map((c, ci) => `<span class="chord" data-ci="${ci}">${esc(disp(c.name))}</span>`).join('') +
           (b.fill ? '<span class="fill">fill</span>' : '');
         el.onclick = () => jumpTo(i);
+        el.querySelectorAll('.chord').forEach((sp, ci) => { sp.onclick = ev => { ev.stopPropagation(); showChordPop(b.chords[ci].name, i, sp); }; });
+        if (isCut(i)) {
+          el.classList.add('cut');
+          if (!isCut(i - 1) || i === sec.start) { let n = 0; while (i + n < sec.end && isCut(i + n)) n++; bars.appendChild(cutMark(n)); }
+        }
         bars.appendChild(el);
       }
       div.appendChild(bars);
@@ -319,6 +833,22 @@
       if (secDef.lyrics) { const ly = document.createElement('div'); ly.className = 'lyric'; ly.textContent = secDef.lyrics; div.appendChild(ly); }
       chart.appendChild(div);
     });
+  }
+  function cutMark(n) { const m = document.createElement('div'); m.className = 'cutmark'; m.textContent = `✂ ${n} bar${n === 1 ? '' : 's'} cut`; return m; }
+  /** Sheet view: a row whose bars are all cut is hidden (with one marker per run); a chord in a cut bar is struck through. */
+  function markSheetCuts(div, sec) {
+    const rows = [...div.querySelectorAll('.sl[data-bar]')];
+    rows.forEach((r, k) => {
+      const a = +r.dataset.bar, b = k + 1 < rows.length ? Math.max(a + 1, +rows[k + 1].dataset.bar) : sec.end;
+      if (keptIn(a, b) === 0) r.classList.add('cut');
+    });
+    rows.forEach((r, k) => {
+      if (!r.classList.contains('cut') || (k > 0 && rows[k - 1].classList.contains('cut'))) return;
+      let e = k; while (e + 1 < rows.length && rows[e + 1].classList.contains('cut')) e++;
+      const a = +r.dataset.bar, b = e + 1 < rows.length ? +rows[e + 1].dataset.bar : sec.end;
+      r.parentNode.insertBefore(cutMark(Math.max(1, (b - a) - keptIn(a, b))), r);
+    });
+    div.querySelectorAll('.chd').forEach(c => { if (isCut(+c.dataset.bar)) c.classList.add('cutc'); });
   }
   function renderBeats() {
     const b = $('beats'); b.innerHTML = '';
@@ -377,7 +907,7 @@
       renderLive();
       if ($('stemScope').value === 'live') renderStemMix(); // faders follow the section that's playing
     }
-    const barsLeft = sec.end - barIdx;
+    const barsLeft = editMap ? keptIn(barIdx, sec.end) : sec.end - barIdx;
     $('nextIn').textContent = `in ${barsLeft} bar${barsLeft === 1 ? '' : 's'}`;
     $('barCounter').textContent = `Bar ${barIdx + 1} / ${tl.total}  ·  ${sec.name} ${bar.barInSection + 1}/${sec.count}`;
     const [lyr, lyrNext] = lyricForBar(barIdx);
@@ -436,6 +966,7 @@
   transport.onStop = () => { updateNow(transport._pausedPos || 0, true); setPlayUI(); setBeat(-1); releaseWake(); };
 
   // ---------- controls ----------
+  transport.onStart = () => setPlayUI();   // a start that had to wait for the audio engine to wake up
   function setPlayUI() { $('btnPlay').textContent = transport.playing ? '■ Stop' : '▶ Play'; $('btnPlay').classList.toggle('primary', !transport.playing); }
   // Hard jump (restarts with count-in when playing). Used when stopped, or for tapping a specific bar.
   function jumpTo(bar) {
@@ -457,7 +988,11 @@
     const p = $('pads'); p.innerHTML = '';
     tl.sections.forEach(sec => {
       const b = document.createElement('button'); b.className = 'pad'; b.dataset.section = sec.index;
-      b.innerHTML = `<span class="pname">${esc(sec.name)}</span><span class="pmeta">${sec.count} bars</span>`;
+      // A fade is the recording getting quieter, so it is the one section holding makes no sense on.
+      // Marked rather than blocked: you may well want to sit in it while you finish talking.
+      if (song.sections[sec.index] && song.sections[sec.index].fade) b.classList.add('fade');
+      if (editMap && !keptIn(sec.start, sec.end)) b.classList.add('cutsec');   // all of it cut in the waveform editor
+      b.innerHTML = `<span class="pname">${esc(sec.name)}</span><span class="pmeta">${editMap ? keptIn(sec.start, sec.end) : sec.count} bars</span>`;
       b.onclick = () => queueSection(sec.index, false);
       // long-press (or right-click) = go at the next bar
       let timer; b.onpointerdown = () => { timer = setTimeout(() => { timer = null; queueSection(sec.index, true); }, 550); };
@@ -477,7 +1012,8 @@
       el.classList.toggle('queued', !!transport.queued && transport.queued.section === i);
       el.classList.toggle('done', i < cur && !(transport.queued && transport.queued.section === i));
       const meta = el.querySelector('.pmeta'); const sec = tl.sections[i];
-      meta.textContent = `${sec.count} bars` + (i === cur && transport.extra > 0 ? ` · +${transport.extra}` : '') + (transport.queued && transport.queued.section === i ? (transport.queued.now ? ' · next bar' : ' · queued') : '');
+      const isFade = !!(song.sections[i] && song.sections[i].fade);
+      meta.textContent = `${editMap ? keptIn(sec.start, sec.end) : sec.count} bars` + (isFade ? ' · fading' : '') + (i === cur && transport.extra > 0 ? ` · +${transport.extra}` : '') + (transport.queued && transport.queued.section === i ? (transport.queued.now ? ' · next bar' : ' · queued') : '');
     });
     const curPad = document.querySelector('.pad.current'); if (curPad) curPad.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     $('btnHold').classList.toggle('on', transport.hold);
@@ -494,6 +1030,15 @@
   function play() {
     if (!tl) return;
     if (role === 'follower') return sendCmd({ cmd: transport.playing ? 'stop' : 'play' });
+    // Pressed while the song's recording is still loading: starting now would run without it, and the
+    // recording arriving a moment later stops the transport (setAudio) — so Play seemed to need two
+    // presses after switching songs. Hold the press instead and start the moment the recording is in.
+    if (!transport.playing && backingLoading) {
+      playWhenLoaded = !playWhenLoaded;
+      setAudioStatus(playWhenLoaded ? 'Loading recording… starts as soon as it is ready.' : 'Loading recording…');
+      $('btnPlay').textContent = playWhenLoaded ? '… Starting' : '▶ Play';
+      return;
+    }
     if (transport.playing) transport.stop();
     else { transport.countIn = $('chkCountIn').checked; transport.start(transport._pausedPos || 0); requestWake(); }
     setPlayUI();
@@ -521,12 +1066,43 @@
   const pedal = { learning: null, last: { L: 0, R: 0 } };
   function nextSong() {
     if (!songs.length) return;
-    const i = song ? songs.findIndex(x => x.id === song.id) : -1;
-    const s = songs[(i + 1) % songs.length];
+    let s = null;
+    const live = liveSet();
+    if (live && live.songs.length) {
+      // a set that's in use is the running order: the pedal walks it and stops at the end rather than wrapping
+      const i = song ? live.songs.indexOf(song.id) : -1;
+      const nextId = i < 0 ? live.songs[0] : live.songs[i + 1];
+      if (!nextId) return;
+      s = songs.find(x => x.id === nextId);
+    }
+    // No set in use: walk the library in the order you see it, which is alphabetical.
+    if (!s) {
+      const by = songs.slice().sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
+      const i = song ? by.findIndex(x => x.id === song.id) : -1;
+      s = by[(i + 1) % by.length];
+    }
     if (role === 'follower') return sendCmd({ cmd: 'song', id: s.id });
     transport.stop(); selectSong(s); broadcastSong(); setPlayUI();
   }
+  // What each side of the pedal does. A two-button pedal is worth more than one fixed pair of actions:
+  // some nights you want to loop a section and jump songs, some nights you want to walk the chart.
+  const PEDAL_ACTIONS = {
+    hold:        ['Loop this section',   () => setHold(!transport.hold)],
+    nextSong:    ['Next song',           () => nextSong()],
+    nextSection: ['Next section',        () => sectionStep(1)],
+    prevSection: ['Previous section',    () => sectionStep(-1)],
+    goNow:       ['Go now (jump early)', () => goNow()],
+    extra:       ['+1 pass',             () => addExtra()],
+    playStop:    ['Play / stop',         () => play()],
+    none:        ['Nothing',             () => {}],
+  };
   function renderPedal() {
+    for (const side of ['L', 'R']) {
+      const sel = $('pedalAct' + side);
+      if (!sel.options.length) sel.innerHTML = Object.entries(PEDAL_ACTIONS).map(([k, [label]]) => `<option value="${k}">${esc(label)}</option>`).join('');
+      sel.value = prefs['pedalAct' + side] || 'none';
+      sel.onchange = () => { prefs['pedalAct' + side] = sel.value; savePrefs(); };
+    }
     $('pedalKeyL').textContent = prefs.pedalL || '—'; $('pedalKeyR').textContent = prefs.pedalR || '—';
     $('pedalLearnL').classList.toggle('learning', pedal.learning === 'L'); $('pedalLearnR').classList.toggle('learning', pedal.learning === 'R');
     $('pedalLearnL').textContent = pedal.learning === 'L' ? 'Tap pedal…' : 'Learn'; $('pedalLearnR').textContent = pedal.learning === 'R' ? 'Tap pedal…' : 'Learn';
@@ -547,14 +1123,14 @@
     if (e.repeat) return; // a held pedal must not machine-gun
     const t = Date.now(); if (t - pedal.last[side] < 250) return; pedal.last[side] = t;
     const el = $(side === 'L' ? 'pedalKeyL' : 'pedalKeyR'); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 300);
-    if (side === 'L') setHold(!transport.hold); else nextSong();
+    const act = PEDAL_ACTIONS[prefs['pedalAct' + side]] || PEDAL_ACTIONS.none; act[1]();
   }, true);
 
   document.addEventListener('keydown', e => {
     if (e.target.matches('input,textarea,select')) return;
     if (e.code === 'Space') { e.preventDefault(); play(); }
-    else if (e.key === 'ArrowRight') sectionStep(1);
-    else if (e.key === 'ArrowLeft') sectionStep(-1);
+    else if (e.key === 'ArrowRight' || e.key === ']') sectionStep(1);
+    else if (e.key === 'ArrowLeft' || e.key === '[') sectionStep(-1);
     else if (e.key === 'l' || e.key === 'h') setHold(!transport.hold);
     else if (e.key === '+' || e.key === '=') addExtra();
     else if (e.key === 'Enter') goNow();
@@ -565,7 +1141,7 @@
   let lastTap = 0; $('nowSection').parentElement.addEventListener('click', () => { const t = Date.now(); if (t - lastTap < 350) document.body.classList.toggle('perform'); lastTap = t; });
 
   // mix
-  const mixMap = { volKick: 'kick', volSnare: 'snare', volHat: 'hat', volCym: 'cym', volTom: 'tom', volPerc: 'perc', volClick: 'click' };
+  const mixMap = { volKick: 'kick', volSnare: 'snare', volHat: 'hat', volCym: 'cym', volTom: 'tom', volPerc: 'perc', volClick: 'click', volCount: 'count' };
   for (const [id, bus] of Object.entries(mixMap)) {
     const el = $(id); if (prefs[id] != null) el.value = prefs[id];
     kit.setLevel(bus, +el.value);
@@ -693,7 +1269,12 @@
       return (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host;
     return prefs.syncUrl || '';
   }
-  function applyRoleAudio() { transport.audible = role !== 'follower' || prefs.followerAudio; $('cueMasterRow').hidden = role !== 'follower'; }
+  function applyRoleAudio() {
+    transport.audible = role !== 'follower' || prefs.followerAudio;
+    $('cueMasterRow').hidden = role !== 'follower';
+    if (typeof setLatency === 'function') setLatency();
+    if ($('btnWave') && song) renderEditStatus();
+  }
   function connect(url) {
     if (sync) sync.close(); sync = null;
     if (!url) { setSyncStatus('offline'); return; }
@@ -703,7 +1284,7 @@
       onMessage: onSyncMessage,
     });
     setSyncStatus('connecting…', 'warn');
-    if (role === 'host') setTimeout(() => { broadcastSong(); broadcastState(); }, 1200);
+    if (role === 'host') setTimeout(() => { broadcastSets(); broadcastSong(); broadcastState(); }, 1200);
   }
   function broadcastSong() { if (sync && role === 'host' && song) sync.send({ type: 'song', song }); }
   let lastState = null;
@@ -711,11 +1292,13 @@
   transport.onAnchor = (st) => {
     if (role !== 'host') return;
     lastState = { type: 'state', songId: song && song.id, playing: st.playing, bpm: st.bpm, hold: st.hold, extra: st.extra, queued: st.queued, pausedPos: st.pausedPos,
-      anchorBar: st.anchorBar, anchorServerMs: sync ? SD.ctxToServer(ctx, sync, st.anchorCtxTime) : 0, countIn: st.countIn, barSec: st.barSec, audio: st.audio, master: +$('volAudio').value };
+      anchorBar: st.anchorBar, anchorServerMs: sync ? SD.ctxToServer(ctx, sync, st.anchorCtxTime) : 0, countIn: st.countIn, countShift: st.countShift || 0, barSec: st.barSec, audio: st.audio, master: +$('volAudio').value };
     if (sync && sync.connected) sync.send(lastState);
   };
   function onSyncMessage(m) {
     if (m.type === 'updated') { showBanner(m.version); return; }
+    // a follower just joined (or rejoined) and the server wants the real state, not its cache
+    if (m.type === 'needState') { if (role === 'host') { broadcastSets(); broadcastSong(); if (lastState) sync.send(lastState); else sync.send({ type: 'state', songId: song && song.id, playing: false, bpm: transport.bpm, pausedPos: transport._pausedPos || 0 }); } return; }
     // the computer stopped the server on purpose: say so on the iPad rather than leaving it
     // guessing at a dead socket while it retries forever
     if (m.type === 'serverQuit') { quitUntil = performance.now() + 10000; setSyncStatus('server stopped', 'warn'); return; }
@@ -730,8 +1313,10 @@
         case 'go': goNow(); break;
         case 'queue': queueSection(m.section, m.now); break;
         case 'key': if (song && song.audio) setKey(+m.semitones || 0); break;
+        case 'standard': if (song && song.audio) setStandard(!!m.on); break;
         case 'tempo': if (song && song.audio) setTempo(+m.ratio || 1); break;
         case 'master': { const v = Math.max(0, Math.min(1.5, +m.value || 0)); $('volAudio').value = v; $('volAudio').dispatchEvent(new Event('input')); break; }
+        case 'resync': broadcastSong(); if (lastState) sync.send(lastState); break;
         case 'song': { const s = songs.find(x => x.id === m.id); if (s) { transport.stop(); selectSong(s); broadcastSong(); setPlayUI(); } break; }
         case 'fx': if (song && song.audio) { song.audio.fx = song.audio.fx || {}; if (m.fx) song.audio.fx[m.stem] = m.fx; else delete song.audio.fx[m.stem]; transport.setStemFX(m.stem, m.fx || null); persistSongs(); renderStemMix(); broadcastSong(); } break;
         case 'stem': if (song && song.audio) { const a = song.audio; a.mix = a.mix || {}; a.mute = a.mute || {};
@@ -742,16 +1327,18 @@
       return;
     }
     if (role !== 'follower') return;
+    if (m.type === 'sets') { setsState.sets = m.sets || []; setsState.live = m.live || null; if (!currentSet()) setsState.current = setsState.live || (setsState.sets[0] && setsState.sets[0].id) || null; saveSets(false); return; }
     if (m.type === 'song') {
       const s = m.song; const i = songs.findIndex(x => x.id === s.id);
       if (i >= 0) songs[i] = s; else songs.push(s); persistSongs();
-      const noAudio = x => JSON.stringify(Object.assign({}, x, { audio: x.audio ? { key: x.audio.key, tempo: x.audio.tempo } : null, sections: x.sections.map(sc => Object.assign({}, sc, { stems: null })) }));
+      const noAudio = x => JSON.stringify(Object.assign({}, x, { audio: x.audio ? { key: x.audio.key, tempo: x.audio.tempo, edit: x.audio.edit || null } : null, sections: x.sections.map(sc => Object.assign({}, sc, { stems: null })) }));
       if (song && s.id === song.id && noAudio(s) === noAudio(song)) { // only the stem mix changed: keep playing, just update the faders
         song.audio = s.audio; s.sections.forEach((sc, i) => { if (sc.stems) song.sections[i].stems = sc.stems; else delete song.sections[i].stems; });
         renderStemMix(); if ($('dlgFx').open) renderFx(); return; }
       selectSong(s); return;
     }
     if (m.type === 'state') {
+      lastHeard = performance.now();
       if (song && m.songId && m.songId !== song.id) { const s = songs.find(x => x.id === m.songId); if (s) selectSong(s); }
       if (!tl) return;
       transport.syncTo(m, SD.serverToCtx(ctx, sync, m.anchorServerMs));
@@ -761,11 +1348,23 @@
       else requestWake();
     }
   }
+  // A follower only ever plays because the host told it to. If the host has said nothing for a while
+  // and we are still rolling, we are rolling alone — stop, rather than showing a song the computer
+  // is not playing.
+  let lastHeard = 0;
+  setInterval(() => {
+    if (role !== 'follower' || !transport.playing) return;
+    if (lastHeard && performance.now() - lastHeard > 8000) {
+      transport.stop(true); setPlayUI(); setSyncStatus('lost the computer', 'warn');
+      if (sync && sync.connected) sync.send({ type: 'cmd', cmd: 'resync' });
+    }
+  }, 2000);
   function sendCmd(c) { if (sync) sync.send(Object.assign({ type: 'cmd' }, c)); }
 
   $('roleSelect').value = prefs.role || 'solo';
   $('roleSelect').onchange = () => {
     role = $('roleSelect').value; prefs.role = role; savePrefs(); applyRoleAudio();
+    $('btnQuitTop').hidden = !(hasServer && canQuit && role !== 'follower'); renderSets();
     transport.stop(true); setPlayUI(); applyBacking();
     if (role === 'solo') { connect(null); return; }
     const url = defaultWsUrl();
@@ -791,7 +1390,7 @@
 
   // ---------- backing track: a real recording (e.g. the record with the vocals removed) instead of synth drums + band ----------
   // decoded stems, capped: a stereo minute at 44.1 kHz is ~21 MB, so a 5-minute 9-stem song is ~1 GB; keep ~1.2 GB max
-  const audioCache = {}; let audioLoadToken = 0;
+  const audioCache = {}; let audioLoadToken = 0; let rawStems = null; let backingLoading = false, playWhenLoaded = false;
   const CACHE_BUDGET = 9e8; // ~900 MB of decoded audio; Chrome on an 8 GB Air has to live in here too
   function cachePut(url, buf) { audioCache[url] = buf; cacheTrim(); }
   function cacheTrim(keep = []) {
@@ -823,12 +1422,25 @@
     if (msg) { $('audioStatus').textContent = msg; return; }
     const a = song && song.audio, has = Object.keys(audioFiles(a)).length > 0;
     if (transport.audio) { const d = transport.audio.duration, ks = keySemis(), tr = (a.tempo && a.tempo.ratio) || 1;
-      $('audioStatus').textContent = `Playing ${audioName(a)} (${Math.floor(d / 60)}:${String(Math.round(d % 60)).padStart(2, '0')})${ks ? ` in a different key (${ks > 0 ? '+' : ''}${ks} semitones)` : ''}${Math.abs(tr - 1) > 1e-4 ? ` at ×${tr.toFixed(3)} tempo` : ''}. Chart follows the recording; drums & band are muted.`; }
+      $('audioStatus').textContent = `Playing ${audioName(a)} (${Math.floor(d / 60)}:${String(Math.round(d % 60)).padStart(2, '0')})${ks ? ` in a different key (${ks > 0 ? '+' : ''}${ks} semitones)` : ''}${liftSemis() ? ' raised to standard pitch' : ''}${Math.abs(tr - 1) > 1e-4 ? ` at ×${tr.toFixed(3)} tempo` : ''}. Chart follows the recording; drums & band are muted.`; }
     else if (has && (prefs.backing || 'audio') !== 'audio') $('audioStatus').textContent = 'Synth drums + band (a recording is available — switch Source to use it).';
     else if (role === 'follower') $('audioStatus').textContent = 'Follower: the host plays the recording.';
     else $('audioStatus').textContent = 'No recording for this song — using synth drums + band. Add the song with "Load audio file…", or separated stems (drums / bass / vocals / other) with "Load stems…" to mix them on stage.';
     $('bpm').disabled = !!transport.audio;
+    foldBacking(has);
   }
+  // Whichever half of the backing track you're not using folds away, unless you've opened it by hand
+  // since the last song change: stems in use → the synth drums & band fold; synth in use → the stems fold.
+  let foldFor = null, foldHand = null, foldSetting = false;
+  function foldBacking(hasStems) {
+    const usingStems = !!transport.audio || (hasStems && (prefs.backing || 'audio') === 'audio');
+    const st = $('stemsPanel'), sy = $('synthPanel'), id = song && song.id;
+    const key = id + ':' + usingStems;
+    if (foldFor !== key && foldHand !== key) { foldSetting = true; st.open = usingStems; sy.open = !usingStems; foldSetting = false; foldFor = key; }
+    $('stemsPanelHint').textContent = usingStems ? '' : (hasStems ? '(not in use — Source is Synth)' : '(no recording for this song)');
+    $('synthPanelHint').textContent = usingStems ? '(not in use — the recording is playing)' : '';
+  }
+  ['stemsPanel', 'synthPanel'].forEach(id => $(id).addEventListener('toggle', () => { if (!foldSetting) foldHand = foldFor; }));
   /**
    * Per-stem faders + mute buttons. Levels live in `song.audio.mix` (whole song) and `section.stems` (per-section
    * overrides, applied automatically at the bar line when that section starts); `song.audio.mute` is a global kill.
@@ -847,12 +1459,50 @@
       + secs.map((sc, i) => `<option value="${i}">${esc(sc.name || 'Section ' + (i + 1))}${sc.stems && Object.keys(sc.stems).length ? ' •' : ''}</option>`).join('');
     sel.value = [...sel.options].some(o => o.value === keep) ? keep : 'song';
   }
+  /**
+   * The mic's own row in the stem mixer. It sits with the stems because that is where you are already
+   * deciding what each section sounds like — the difference is that this one lands on you, through the
+   * interface, rather than on the recording.
+   */
+  function voxRow(sec, si) {
+    const wrap = document.createElement('div'); wrap.className = 'stem vox';
+    const own = sec && Object.prototype.hasOwnProperty.call(sec, 'vox');
+    const spec = voxOf(sec);
+    const on = SD.FX && SD.FX.active(spec);
+    const ch = mixer.voiceChannel && mixer.voiceChannel();
+    const where = sec ? (sec.name || 'this section') : 'the whole song';
+    wrap.innerHTML = `<span title="The live channel you sing through, not the recording">Your mic${own ? ' <b title="set for this section">•</b>' : ''}</span>`
+      + `<em class="voxwhat">${on ? esc(SD.FX.shapeOf(spec).replace(/>/g, ' → ')) : 'dry'}</em>`
+      + `<button class="small ${mixer.voxOn ? 'on' : ''}" title="Master switch — until this is on, songs never touch your mic">${mixer.voxOn ? 'live' : 'off'}</button>`
+      + `<button class="small fxbtn ${on ? 'on' : ''}" title="Effects on your voice for ${esc(where)}">fx</button>`;
+    const sw = wrap.querySelector('button'), fxb = wrap.querySelector('.fxbtn');
+    sw.onclick = () => { mixer.voxOn = !mixer.voxOn; mixer.ui.saveMixer(); applyVoxNow(); renderStemMix(); };
+    fxb.onclick = () => {
+      if (!ch) { alert('No live channel to put it on yet. Open the Mixer, start your interface, and name the strip you sing through "Vocal".'); return; }
+      openFxFor(voxTarget(sec, si));
+    };
+    return wrap;
+  }
+  /** An FX-dialog target that writes to the song (or one section) instead of to a stem. */
+  function voxTarget(sec, si) {
+    const label = 'your mic — ' + (sec ? (sec.name || 'section ' + (si + 1)) : 'whole song');
+    const put = sp => {
+      if (sec) { if (sp) sec.vox = sp; else sec.vox = null; }
+      else { if (sp) song.vox = sp; else delete song.vox; }
+    };
+    return { label, vox: true,
+      get: () => voxOf(sec),
+      set: sp => { put(sp); persistSongs(); broadcastSong(); applyVoxNow(); renderStemMix(); },
+      live: sp => { put(sp); applyVoxNow(); },
+      onClose: () => renderStemMix() };
+  }
   function renderStemMix() {
     const box = $('stemMix'); box.innerHTML = '';
     const a = song && song.audio, files = audioFiles(a); const keys = Object.keys(files);
     const show = keys.length > 1 || (keys.length === 1 && keys[0] !== 'mix');
     box.classList.toggle('has', show); $('stemScopeRow').hidden = !show; renderKeyUI();
     const hasKit = !!(a && a.kit && Object.keys(a.kit).length);
+    showLevelHint();
     $('splitDrumsRow').hidden = !hasKit; $('chkSplitDrums').checked = !!(a && a.splitDrums);
     $('fadeOut').value = (a && a.fade && a.fade.out) || 0;
     const nFills = (a && a.fills || []).length;
@@ -864,7 +1514,7 @@
     const si = scopeIdx(), sec = si == null ? null : song.sections[si];
     if (sec && !sec.stems) sec.stems = {};
     for (const k of keys) {
-      const base = a.mix[k] ?? (k === 'vocals' ? 0 : 1);
+      const base = a.mix[k] ?? stemDefault(k);
       const lvl = sec ? (sec.stems[k] ?? base) : base;
       const row = document.createElement('div'); row.className = 'stem';
       const over = sec && sec.stems[k] != null;
@@ -887,6 +1537,7 @@
       };
       box.appendChild(row);
     }
+    box.appendChild(voxRow(sec, si));
     if (sec && Object.keys(sec.stems).length) {
       const b = document.createElement('button'); b.className = 'small'; b.textContent = 'Use the song mix for ' + (sec.name || 'this section');
       b.onclick = () => { delete sec.stems; if (role !== 'follower') { applyStemsNow(); persistSongs(); broadcastSong(); } renderStemMix(); };
@@ -903,12 +1554,16 @@
   $('stemScope').onchange = () => { prefs.stemScope = $('stemScope').value; savePrefs(); renderStemMix(); };
   if (prefs.stemScope) { const o = document.createElement('option'); o.value = prefs.stemScope; $('stemScope').appendChild(o); $('stemScope').value = prefs.stemScope; }
   /** Levels for a bar: song mix, overridden by the section's own stems, with global mutes on top. */
+  // While syncing, the point is to hear the words: every stem plays and the voice comes up. This
+  // never touches the song's own mix — leaving the page puts the stage mix straight back.
+  let monitor = null;      // {vox, bed} while the Sync page is open
   function mixForBar(bar) {
     const a = song && song.audio; if (!a) return {};
+    if (monitor) { const m = {}; for (const k of Object.keys(audioFiles(a))) m[k] = k === 'vocals' ? monitor.vox : monitor.bed; return m; }
     const sec = tl && tl.bars[bar] ? song.sections[tl.bars[bar].section] : null;
     const m = {};
     for (const k of Object.keys(audioFiles(a))) {
-      let v = (a.mix && a.mix[k]) ?? (k === 'vocals' ? 0 : 1);
+      let v = (a.mix && a.mix[k]) ?? stemDefault(k);
       if (sec && sec.stems && sec.stems[k] != null) v = sec.stems[k];
       m[k] = (a.mute && a.mute[k]) ? 0 : v;
     }
@@ -921,14 +1576,36 @@
     for (const k of Object.keys(m)) transport.setStemGain(k, m[k]);
   }
   transport.stemMixFor = bar => mixForBar(bar);
+
+  // ---------- the effect the song puts on *your* voice ----------
+  // Same shape as a stem's effect chain, but the target is the live mixer channel you sing through.
+  // `song.vox` is the sound for the whole song; a section carrying its own `vox` overrides it, and a
+  // section set to null is explicitly dry. Nothing reaches the mic until the Mic effects switch is on.
+  const voxOf = sec => (sec && Object.prototype.hasOwnProperty.call(sec, 'vox')) ? sec.vox : (song && song.vox) || null;
+  function voxForBar(bar) {
+    if (!song) return null;
+    const sec = tl && tl.bars[bar] ? song.sections[tl.bars[bar].section] : null;
+    return voxOf(sec);
+  }
+  transport.voxFxFor = bar => voxForBar(bar);
+  transport.onVoxFx = (spec, when) => { try { mixer.setVoiceFX(spec, when); } catch (e) { console.warn('vocal fx', e); } };
+  /** Put the right vocal effect up for wherever we are now (song change, edit, switch flipped). */
+  function applyVoxNow() {
+    if (!mixer || !mixer.ui || !mixer.ui.isReady()) return;
+    const bar = transport.playing ? transport.currentBar() : (transport._pausedPos || 0);
+    transport._voxKey = undefined;
+    transport.onVoxFx(voxForBar(Math.max(0, bar)), 0);
+  }
+  SD.applyVoxNow = applyVoxNow;
   async function applyBacking() {
     const token = ++audioLoadToken;
-    transport.setAudio(null);
+    playWhenLoaded = false; backingLoading = false;
+    transport.setAudio(null); rawStems = null;
     $('backingMode').value = prefs.backing || 'audio';
     const a = song && song.audio, files = audioFiles(a);
     renderStemMix();
     if (!Object.keys(files).length || role === 'follower' || (prefs.backing || 'audio') !== 'audio') { setAudioStatus(); return; }
-    setAudioStatus('Loading recording…');
+    setAudioStatus('Loading recording…'); backingLoading = true;
     cacheTrim(Object.values(files).flatMap(urlsOf)); // free the last song before decoding this one, not after
     const missing = [];
     try {
@@ -944,9 +1621,10 @@
       }));
       if (token !== audioLoadToken) return;
       if (!Object.keys(stems).length) throw new Error('missing');
+      rawStems = stems;   // as recorded: what the waveform editor draws and auditions
       // key change / tempo change: rendered offline once per (song, semitones, ratio), then the buffers are swapped
       let useStems = stems, barTimes = a.barTimes;
-      const kt = { semitones: (a.key && a.key.semitones) || 0, tempo: (a.tempo && a.tempo.ratio) || 1 };
+      const kt = { semitones: ((a.key && a.key.semitones) || 0) + liftSemis(), tempo: (a.tempo && a.tempo.ratio) || 1 };
       if (kt.semitones || Math.abs(kt.tempo - 1) > 1e-4) {
         const same = shiftCache && shiftCache.songId === song.id && shiftCache.semitones === kt.semitones && Math.abs(shiftCache.tempo - kt.tempo) < 1e-4
           && Object.keys(stems).every(k => shiftCache.src[k] === stems[k]);
@@ -961,17 +1639,33 @@
         useStems = shiftCache.stems;
         if (barTimes && Math.abs(kt.tempo - 1) > 1e-4) barTimes = barTimes.map(t => t / kt.tempo);
       }
-      transport.setAudio({ stems: useStems, mix: mixForBar(transport._pausedPos || 0), barTimes, offset: (a.offset || 0) / kt.tempo,
-        gain: +$('volAudio').value, name: audioName(a), fills: prefs.loopFills === false ? [] : (a.fills || []), fadeOut: a.fade && a.fade.out || 0 });
+      transport.setAudio({ stems: useStems, mix: mixForBar(transport._pausedPos || 0), barTimes, offset: (a.offset || 0) / kt.tempo, firstSound: (a.firstSound || 0) / kt.tempo,
+        gain: +$('volAudio').value * songTrim(a), name: audioName(a), fills: prefs.loopFills === false ? [] : (a.fills || []), fadeOut: a.fade && a.fade.out || 0 });
+      applyEditMap();   // the trimmed start's band entry is measured on the stems just loaded
       applyAllFx();
+      backingLoaded(token);
       setAudioStatus(); if (missing.length) setAudioStatus($('audioStatus').textContent + ` Missing on this computer: ${missing.join(', ')}.`);
     } catch (e) {
+      backingLoaded(token);
       setAudioStatus(`${audioName(a)} isn't on this computer — using synth drums + band. Add it with "Load audio file…" / "Load stems…" (files go in drum-daw/local/audio/).`);
     }
   }
+  /** The recording for this load is in (or failed): release Play, and start if it was pressed while waiting. */
+  function backingLoaded(token) {
+    if (token !== audioLoadToken) return;
+    backingLoading = false;
+    const go = playWhenLoaded; playWhenLoaded = false;
+    if (go && !transport.playing) play(); else setPlayUI();
+  }
   $('backingMode').onchange = () => { prefs.backing = $('backingMode').value; savePrefs(); transport.stop(true); setPlayUI(); applyBacking(); };
   if (prefs.volAudio != null) $('volAudio').value = prefs.volAudio;
-  $('volAudio').oninput = () => { prefs.volAudio = +$('volAudio').value; savePrefs(); transport.setAudioGain(prefs.volAudio); };
+  $('volAudio').oninput = () => { prefs.volAudio = +$('volAudio').value; savePrefs(); transport.setAudioGain(prefs.volAudio * songTrim(song && song.audio)); };
+  $('chkLevelSongs').checked = prefs.levelSongs !== false;
+  $('chkLevelSongs').onchange = () => { prefs.levelSongs = $('chkLevelSongs').checked; savePrefs(); transport.setAudioGain(+$('volAudio').value * songTrim(song && song.audio)); showLevelHint(); };
+  function showLevelHint() {
+    const a = song && song.audio, l = a && a.level;
+    $('levelSongsHint').textContent = l && prefs.levelSongs !== false ? `(${l.db > 0 ? '+' : ''}${l.db.toFixed(1)} dB on this song)` : '';
+  }
   const hostOnly = () => { if (!song) return false; if (role === 'follower') { alert('Load the recording on the host computer (it plays the audio).'); return false; } return true; };
   $('btnAudioLoad').onclick = () => { if (hostOnly()) $('audioFile').click(); };
   $('btnStemsLoad').onclick = () => { if (hostOnly()) $('stemFiles').click(); };
@@ -1027,7 +1721,9 @@
     if (!song || !song.audio) return;
     song.audio.offset = +((song.audio.offset || 0) + d).toFixed(3);
     if (song.audio.barTimes) song.audio.barTimes = song.audio.barTimes.map(t => +(t + d).toFixed(3));
-    transport.nudgeAudio(d); persistSongs(); broadcastSong();
+    // cuts were made on bar lines: they move with the chart, so they stay on the same bars
+    if (song.audio.edit) song.audio.edit = SD.Edit.normalize({ keep: song.audio.edit.keep.map(k => [Math.max(0, k[0] + d), k[1] == null ? null : k[1] + d]) });
+    transport.nudgeAudio(d); applyEditMap(); persistSongs(); broadcastSong();
     setAudioStatus(`Chart moved ${d > 0 ? 'later' : 'earlier'} by ${Math.round(Math.abs(d) * 1000)} ms (offset ${song.audio.offset.toFixed(3)} s).`);
   }
   $('btnAudioNudgeL').onclick = () => nudgeAudio(-0.05);
@@ -1042,6 +1738,8 @@
     if (!has) return;
     const ks = keySemis(); $('keyShift').value = String(ks);
     $('keyStatus').textContent = Math.abs(ks) > 3 ? 'big shifts start to sound stretched — ±2 is safe' : '';
+    const tune = song.tuningSemis | 0; $('standardRow').hidden = !(tune < 0); $('chkStandard').checked = !!a.standard;
+    $('standardHint').textContent = tune < 0 ? `the record is ${tune === -1 ? 'a ½ step' : tune === -2 ? 'a whole step' : -tune + ' semitones'} down — this raises it so you play in standard tuning` : '';
     renderTapUI();
   }
   $('keyShift').onchange = () => {
@@ -1050,6 +1748,17 @@
     if (role === 'follower') return sendCmd({ cmd: 'key', semitones: n });
     setKey(n);
   };
+  $('chkStandard').onchange = () => {
+    if (!song || !song.audio) return;
+    const on = $('chkStandard').checked;
+    if (role === 'follower') return sendCmd({ cmd: 'standard', on });
+    setStandard(on);
+  };
+  function setStandard(on) {
+    if (on) song.audio.standard = true; else delete song.audio.standard;
+    persistSongs(); broadcastSong(); transport.stop(true); setPlayUI();
+    renderChart(); updateNow(transport._pausedPos || 0, true); applyBacking(); pushSongKey(); renderKeyUI();
+  }
   function setKey(n) {
     song.audio.key = n ? { semitones: n } : undefined; if (!n) delete song.audio.key;
     persistSongs(); broadcastSong(); transport.stop(true); setPlayUI();
@@ -1098,10 +1807,30 @@
     health.drops = health.drops.filter(t => w - t < 60);
     const mb = Object.values(audioCache).reduce((s, b) => s + b.length * b.numberOfChannels * 4, 0) / 1e6 + (shiftCache ? Object.values(shiftCache.stems).reduce((s, b) => s + b.length * b.numberOfChannels * 4, 0) / 1e6 : 0);
     const lat = (ctx.outputLatency || ctx.baseLatency || 0) * 1000;
+    // Keep the transport's idea of "now" tied to what the room hears, not to what has been handed
+    // to the hardware. Re-read it every second: plugging in an interface changes it mid-set.
+    setLatency();
     const el = $('health');
     el.textContent = `${(ctx.sampleRate / 1000).toFixed(1)} kHz · ${mb >= 1000 ? (mb / 1000).toFixed(2) + ' GB' : Math.round(mb) + ' MB'} stems in memory · out ${lat.toFixed(0)} ms · ${health.drops.length} dropout${health.drops.length === 1 ? '' : 's'}/min${ctx.sampleRate !== 44100 ? ' · not 44.1k!' : ''}`;
     el.classList.toggle('bad', health.drops.length > 0 || ctx.sampleRate !== 44100);
   }, 1000);
+
+  /** Sound delay: what the browser reports, plus whatever the room adds on top. */
+  function setLatency() {
+    // A follower shows the computer's sound, not its own — the host already put its output delay
+    // into the anchors it sends, so the iPad must not subtract anything a second time.
+    transport.latency = role === 'follower' ? 0
+      : (ctx.outputLatency || ctx.baseLatency || 0) + (prefs.audioTrim || 0) / 1000;
+  }
+  function renderTrim() {
+    const auto = Math.round((ctx.outputLatency || ctx.baseLatency || 0) * 1000);
+    const t = prefs.audioTrim || 0;
+    $('audioTrim').value = t;
+    $('audioTrimV').textContent = t ? `${auto} + ${t} ms` : `${auto} ms`;
+    setLatency();
+  }
+  $('audioTrim').oninput = () => { prefs.audioTrim = +$('audioTrim').value; savePrefs(); renderTrim(); };
+  renderTrim();
 
   // ---------- stem effects (effects.js) ----------
   function applyAllFx() {
@@ -1117,16 +1846,31 @@
     if (spec) song.audio.fx[stem] = spec; else delete song.audio.fx[stem];
     transport.setStemFX(stem, spec); persistSongs(); broadcastSong(); renderStemMix();
   }
-  let fxStem = null;
-  function fxSpec() { const a = song && song.audio; return (a && a.fx && a.fx[fxStem]) ? JSON.parse(JSON.stringify(a.fx[fxStem])) : { enabled: true, intensity: 0.75, chain: [] }; }
-  function openFx(stem) {
-    fxStem = stem; $('fxStemName').textContent = stemLabel(stem);
+  // The effects dialog edits one target: a backing-track stem, or a live mixer channel (your vocal mic).
+  // Both use the same chains and presets, so The Prowl's radio-fuzz can sit on the stem or on you.
+  let fxStem = null, fxTarget = null;
+  const stemTarget = stem => ({ label: stemLabel(stem),
+    get: () => { const a = song && song.audio; return a && a.fx && a.fx[stem]; },
+    set: sp => setFx(stem, sp),
+    live: sp => { if (role === 'follower') return; song.audio.fx = song.audio.fx || {}; song.audio.fx[stem] = sp; transport.setStemFX(stem, sp); } });
+  function fxSpec() { const cur = fxTarget && fxTarget.get(); return cur ? JSON.parse(JSON.stringify(cur)) : { enabled: true, intensity: 0.75, chain: [] }; }
+  const fxCommit = sp => fxTarget && fxTarget.set(sp);
+  function openFx(stem) { fxStem = stem; openFxFor(stemTarget(stem)); }
+  function openFxFor(target) {
+    fxTarget = target; $('fxStemName').textContent = target.label;
+    $('fxReplaceRow').hidden = !target.vox;
+    $('fxHint').textContent = target.vox
+      ? 'For this song only, on top of your everyday mic effects (the fx button on your Vocal strip in the Mixer, used by every song). Tick "Replace" to use only these in this song.'
+      : target.everyday
+        ? 'Your everyday mic effects: every song uses these. A song can add its own on top, or replace them, from the fx button beside "Your mic".'
+        : 'Saved with the song and loaded with it. The intensity knob scales every effect toward "off" together, so a preset can be dialled back without editing it. Order matters: filters before the drive keep the low end clean.';
     $('fxPreset').innerHTML = '<option value="">choose…</option>' + Object.entries(SD.FX.PRESETS).map(([id, p]) => `<option value="${id}">${esc(p.label)}</option>`).join('');
-    $('fxAdd').innerHTML = '<option value="">effect…</option>' + Object.entries(SD.FX.TYPES).map(([id, t]) => `<option value="${id}">${esc(t.label)}</option>`).join('');
+    $('fxAdd').innerHTML = '<option value="">choose…</option>' + Object.entries(SD.FX.TYPES).map(([id, t]) => `<option value="${id}">${esc(t.label)}</option>`).join('');
     renderFx(); $('dlgFx').showModal();
   }
   function renderFx() {
     const spec = fxSpec();
+    $('fxReplace').checked = !!spec.replace;
     $('fxEnabled').checked = spec.enabled !== false; $('fxIntensity').value = spec.intensity ?? 0.75; $('fxIntensityVal').textContent = Math.round(($('fxIntensity').value) * 100) + '%';
     const box = $('fxChain'); box.innerHTML = '';
     spec.chain.forEach((e, i) => {
@@ -1136,7 +1880,7 @@
       const params = div.querySelector('.fxparams');
       for (const [key, opts] of Object.entries(T.choices || {})) {
         const l = document.createElement('label'); l.innerHTML = `<span>${esc(key)}</span><select>${Object.entries(Object.assign({}, opts, Object.fromEntries(Object.keys(SD.FX.userIRs).map(n => [n, n + ' (file)'])))).map(([v, lab]) => `<option value="${esc(v)}" ${(e[key] ?? T.defaults[key]) === v ? 'selected' : ''}>${esc(lab)}</option>`).join('')}</select>`;
-        l.querySelector('select').onchange = ev => { const sp = fxSpec(); sp.chain[i][key] = ev.target.value; setFx(fxStem, sp); };
+        l.querySelector('select').onchange = ev => { const sp = fxSpec(); sp.chain[i][key] = ev.target.value; fxCommit(sp); };
         params.appendChild(l);
       }
       for (const [key, [min, max, label]] of Object.entries(T.params)) {
@@ -1144,26 +1888,30 @@
         const l = document.createElement('label'); l.innerHTML = `<span>${esc(label)}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${v}"><b>${fmt(v)}</b>`;
         const r = l.querySelector('input');
         r.oninput = () => { const sp = fxSpec(); sp.chain[i][key] = +r.value; l.querySelector('b').textContent = fmt(+r.value); setFxLive(sp); };
-        r.onchange = () => { const sp = fxSpec(); sp.chain[i][key] = +r.value; setFx(fxStem, sp); };
+        r.onchange = () => { const sp = fxSpec(); sp.chain[i][key] = +r.value; fxCommit(sp); };
         params.appendChild(l);
       }
-      div.querySelector('[data-del]').onclick = () => { const sp = fxSpec(); sp.chain.splice(i, 1); setFx(fxStem, sp); renderFx(); };
-      div.querySelector('[data-up]').onclick = () => { if (!i) return; const sp = fxSpec(); [sp.chain[i - 1], sp.chain[i]] = [sp.chain[i], sp.chain[i - 1]]; setFx(fxStem, sp); renderFx(); };
-      div.querySelector('[data-down]').onclick = () => { const sp = fxSpec(); if (i >= sp.chain.length - 1) return; [sp.chain[i + 1], sp.chain[i]] = [sp.chain[i], sp.chain[i + 1]]; setFx(fxStem, sp); renderFx(); };
+      div.querySelector('[data-del]').onclick = () => { const sp = fxSpec(); sp.chain.splice(i, 1); fxCommit(sp); renderFx(); };
+      div.querySelector('[data-up]').onclick = () => { if (!i) return; const sp = fxSpec(); [sp.chain[i - 1], sp.chain[i]] = [sp.chain[i], sp.chain[i - 1]]; fxCommit(sp); renderFx(); };
+      div.querySelector('[data-down]').onclick = () => { const sp = fxSpec(); if (i >= sp.chain.length - 1) return; [sp.chain[i + 1], sp.chain[i]] = [sp.chain[i], sp.chain[i + 1]]; fxCommit(sp); renderFx(); };
       box.appendChild(div);
     });
-    if (!spec.chain.length) box.innerHTML = '<p class="hint">No effects on this stem yet — pick a preset or add one.</p>';
+    if (!spec.chain.length) box.innerHTML = '<p class="hint">No effects here yet. Add a preset or a single effect — add as many as you like and they run in order, top to bottom.</p>';
   }
   const fmt = v => Math.abs(v) >= 100 ? Math.round(v) : Math.abs(v) >= 1 ? (+v).toFixed(1) : (+v).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
   /** Live preview while a slider is dragged: apply without persisting/broadcasting every pixel. */
-  function setFxLive(sp) { if (role === 'follower') return; song.audio.fx = song.audio.fx || {}; song.audio.fx[fxStem] = sp; transport.setStemFX(fxStem, sp); }
-  $('fxEnabled').onchange = () => { const sp = fxSpec(); sp.enabled = $('fxEnabled').checked; setFx(fxStem, sp); };
+  function setFxLive(sp) { if (fxTarget) fxTarget.live(sp); }
+  $('fxEnabled').onchange = () => { const sp = fxSpec(); sp.enabled = $('fxEnabled').checked; fxCommit(sp); };
   $('fxIntensity').oninput = () => { const sp = fxSpec(); sp.intensity = +$('fxIntensity').value; $('fxIntensityVal').textContent = Math.round(sp.intensity * 100) + '%'; setFxLive(sp); };
-  $('fxIntensity').onchange = () => { const sp = fxSpec(); sp.intensity = +$('fxIntensity').value; setFx(fxStem, sp); };
-  $('fxPreset').onchange = () => { const p = SD.FX.PRESETS[$('fxPreset').value]; if (!p) return; setFx(fxStem, { enabled: true, intensity: p.intensity, chain: JSON.parse(JSON.stringify(p.chain)) }); $('fxPreset').value = ''; renderFx(); };
-  $('fxAdd').onchange = () => { const t = $('fxAdd').value; if (!t) return; const sp = fxSpec(); sp.chain.push(Object.assign({ type: t }, SD.FX.TYPES[t].defaults)); setFx(fxStem, sp); $('fxAdd').value = ''; renderFx(); };
-  $('fxClear').onclick = () => { setFx(fxStem, null); renderFx(); };
-  $('dlgFx').addEventListener('close', () => { renderStemMix(); });
+  $('fxIntensity').onchange = () => { const sp = fxSpec(); sp.intensity = +$('fxIntensity').value; fxCommit(sp); };
+  // a preset adds its effects to the end of the chain, so presets stack (chorus, then a room, then an echo…);
+  // Remove all starts again. An empty chain takes the preset's own intensity.
+  $('fxPreset').onchange = () => { const p = SD.FX.PRESETS[$('fxPreset').value]; if (!p) return; const sp = fxSpec(); if (!sp.chain.length) sp.intensity = p.intensity; sp.enabled = true; sp.chain.push(...JSON.parse(JSON.stringify(p.chain))); fxCommit(sp); $('fxPreset').value = ''; renderFx(); };
+  $('fxAdd').onchange = () => { const t = $('fxAdd').value; if (!t) return; const sp = fxSpec(); sp.chain.push(Object.assign({ type: t }, SD.FX.TYPES[t].defaults)); fxCommit(sp); $('fxAdd').value = ''; renderFx(); };
+  $('fxReplace').onchange = () => { const sp = fxSpec(); sp.replace = $('fxReplace').checked; if (!sp.replace) delete sp.replace; fxCommit(sp.chain.length || sp.replace ? sp : null); renderFx(); };
+  $('fxClear').onclick = () => { fxCommit(null); renderFx(); };
+  $('dlgFx').addEventListener('close', () => { renderStemMix(); if (fxTarget && fxTarget.onClose) fxTarget.onClose(); });
+  SD.openFxFor = openFxFor;
 
   // ---------- drum kit (samples) ----------
   let kits = [];
@@ -1191,6 +1939,7 @@
     $('btnVersion').textContent = 'v' + localVersion.version;
     try { const r = await fetch('/api/version', { cache: 'no-store' }); const v = r.ok ? await r.json() : {};
       hasServer = v.server === true; canQuit = !!v.canUpdate; } catch { hasServer = false; canQuit = false; }
+    $('btnQuitTop').hidden = !(hasServer && canQuit && role !== 'follower');
     if (hasServer && role !== 'follower') checkUpdates(true);
   }
   async function checkUpdates(quiet) {
@@ -1246,16 +1995,246 @@
     try { transport.stop(); } catch {}
     $('updStatus').textContent = 'Server stopped. Open StageDrums again to start it.';
   }
-  $('updQuit').onclick = quitServer;
+  $('updQuit').onclick = quitServer; $('btnQuitTop').onclick = quitServer;
   $('updReload').onclick = hardReload; $('updBannerReload').onclick = hardReload; $('updBannerClose').onclick = () => { $('updBanner').hidden = true; };
   loadVersion();
 
   // ---------- mixer ----------
   const mixer = SD.setupMixerUI(ctx, kit);
+  mixer.attachBacking(transport); // the backing recording plays through the mixer's StageDrums fader
+  // ---------- per-song live mixer ----------
+  // A song can carry its own live-mixer snapshot — every strip's EQ, gate, pitch fix, effects, fader —
+  // in the same store as its stem faders. When the song loads the snapshot lands on the channels that
+  // exist now (matched by name), and songs without one get the base mixer back. So The Prowl can put
+  // the growl on your vocal and the next song takes it off again, with no hands on the computer.
+  const liveMixOf = () => song && mixStore[song.id] && mixStore[song.id].liveMixer;
+  mixer.ui.hooks.perSong = () => !!liveMixOf();
+  mixer.ui.hooks.songLabel = () => song ? song.title : '';
+  mixer.ui.hooks.onReady = () => applyLiveMixerForSong();
+  mixer.ui.hooks.saveSong = snap => { if (!song) return; mixStore[song.id] = mixStore[song.id] || {}; mixStore[song.id].liveMixer = JSON.parse(JSON.stringify(snap)); try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {} };
+  // the base mixer as it stood when this song loaded — so ticking "save for this song" after tweaking
+  // keeps those tweaks on the song and hands the base back exactly as it was before you touched it
+  let baseAtLoad = null;
+  mixer.ui.hooks.togglePerSong = on => {
+    if (!song) return;
+    if (on) { pitchOverlay = null; mixer.ui.hooks.saveSong(mixer.serialize()); if (baseAtLoad) mixer.ui.writeBase(baseAtLoad); }
+    else { if (mixStore[song.id]) { delete mixStore[song.id].liveMixer; try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {} } applyLiveMixerForSong(); }
+    mixer.ui.renderPerSong();
+  };
+  // ---------- pitch fix per song ----------
+  // Each song can carry pitch-fix settings for your voice (`song.pitchFix`, chosen for that song). They're laid
+  // over the voice channel when the song loads, without touching your base mixer: the rest of your mixer stays
+  // shared by every song. Change pitch fix while a song is up and the change is kept for that song only
+  // (`mixStore[id].pitch`). A song with its own full mixer ("Save for this song") uses that instead.
+  const PITCH_KEYS = ['pitchOn', 'pitchAmount', 'pitchRetune', 'pitchRoot', 'pitchScale'];
+  let pitchOverlay = null;
+  // (declared up here so loadSongs can fill it) — the shipped pitch settings by song id   // { name, base: {pitch fields of the base mixer}, applied: {fields laid on} }
+  function songPitch() {
+    const e = song && mixStore[song.id];
+    if (e && e.pitch) return e.pitch;
+    // the shipped settings win over the copy saved with the song on this device, so a retune of every song reaches it
+    const pf = song && (shippedPitch.get(song.id) || song.pitchFix); if (!pf) return null;
+    return { pitchOn: !!pf.on, pitchAmount: pf.amount ?? 1, pitchRetune: pf.retune ?? 0.06, pitchRoot: pf.root ?? -1, pitchScale: pf.scale ?? 0 };
+  }
+  const pick = (o, keys) => Object.fromEntries(keys.map(k => [k, o[k]]));
+  /** Before the base mixer is saved: keep a pitch change made on this song with the song, and save the base's own values. */
+  mixer.ui.hooks.filterBase = snap => {
+    if (!pitchOverlay || !song) return snap;
+    const ch = (snap.channels || []).find(c => c.name === pitchOverlay.name); if (!ch) return snap;
+    const now = pick(ch, PITCH_KEYS);
+    if (PITCH_KEYS.some(k => now[k] !== pitchOverlay.applied[k])) {
+      const e = mixStore[song.id] = mixStore[song.id] || {}; e.pitch = now; if (!e.title) e.title = song.title;
+      pitchOverlay.applied = now; try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {}
+    }
+    Object.assign(ch, pitchOverlay.base);
+    return snap;
+  };
+  function applyLiveMixerForSong() {
+    if (!mixer.ui.isReady()) return;
+    // a song's pitch settings were briefly stored as a partial "own mixer"; they live beside it now
+    const e0 = song && mixStore[song.id];
+    if (e0 && e0.liveMixer && e0.liveMixer.partial) { delete e0.liveMixer; try { localStorage.setItem(LS_MIX, JSON.stringify(mixStore)); } catch {} }
+    pitchOverlay = null;
+    const own = liveMixOf(); const snap = own || mixer.ui.baseSnapshot();
+    if (snap) mixer.ui.applySnapshot(snap); else mixer.ui.renderPerSong();
+    if (!own) baseAtLoad = JSON.parse(JSON.stringify(mixer.serialize()));
+    const sp = !own && songPitch(), v = sp && mixer.voiceChannel();
+    if (v) {
+      pitchOverlay = { name: v.s.name, base: pick(v.s, PITCH_KEYS), applied: Object.assign({}, sp) };
+      mixer.ui.applySnapshot({ partial: true, channels: [Object.assign({ name: v.s.name }, sp)] });
+    }
+  }
 
   // ---------- boot ----------
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
   loadSongs();
   if (navigator.requestMIDIAccess) initMidi();
-  window.stagedrums = { transport, kit, mixer, get song() { return song; }, get tl() { return tl; } };
+
+  // ---------- word sync: stamp each line on the bar it is sung ----------
+  // The first pass comes from measuring the vocal stem; this is for the singer to correct it by ear.
+  // Every lyric line in the song is listed with the bar it starts on. Play, and each Tap stamps the
+  // next line on the bar you're in; the arrows nudge a bar either way. Nothing touches the song until
+  // Save, which turns the line bars back into each section's sheetBars (plus a lead for a first line
+  // that starts late) and sends the chart to the iPad.
+  const syncSt = { lines: [], next: 0, dirty: false, songId: null };
+  function syncCollect() {
+    // one entry per chord row that has words under it, in chart order, with its current start bar
+    const out = [];
+    if (!song || !tl) return out;
+    tl.sections.forEach(sec => {
+      const secDef = song.sections[sec.index]; if (!secDef.sheet) return;
+      const lines = sheetLines(sec.index).filter(l => l.tokens.length);
+      lines.forEach((l, li) => {
+        const words = (l.text || '').trim();
+        if (!words || /^\(.*\)$/.test(words)) return;      // "(solo)" is a label, not a line to sing
+        out.push({ secIdx: sec.index, secName: sec.name, secStart: sec.start, secEnd: sec.end, li, nLines: lines.length,
+                   text: words, bar: l.bar, orig: l.bar,
+                   guessed: Array.isArray(secDef.guessed) && secDef.guessed.includes(li) });
+      });
+    });
+    return out;
+  }
+  function renderSync(reset) {
+    if (reset || syncSt.songId !== (song && song.id)) { syncSt.lines = syncCollect(); syncSt.next = 0; syncSt.dirty = false; syncSt.songId = song && song.id; }
+    $('syncSongName').textContent = song ? song.title : '';
+    const ol = $('syncLines'); ol.innerHTML = '';
+    let lastSec = null;
+    syncSt.lines.forEach((ln, i) => {
+      if (ln.secName !== lastSec) { const h = document.createElement('div'); h.className = 'sec'; h.textContent = ln.secName; ol.appendChild(h); lastSec = ln.secName; }
+      const li = document.createElement('li');
+      li.className = (i === syncSt.next ? 'next' : '') + (ln.bar !== ln.orig ? ' changed' : '') + (i < syncSt.next ? ' done' : '');
+      const stale = song.sections[ln.secIdx].syncStale;
+      // A line we could not hear is where your ear is actually needed. The rest were measured off
+      // the recording and are almost certainly right, so they are worth skipping past.
+      if (ln.guessed) li.classList.add('guess');
+      li.innerHTML = `<span class="bar">bar ${ln.bar + 1}</span><span class="t">${esc(ln.text)}</span>`
+        + (ln.guessed ? '<span class="stale" title="this line was not found in the recording — its bar is a guess between the lines either side of it">guess</span>' : '')
+        + (stale ? '<span class="stale" title="this section changed length in an update, so your timing was scaled to fit — worth a listen">~</span>' : '')
+        + `<span class="nudge"><button title="a bar earlier">◂</button><button title="a bar later">▸</button></span>`;
+      li.onclick = () => { syncSt.next = i; renderSync(); };
+      const [minus, plus] = li.querySelectorAll('.nudge button');
+      minus.onclick = e => { e.stopPropagation(); syncMove(i, ln.bar - 1); };
+      plus.onclick  = e => { e.stopPropagation(); syncMove(i, ln.bar + 1); };
+      ol.appendChild(li);
+    });
+    if (!syncSt.lines.length) ol.innerHTML = '<p class="hint">This song has no words yet. Paste lyrics on the Play page (Paste lyrics, in the sidebar), then come back to place them.</p>';
+    const guesses = syncSt.lines.filter(l => l.guessed).length;
+    $('syncGuessJump').hidden = !guesses;
+    $('syncGuessJump').textContent = `Next guess (${guesses})`;
+    $('syncApply').disabled = $('syncRevert').disabled = !syncSt.dirty;
+    const nx = ol.querySelector('li.next'); if (nx) nx.scrollIntoView({ block: 'nearest' });
+  }
+  /** Move one line to a bar, keeping lines in order and inside their section. */
+  function syncMove(i, bar) {
+    const ln = syncSt.lines[i]; if (!ln) return;
+    const prev = syncSt.lines[i - 1], nextLn = syncSt.lines[i + 1];
+    let lo = ln.secStart, hi = ln.secEnd - 1;
+    if (prev && prev.secIdx === ln.secIdx) lo = Math.max(lo, prev.bar + 1);
+    if (nextLn && nextLn.secIdx === ln.secIdx) hi = Math.min(hi, nextLn.bar - 1);
+    const b = Math.max(lo, Math.min(hi, bar));
+    if (b === ln.bar) return;
+    ln.bar = b; syncSt.dirty = true; renderSync();
+  }
+  /** Tap: the next line starts on the bar we are in right now. */
+  function syncTap() {
+    if (!syncSt.lines.length) return;
+    const i = syncSt.next; const ln = syncSt.lines[i]; if (!ln) return;
+    const pos = transport.playing ? transport.position() : (transport._pausedPos || 0);
+    const bar = Math.max(0, Math.round(pos));           // a pickup just before the bar line counts as that bar
+    if (bar < ln.secStart) { flashSync('not in ' + ln.secName + ' yet'); return; }
+    syncMove(i, bar);
+    syncSt.next = Math.min(syncSt.lines.length - 1, i + 1); renderSync();
+  }
+  function flashSync(msg) { const b = $('syncTap'); const t = b.textContent; b.textContent = msg; setTimeout(() => { b.textContent = t; }, 900); }
+  /** Save: line bars -> sheetLead + sheetBars per section, then persist, re-render, broadcast. */
+  function syncApply() {
+    if (!song) return;
+    const bySec = new Map();
+    for (const ln of syncSt.lines) { if (!bySec.has(ln.secIdx)) bySec.set(ln.secIdx, []); bySec.get(ln.secIdx).push(ln); }
+    for (const [secIdx, lines] of bySec) {
+      const secDef = song.sections[secIdx], count = lines[0].secEnd - lines[0].secStart, nRows = lines[0].nLines;
+      // rows of chords with no words keep their old share; only sung rows are placed here
+      const rows = sheetLines(secIdx).filter(l => l.tokens.length);
+      const starts = rows.map(r => r.bar);
+      for (const ln of lines) starts[ln.li] = ln.bar;
+      for (let k = 1; k < starts.length; k++) if (starts[k] <= starts[k - 1]) starts[k] = starts[k - 1] + 1;   // keep order after edits
+      const lead = Math.max(0, starts[0] - lines[0].secStart);
+      const sb = starts.map((b, k) => (k + 1 < starts.length ? starts[k + 1] : lines[0].secEnd) - b);
+      sb[0] += lead;                                       // the first row's share counts from the section start
+      while (sb.reduce((a, b) => a + b, 0) > count) { const k = sb.indexOf(Math.max(...sb)); sb[k]--; }
+      while (sb.reduce((a, b) => a + b, 0) < count) sb[sb.length - 1]++;
+      secDef.sheetBars = sb; if (lead) secDef.sheetLead = lead; else delete secDef.sheetLead;
+      secDef.synced = true; delete secDef.syncStale;                                // yours now: a shipped update won't overwrite it
+    }
+    song.rev = (song.rev || 0) + 1;
+    persistSongs(); renderChart(); updateNow(transport.playing ? transport.position() : (transport._pausedPos || 0), true); broadcastSong();
+    syncSt.dirty = false; renderSync(true);
+  }
+  function syncMonitorOn(on) {
+    monitor = on ? { vox: +$('syncVox').value, bed: +$('syncBed').value } : null;
+    if (transport.audio) applyStemsNow();
+  }
+  $('syncMonitor').onchange = () => syncMonitorOn($('syncMonitor').checked);
+  $('syncVox').oninput = $('syncBed').oninput = () => { if (monitor) syncMonitorOn(true); };
+  $('syncBack').onclick = () => { const b = Math.max(0, (transport.playing ? Math.floor(transport.position()) : (transport._pausedPos || 0)) - 4); jumpTo(b); };
+  /** The side rail: where we are, what is sounding, and how far through. */
+  function renderSyncNow() {
+    if ($('pageSync').hidden || !tl) return;
+    const pos = transport.playing ? transport.position() : (transport._pausedPos || 0);
+    const bar = Math.max(0, Math.min(tl.total - 1, Math.floor(pos)));
+    $('syncBar').textContent = bar + 1;
+    $('syncSec').textContent = tl.sections[tl.bars[bar].section].name;
+    const bt = song && song.audio && song.audio.barTimes;
+    const t = bt ? bt[Math.min(bar, bt.length - 1)] : bar * 4 * 60 / (transport.bpm || 120);
+    $('syncTime').textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+    $('syncProg').style.width = ((bar + 1) / tl.total * 100).toFixed(1) + '%';
+    let cur = null;
+    for (const ln of syncSt.lines) if (ln.bar <= bar) cur = ln;
+    $('syncNowLine').textContent = cur ? cur.text : '—';
+    const placed = syncSt.lines.filter(l => l.bar !== l.orig).length;
+    $('syncCount').textContent = `${syncSt.lines.length} lines · ${placed} moved${syncSt.dirty ? ' · not saved yet' : ''}`;
+  }
+  setInterval(renderSyncNow, 200);
+  // Jump straight to the next line the transcriber could not find. On a song where nine lines in ten
+  // were measured, this is the whole job.
+  $('syncGuessJump').onclick = () => {
+    const n = syncSt.lines.length;
+    for (let k = 1; k <= n; k++) {
+      const i = (syncSt.next + k) % n;
+      if (syncSt.lines[i].guessed) { syncSt.next = i; renderSync(); $('syncLines').children[0] && jumpTo(Math.max(0, syncSt.lines[i].bar - 2)); return; }
+    }
+  };
+  $('syncTap').onclick = syncTap;
+  $('syncApply').onclick = syncApply;
+  $('syncRevert').onclick = () => renderSync(true);
+  $('syncEven').onclick = () => { if (!song) return;
+    for (const sec of song.sections) { if (!sec.sheetBars) continue; const n = sec.bars.length, k = sec.sheetBars.length, base = Math.floor(n / k), rem = n - base * k;
+      sec.sheetBars = Array.from({ length: k }, (_, i) => base + (i < rem ? 1 : 0)); delete sec.sheetLead; }
+    song.rev = (song.rev || 0) + 1; persistSongs(); renderChart(); broadcastSong(); renderSync(true); };
+  $('syncPlay').onclick = () => { const ln = syncSt.lines[syncSt.next]; if (!ln) return;
+    const from = Math.max(0, ln.bar - 2); if (transport.playing) transport.stop(); jumpTo(from); play(); };
+  // the space bar taps while the Sync tab is open and nothing else has focus
+  document.addEventListener('keydown', e => {
+    if ($('pageSync').hidden || e.target.matches('input,textarea,select') || document.querySelector('dialog[open]')) return;
+    if (e.code === 'Space') { e.preventDefault(); e.stopPropagation(); syncTap(); }
+  }, true);
+  PEDAL_ACTIONS.syncTap = ['Sync: stamp next line', () => syncTap()];
+  showTab(prefs.tab);          // now that every page's state exists
+  $('pedalActL').innerHTML = $('pedalActR').innerHTML = ''; renderPedal();   // the dropdowns learn the new action
+
+  // ---------- the waveform editor dialog (wave-editor.js) ----------
+  if (SD.WaveEditor) SD.WaveEditor.init({
+    ctx, transport, song: () => song, tl: () => tl, stems: () => rawStems,
+    levels: () => { const m = mixForBar(transport._pausedPos || 0) || {}, mute = (song && song.audio && song.audio.mute) || {}; const o = {}; for (const k of Object.keys(rawStems || {})) o[k] = mute[k] ? 0 : (m[k] ?? 1); return o; },
+    master: () => +$('volAudio').value * songTrim(song && song.audio),
+    out: () => transport.out || ctx.destination,
+    tempo: () => (song && song.audio && song.audio.tempo && song.audio.tempo.ratio) || 1,
+    setEdit: setSongEdit,
+    playFrom: bar => { if (role === 'follower' || !tl) return; transport.stop(true); const ci = transport.countIn; transport.countIn = false; transport.start(bar); transport.countIn = ci; setPlayUI(); },
+    stop: () => { if (transport.playing) { transport.stop(); setPlayUI(); } },
+  });
+  $('btnWave').onclick = () => SD.WaveEditor && SD.WaveEditor.open();
+
+  window.stagedrums = { transport, kit, mixer, get song() { return song; }, get tl() { return tl; }, get editMap() { return editMap; }, setSongEdit,
+                        get songs() { return songs; }, nextSong };
 })();

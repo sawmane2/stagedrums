@@ -1,5 +1,5 @@
 {
- "version": "0.26.0",
- "date": "2026-09-08",
- "notes": "Double-click StageDrums.app to start; a Stop the server button on the computer; words reach the iPad and the chart scrolls itself; Desert Skies."
+  "version": "0.62.2",
+  "date": "2026-11-14",
+  "notes": "Pitch correction is now off by default: on every song, on the base mixer, and on anything saved on this device. Tick PITCH FIX on the Vocal strip to use it; it comes back at the same 35% / 140 ms."
 }

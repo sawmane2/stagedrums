@@ -1,0 +1,384 @@
+{
+ "id": "eric-clapton-tears-in-heaven",
+ "title": "Tears In Heaven",
+ "artist": "Eric Clapton",
+ "bpm": 80,
+ "time": "4/4",
+ "groove": "silence",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "A",
+    "E/G#",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "E7sus4",
+    "E7",
+    "A"
+   ],
+   "lyrics": "",
+   "sheet": "A   E/G#  F#m   A/E  D/F#   E7sus4 E7 A",
+   "crash": false,
+   "sheetBars": [
+    8
+   ]
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "A",
+    "E",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "A/E",
+    "E",
+    "A",
+    "E",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "A/E",
+    "E"
+   ],
+   "lyrics": "Would you know my name\nIf I saw you in heaven\nWould it be the same\nIf I saw you in heaven",
+   "sheet": "A           E       F#m  A/E\n  Would you know my name\nD/F#     A/E           E\n    If I saw you in heaven\nA          E      F#m  A/E\n  Would it be the same\nD/F#     A/E           E\n    If I saw you in heaven",
+   "crash": false,
+   "sheetBars": [
+    4,
+    4,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "F#m",
+    "C#/E#",
+    "Em6",
+    "F#7",
+    "Bm7",
+    "Bm7/E",
+    "A"
+   ],
+   "lyrics": "I must be strong\nand carry on\n'Cause I know I don't belong\nHere in heaven",
+   "sheet": "F#m              C#/E#\n    I must be strong\nEm6            F#7\n    and carry on\n          Bm7            Bm7/E\n'Cause I know I don't belong\n           A\nHere in heaven",
+   "crash": false,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Link 1",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "A",
+    "E/G#",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "E7sus4",
+    "E7",
+    "A"
+   ],
+   "lyrics": "",
+   "sheet": "A   E/G#  F#m   A/E  D/F#   E7sus4 E7 A",
+   "crash": false,
+   "sheetBars": [
+    8
+   ]
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "A",
+    "E",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "A/E",
+    "E",
+    "A",
+    "E",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "A/E",
+    "E"
+   ],
+   "lyrics": "Would you hold my hand\nIf I saw you in heaven\nWould you help me stand\nIf I saw you in heaven",
+   "sheet": "A           E        F#m  A/E\n  Would you hold my hand\nD/F#     A/E           E\n    If I saw you in heaven\nA           E       F#m  A/E\n  Would you help me stand\nD/F#     A/E           E\n    If I saw you in heaven",
+   "crash": false,
+   "sheetBars": [
+    4,
+    4,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "F#m",
+    "C#/E#",
+    "Em6",
+    "F#7",
+    "Bm7",
+    "Bm7/E",
+    "A"
+   ],
+   "lyrics": "I'll find my way\nthrough night and day\n'Cause I know I just can't stay\nHere in heaven",
+   "sheet": "F#m               C#/E#\n    I'll find my way\nEm6                    F#7\n    through night and day\n          Bm7                Bm7/E\n'Cause I know I just can't stay\n           A\nHere in heaven",
+   "crash": false,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Link 2",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "A",
+    "E/G#",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "E7sus4",
+    "E7",
+    "A"
+   ],
+   "lyrics": "",
+   "sheet": "A   E/G#  F#m   A/E  D/F#   E7sus4 E7 A",
+   "crash": false,
+   "sheetBars": [
+    8
+   ]
+  },
+  {
+   "name": "Bridge",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "C",
+    "G/B",
+    "Am",
+    "D/F#",
+    "G",
+    "D/F#",
+    "Em",
+    "D/F#",
+    "G",
+    "C",
+    "G/B",
+    "Am",
+    "D/F#",
+    "G",
+    "D/F#",
+    "E"
+   ],
+   "lyrics": "Time can bring you down\nTime can bend your knee\nTime can break your heart\nHave you begging please\nBegging please",
+   "sheet": "C          G/B       Am\n  Time can bring you down\n         D/F#       G   D/F#   Em   D/F# G\nTime can bend your knee\nC          G/B        Am\n  Time can break your heart\n         D/F#    G\nHave you begging please\nD/F#        E\n    Begging please",
+   "crash": false,
+   "sheetBars": [
+    4,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "Instrumental",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "A",
+    "E/G#",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "A/E",
+    "E7",
+    "E7",
+    "A",
+    "E/G#",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "A/E",
+    "E7",
+    "E7"
+   ],
+   "lyrics": "",
+   "sheet": "| A | E/G# | F#m | A/E | D/F# | A/E | E7 | E7 |\n| A | E/G# | F#m | A/E | D/F# | A/E | E7 | E7 |",
+   "crash": false,
+   "sheetBars": [
+    8,
+    8
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "F#m",
+    "C#/E#",
+    "Em6",
+    "F#7",
+    "Bm7",
+    "Bm7/E",
+    "A"
+   ],
+   "lyrics": "Beyond the door\nThere's peace I'm sure\nAnd I know there'll be no more\nTears in heaven",
+   "sheet": "F#m             C#/E#\n    Beyond the door\nEm6                    F#7\n    There's peace I'm sure\n       Bm7                 Bm7/E\nAnd I know there'll be no more\n            A\nTears in heaven",
+   "crash": false,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Link 3",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "A",
+    "E/G#",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "E7sus4",
+    "E7",
+    "A"
+   ],
+   "lyrics": "",
+   "sheet": "A   E/G#  F#m   A/E  D/F#   E7sus4 E7 A",
+   "crash": false,
+   "sheetBars": [
+    8
+   ]
+  },
+  {
+   "name": "Chorus 3",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "A",
+    "E",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "A/E",
+    "E",
+    "A",
+    "E",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "A",
+    "E"
+   ],
+   "lyrics": "Would you know my name\nIf I saw you in heaven\nWould you be the same\nIf I saw you in heaven",
+   "sheet": "A           E       F#m  A/E\n  Would you know my name\nD/F#     A/E           E\n    If I saw you in heaven\nA           E      F#m  A/E\n  Would you be the same\nD/F#     A             E\n    If I saw you in heaven",
+   "crash": false,
+   "sheetBars": [
+    4,
+    4,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "Verse 4",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "F#m",
+    "C#/E#",
+    "Em6",
+    "F#7",
+    "Bm7",
+    "Bm7/E",
+    "A"
+   ],
+   "lyrics": "I must be strong\nand carry on\n'Cause I know I don't belong\nHere in heaven",
+   "sheet": "F#m              C#/E#\n    I must be strong\nEm6            F#7\n    and carry on\n          Bm7            Bm7/E\n'Cause I know I don't belong\n           A\nHere in heaven",
+   "crash": false,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "A",
+    "E/G#",
+    "F#m",
+    "A/E",
+    "D/F#",
+    "E7sus4",
+    "E7",
+    "A"
+   ],
+   "lyrics": "",
+   "sheet": "A   E/G#  F#m   A/E  D/F#   E7sus4 E7 A",
+   "crash": false,
+   "sheetBars": [
+    8
+   ]
+  }
+ ],
+ "rev": 1,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "noDrums": true,
+ "capo": 0,
+ "check": {
+  "heard": null,
+  "notes": [
+   "these ran far longer than the sheet describes, so the recording probably has a repeat or an instrumental the chart is missing: Instrumental (16 bars for 2 lines)",
+   "length interpolated, not measured (no words to go on): Intro, Link 1, Link 2, Instrumental, Link 3, Outro"
+  ],
+  "on": "2026-09-14"
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: A with lots of borrowed chords (C, G, Em6, F#7); chromatic so the melody can follow"
+ }
+}

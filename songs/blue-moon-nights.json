@@ -7,7 +7,7 @@
  "groove": "train",
  "feel": "push",
  "swing": 0.14,
- "rev": 6,
+ "rev": 18,
  "band": {
   "bass": "boogie",
   "keys": "off",
@@ -31,25 +31,23 @@
     "E",
     "A",
     "E",
+    "E",
     "A",
     "E",
     "B7",
-    "B7",
-    "E",
-    "A",
-    "B7",
-    "E"
+    "B7"
    ],
    "fill": true,
    "sheet": "E\nHelp me fellas\n    A              E\nI'm feelin' kind-a weak\n    A       E                 B7\nThe way I'm livin' just ain't right\n  E                A          E\nI need somebody t' watch over me\nA      B7        E\nAll my blue moon nights",
    "lyrics": "Help me fellas\nI'm feelin' kind-a weak\nThe way I'm livin' just ain't right\nI need somebody t' watch over me\nAll my blue moon nights",
    "sheetBars": [
-    3,
-    3,
+    2,
+    1,
     2,
     2,
     2
-   ]
+   ],
+   "sheetLead": 1
   },
   {
    "name": "Verse 2",
@@ -58,10 +56,6 @@
     "E",
     "E",
     "A",
-    "E",
-    "A",
-    "E",
-    "B7",
     "B7",
     "E",
     "A",
@@ -72,10 +66,10 @@
    "sheet": "  E              A              E\nI want a girl to take me by the hand\nA       E                 B7\nFollow me right down the line\nE              A        E\nHold me gently while we dance\nA      B7        E\nAll my blue moon nights",
    "lyrics": "I want a girl to take me by the hand\nFollow me right down the line\nHold me gently while we dance\nAll my blue moon nights",
    "sheetBars": [
-    3,
-    3,
-    3,
-    3
+    2,
+    2,
+    2,
+    2
    ]
   },
   {
@@ -114,6 +108,14 @@
     "E",
     "B7",
     "A",
+    "E",
+    "E",
+    "E",
+    "A",
+    "A",
+    "E",
+    "E",
+    "E",
     "E"
    ],
    "crash": true,
@@ -126,25 +128,24 @@
     "E",
     "E",
     "A",
-    "E",
+    "A",
     "A",
     "E",
     "B7",
-    "B7",
-    "E",
-    "A",
-    "B7",
-    "E"
+    "A"
    ],
    "fill": true,
    "sheet": "E\nHelp me fellas\n     A              E\nIt's gettin' kind-a late\nA              E        B7\nRunnin' out of precious time\nE                 A       E\nShe might pass me while I waste\nA      B7        E\nAll my blue moon nights",
    "lyrics": "Help me fellas\nIt's gettin' kind-a late\nRunnin' out of precious time\nShe might pass me while I waste\nAll my blue moon nights",
    "sheetBars": [
-    3,
-    3,
+    1,
+    1,
     2,
     2,
     2
+   ],
+   "guessed": [
+    0
    ]
   },
   {
@@ -152,11 +153,13 @@
    "groove": "train",
    "bars": [
     "A",
-    "A",
     "E",
     "E",
     "B7",
     "B7",
+    "B7",
+    "B7",
+    "E",
     "E",
     "E",
     "B7",
@@ -167,10 +170,10 @@
    "sheet": "A                         E\nHeaven only knows I don't want to be\nB7           E\nJust a fool, passin' through\nA                             E\nWon't you send me an angel to walk with me\nB7               E\nAll my blue moon nights",
    "lyrics": "Heaven only knows I don't want to be\nJust a fool, passin' through\nWon't you send me an angel to walk with me\nAll my blue moon nights",
    "sheetBars": [
-    3,
-    3,
     2,
-    2
+    2,
+    3,
+    5
    ]
   },
   {
@@ -179,92 +182,93 @@
    "bars": [
     "A",
     "B7",
-    "E"
+    "E",
+    "A"
    ],
    "fill": true
   }
  ],
  "audio": {
   "barTimes": [
-   0.743,
-   3.013,
-   5.283,
-   7.529,
-   9.752,
-   11.987,
-   14.222,
-   16.475,
-   18.698,
-   20.933,
-   23.156,
-   25.385,
-   27.597,
-   29.826,
-   32.073,
-   34.278,
-   36.502,
-   38.725,
-   40.937,
-   43.119,
-   45.337,
-   47.56,
-   49.778,
-   51.989,
-   54.19,
-   56.395,
-   58.584,
-   60.801,
-   63.019,
-   65.242,
-   67.454,
-   69.677,
-   71.889,
-   74.106,
-   76.312,
-   78.53,
-   80.747,
-   82.959,
-   85.171,
-   87.382,
-   89.588,
-   91.777,
-   93.977,
-   96.177,
-   98.377,
-   100.6,
-   102.824,
-   105.041,
-   107.259,
-   109.47,
-   111.688,
-   113.888,
-   116.077,
-   118.323,
-   120.541,
-   122.741,
-   124.958,
-   127.176,
-   129.399,
-   131.582,
-   133.788,
-   136.011,
-   138.188,
-   140.417,
-   142.576,
-   144.8,
-   147.006,
-   149.211,
-   151.417
+   0.366,
+   2.716,
+   4.996,
+   7.246,
+   9.466,
+   11.696,
+   13.936,
+   16.186,
+   18.416,
+   20.646,
+   22.876,
+   25.096,
+   27.316,
+   29.546,
+   31.786,
+   33.996,
+   36.216,
+   38.436,
+   40.646,
+   42.826,
+   45.036,
+   47.266,
+   49.486,
+   51.696,
+   53.906,
+   56.106,
+   58.306,
+   60.506,
+   62.736,
+   64.946,
+   67.166,
+   69.376,
+   71.606,
+   73.816,
+   76.026,
+   78.236,
+   80.456,
+   82.676,
+   84.886,
+   87.106,
+   89.296,
+   91.496,
+   93.696,
+   95.896,
+   98.096,
+   100.316,
+   102.536,
+   104.756,
+   106.976,
+   109.186,
+   111.396,
+   113.606,
+   115.796,
+   118.016,
+   120.246,
+   122.456,
+   124.666,
+   126.886,
+   129.086,
+   131.286,
+   133.506,
+   135.706,
+   137.896,
+   140.096,
+   142.296,
+   144.496,
+   146.696,
+   148.896,
+   151.096
   ],
   "fills": [
    15,
    17,
-   19,
-   21,
    23,
-   31,
-   52,
-   61
+   37,
+   54,
+   58,
+   61,
+   63
   ],
   "stems": {
    "drums": "local/audio/john-fogerty-blue-moon-nights/drums.mp3",
@@ -272,19 +276,58 @@
    "guitar": "local/audio/john-fogerty-blue-moon-nights/guitar.mp3",
    "vocals": "local/audio/john-fogerty-blue-moon-nights/vocals.mp3"
   },
-  "kit": {
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "vocals": 0
+  },
+  "note": "Re-separated from a CD-quality FLAC (16-bit/44.1 kHz) from your purchase, 11 Oct 2026: Demucs htdemucs + hdemucs_mmi averaged, guitar/piano split by htdemucs_6s ratios, folded onto the stems this song already had and lined up sample for sample with the old ones, so the chart is unchanged. Previous stems (from a 128 kbps rip) kept in local/audio/<id>/v1/.",
+  "format": "vbr",
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 20.0,
+   "attack_ms": -13.6
+  },
+  "firstSound": 0.28,
+  "level": {
+   "db": -2.0,
+   "lufs": -16.0,
+   "peak": -0.3,
+   "target": -18.0
+  },
+  "separation": "flac-1",
+  "kitOld": {
    "kick": "local/audio/john-fogerty-blue-moon-nights/kit/kick.mp3",
    "snare": "local/audio/john-fogerty-blue-moon-nights/kit/snare.mp3",
    "toms": "local/audio/john-fogerty-blue-moon-nights/kit/toms.mp3",
    "cymbals": "local/audio/john-fogerty-blue-moon-nights/kit/cymbals.mp3"
-  },
-  "mix": {
-   "drums": 1,
-   "bass": 1,
-   "guitar": 1,
-   "vocals": 0
-  },
-  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
-  "format": "vbr"
+  }
+ },
+ "check": {
+  "heard": 0.95,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Solo"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Verse 1\": 8 -> 9 bars (starts bar 3)",
+    "\"Verse 2\": 9 -> 8 bars (starts bar 12)",
+    "\"Chorus 1\": 9 -> 8 bars (starts bar 20)",
+    "\"Solo\": 15 -> 17 bars (starts bar 28)",
+    "\"Verse 3\": 9 -> 8 bars (starts bar 45)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: Fogerty's rockabilly shout bends into notes; chromatic keeps the bends, quick retune catches short phrases"
  }
 }

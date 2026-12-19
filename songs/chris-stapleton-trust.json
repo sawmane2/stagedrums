@@ -1,0 +1,358 @@
+{
+ "id": "chris-stapleton-trust",
+ "title": "Trust",
+ "artist": "Chris Stapleton",
+ "bpm": 86,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "D",
+    "A",
+    "D"
+   ],
+   "lyrics": "",
+   "sheet": "D  A  D  A\nD  A  E  D",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    1
+   ],
+   "syncStale": true
+  },
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "E",
+    "D",
+    "A"
+   ],
+   "lyrics": "Though we jump through hoops and dance on wires\nWalk on broken glass and play with fire\nThough we're blindfolded when we turn on the light\nI know everythin' will be alright",
+   "sheet": "D                      A         D        A\nThough we jump through hoops and dance on wires\nD       A                E         D\nWalk on broken glass and play with fire\n                  A              D           A\nThough we're blindfolded when we turn on the light\nD      A               E    D\nI know everythin' will be alright",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "syncStale": true
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "E",
+    "D",
+    "D",
+    "A",
+    "A"
+   ],
+   "lyrics": "If you trust in true love and you trust in time\nIf you trust in forever, trust this heart of mine\nWe could lose ourselves just like lovers do\nIf you trust in me like I trust in you\nTrust in me like I trust in you",
+   "sheet": "                A                D         A\nIf you trust in true love and you trust in time\n       D           A                E        D\nIf you trust in forever, trust this heart of mine\n                 A               D       A\nWe could lose ourselves just like lovers do\n      D         A       F#m\nIf you trust in me like I trust in you\nD        A         E        A\nTrust in me like I trust in you",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Interlude",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "A",
+    "D",
+    "A",
+    "D"
+   ],
+   "lyrics": "",
+   "sheet": "D  A  D  A\nD  E  D"
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "E",
+    "D"
+   ],
+   "lyrics": "Too many people have been let down\nBy broken promises on rocky ground\nAnd there's cracks in the pavement\nI don't wanna fall through\nHold on to me and I'll hold on to you",
+   "sheet": "D        A          D         A\nToo many people have been let down\n   D      A        E        D\nBy broken promises on rocky ground\n                          A\nAnd there's cracks in the pavement\n       D      A\nI don't wanna fall through\nD          A           E          D\nHold on to me and I'll hold on to you",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "A",
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "E",
+    "D",
+    "D",
+    "A",
+    "A"
+   ],
+   "lyrics": "If you trust in true love and you trust in time\nIf you trust in forever, trust this heart of mine\nWe could lose ourselves just like lovers do\nIf you trust in me like I trust in you\nTrust in me like I trust in you",
+   "sheet": "                A                D         A\nIf you trust in true love and you trust in time\n       D           A                E        D\nIf you trust in forever, trust this heart of mine\n                 A               D       A\nWe could lose ourselves just like lovers do\n      D         A       F#m\nIf you trust in me like I trust in you\nD        A         E        A\nTrust in me like I trust in you",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Interlude",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "D",
+    "D",
+    "E",
+    "D"
+   ],
+   "lyrics": "",
+   "sheet": "D  A  D  A\nD  E  D",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "E",
+    "D"
+   ],
+   "lyrics": "Now, there are cynics\nWith rusty knives\nTryin' to cut away the good in our lives\nBut I don't care what they believe\nWith you, I have everythin' I need",
+   "sheet": "D              A      D\nNow, there are cynics\n           A      D\nWith rusty knives\n          A            E           D\nTryin' to cut away the good in our lives\n            A    D           A\nBut I don't care what they believe\nD           A         E       D\nWith you, I have everythin' I need",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "E",
+    "D",
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "F#m"
+   ],
+   "lyrics": "If you trust in true love and you trust in time\nIf you trust in forever, trust this heart of mine\nWe could lose ourselves just like lovers do\nIf you trust in me like I trust in you\nTrust in me like I trust in you",
+   "sheet": "                A                D         A\nIf you trust in true love and you trust in time\n       D           A                E        D\nIf you trust in forever, trust this heart of mine\n                 A               D       A\nWe could lose ourselves just like lovers do\n      D         A       F#m\nIf you trust in me like I trust in you\nD        A         E        A\nTrust in me like I trust in you",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2,
+    5
+   ]
+  }
+ ],
+ "rev": 7,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "chartBars": 118,
+ "audio": {
+  "stems": {
+   "drums": "local/audio/chris-stapleton-trust/drums.mp3",
+   "bass": "local/audio/chris-stapleton-trust/bass.mp3",
+   "guitar": "local/audio/chris-stapleton-trust/guitar.mp3",
+   "other": "local/audio/chris-stapleton-trust/other.mp3",
+   "vocals": "local/audio/chris-stapleton-trust/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   2.848,
+   5.646,
+   8.403,
+   11.195,
+   13.976,
+   16.768,
+   19.595,
+   22.387,
+   25.203,
+   28.024,
+   30.822,
+   33.608,
+   36.383,
+   39.175,
+   42.003,
+   44.783,
+   47.552,
+   50.309,
+   53.125,
+   55.911,
+   58.721,
+   61.484,
+   64.276,
+   67.051,
+   69.826,
+   72.601,
+   75.358,
+   78.139,
+   80.942,
+   83.769,
+   86.573,
+   89.377,
+   92.175,
+   94.967,
+   97.754,
+   100.523,
+   103.303,
+   106.119,
+   108.888,
+   111.645,
+   114.397,
+   117.195,
+   119.993,
+   122.767,
+   125.525,
+   128.334,
+   131.097,
+   133.849,
+   136.618,
+   139.358,
+   142.11,
+   144.884,
+   147.659,
+   150.44,
+   153.22,
+   155.995,
+   158.776,
+   161.55,
+   164.29,
+   167.036,
+   169.823,
+   172.597,
+   175.366,
+   178.112,
+   180.869,
+   183.638,
+   186.355,
+   189.136,
+   191.858,
+   194.645,
+   197.448,
+   200.235,
+   203.021
+  ],
+  "fills": [
+   17,
+   24,
+   26,
+   39,
+   41,
+   49,
+   52,
+   68
+  ],
+  "grid": {
+   "attack_ms": -14.1
+  },
+  "firstSound": 0.23,
+  "startsAt": 0.23,
+  "level": {
+   "db": 3.0,
+   "lufs": -21.0,
+   "peak": -0.3,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Interlude, Interlude"
+  ],
+  "on": "2026-10-20"
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: soul ballad in A with Stapleton's bends; chromatic, light, slow"
+ }
+}

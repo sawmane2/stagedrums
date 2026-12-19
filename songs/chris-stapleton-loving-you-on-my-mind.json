@@ -1,0 +1,313 @@
+{
+ "id": "chris-stapleton-loving-you-on-my-mind",
+ "title": "Loving You On My Mind",
+ "artist": "Chris Stapleton",
+ "bpm": 67,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "Dmaj7",
+    "Amaj7",
+    "Dmaj7",
+    "Amaj7"
+   ],
+   "lyrics": "",
+   "sheet": "Dmaj7  Amaj7  Dmaj7  Amaj7"
+  },
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dmaj7",
+    "Dmaj7",
+    "Dmaj7",
+    "Amaj7",
+    "Dmaj7",
+    "Bm7",
+    "E"
+   ],
+   "lyrics": "Baby if I seem I'm a little distracted\nLike I'm in another place in another time well well well\nI apologize for the way I'm acting\nI just got a lot of loving you on my",
+   "sheet": "Dmaj7                          Amaj7\nBaby if I seem I'm a little distracted\nDmaj7                                Amaj7\nLike I'm in another place in another time well well well\nDmaj7                       Amaj7\nI apologize for the way I'm acting\nBm7                 E\nI just got a lot of loving you on my",
+   "sheetBars": [
+    1,
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dmaj7",
+    "Amaj7",
+    "Dmaj7",
+    "Amaj7"
+   ],
+   "lyrics": "Mind\nMind",
+   "sheet": "Dmaj7  Amaj7\n Mind\nDmaj7   Amaj7\n Mind",
+   "sheetBars": [
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dmaj7",
+    "Dmaj7",
+    "Dmaj7",
+    "Amaj7",
+    "Dmaj7",
+    "Bm7",
+    "E7"
+   ],
+   "lyrics": "Ever since there is a morning I've been wandering\nHow you do that thing that you did last night well well well\nLet me tell ya girl that was really something\nThat's why I've got a lot of loving you on my",
+   "sheet": "Dmaj7                                   Amaj7\nEver since there is a morning I've been wandering\nDmaj7                                   Amaj7\nHow you do that thing that you did last night well well well\nDmaj7                                   Amaj7\nLet me tell ya girl that was really something\nBm7                          E7\nThat's why I've got a lot of loving you on my",
+   "sheetBars": [
+    1,
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dmaj7",
+    "Amaj7",
+    "Dmaj7",
+    "Amaj7"
+   ],
+   "lyrics": "Mind\nMind",
+   "sheet": "Dmaj7  Amaj7\n Mind\nDmaj7  Amaj7\n Mind"
+  },
+  {
+   "name": "Solo",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dmaj7",
+    "Amaj7",
+    "Dmaj7",
+    "Amaj7",
+    "Dmaj7",
+    "Amaj7"
+   ],
+   "lyrics": "",
+   "sheet": "Dmaj7  Amaj7  Dmaj7  Amaj7\nDmaj7  Amaj7  Bm7  E7"
+  },
+  {
+   "name": "Bridge",
+   "groove": "half-time",
+   "fill": true,
+   "bars": [
+    "Dmaj7",
+    "A",
+    "Bm",
+    "E7",
+    "A",
+    "Dmaj7",
+    "C#m",
+    "Bm7",
+    "E7"
+   ],
+   "lyrics": "I walk around and dream about you\nevery single minute of every day\nIt's all I can do to make it through until the night\nI can hardly wait\nOh I can hardly wait",
+   "sheet": "Dmaj7                    A\nI walk around and dream about you\nBm           E7              A\nevery single minute of every day\nDmaj7                        C#m\nIt's all I can do to make it through until the night\n      Bm7\nI can hardly wait\n         E7\nOh I can hardly wait",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dmaj7",
+    "Amaj7",
+    "Dmaj7",
+    "Amaj7",
+    "Dmaj7",
+    "Bm7",
+    "E7"
+   ],
+   "lyrics": "Cuz girl the kind of lovin you put on me\nThere ain't no way there's a better kind\nBaby just tell ya when you want me\nI always got a lot of lovin' you on my mind",
+   "sheet": "Dmaj7                              Amaj7\nCuz girl the kind of lovin you put on me\nDmaj7                               Amaj7\nThere ain't no way there's a better kind\nDmaj7                      Amaj7\nBaby just tell ya when you want me\nBm7                   E7\nI always got a lot of lovin' you on my mind",
+   "sheetBars": [
+    2,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dmaj7",
+    "Dmaj7",
+    "Dmaj7",
+    "Dmaj7",
+    "Bm7",
+    "Bm7",
+    "Bm7",
+    "E7",
+    "E7"
+   ],
+   "lyrics": "Mind       On my\nMind       Lovin' you on my\nMind\nI always got a lot of lovin' you on my mind",
+   "sheet": "Dmaj7  Amaj7\n Mind       On my\nDmaj7  Amaj7\n Mind       Lovin' you on my\nDmaj7  Amaj7\n Mind\nBm7                   E7\nI always got a lot of lovin' you on my mind",
+   "sheetBars": [
+    2,
+    1,
+    1,
+    5
+   ],
+   "sheetLead": 1
+  }
+ ],
+ "rev": 6,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "chartBars": 61,
+ "audio": {
+  "stems": {
+   "drums": "local/audio/chris-stapleton-loving-you-on-my-mind/drums.mp3",
+   "bass": "local/audio/chris-stapleton-loving-you-on-my-mind/bass.mp3",
+   "guitar": "local/audio/chris-stapleton-loving-you-on-my-mind/guitar.mp3",
+   "other": "local/audio/chris-stapleton-loving-you-on-my-mind/other.mp3",
+   "vocals": "local/audio/chris-stapleton-loving-you-on-my-mind/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   2.997,
+   6.58,
+   10.149,
+   13.7,
+   17.26,
+   20.824,
+   24.393,
+   27.971,
+   31.548,
+   35.124,
+   38.692,
+   42.287,
+   45.878,
+   49.479,
+   53.079,
+   56.665,
+   60.247,
+   63.837,
+   67.414,
+   71.013,
+   74.62,
+   78.208,
+   81.793,
+   85.394,
+   88.973,
+   92.543,
+   96.105,
+   99.702,
+   103.321,
+   106.939,
+   110.543,
+   114.133,
+   117.729,
+   121.345,
+   124.976,
+   128.598,
+   132.206,
+   135.806,
+   139.405,
+   143.022,
+   146.64,
+   150.248,
+   153.844,
+   157.437,
+   161.026,
+   164.64,
+   168.236,
+   171.832,
+   175.439,
+   179.041,
+   182.649,
+   186.243,
+   189.835,
+   193.411,
+   196.963,
+   200.523,
+   204.062,
+   207.591
+  ],
+  "fills": [
+   3,
+   10,
+   18,
+   25,
+   28,
+   32,
+   35,
+   38
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 20.0,
+   "attack_ms": -18.7
+  },
+  "firstSound": 0.18,
+  "startsAt": 0.18,
+  "level": {
+   "db": -0.4,
+   "lufs": -17.6,
+   "peak": -0.1,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 0.8,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Intro, Solo"
+  ],
+  "on": "2026-10-20",
+  "fit": {
+   "on": "2026-09-27",
+   "grid": "B",
+   "notes": []
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: maj7 soul groove in A with falsetto and slides; chromatic, light, slow"
+ }
+}

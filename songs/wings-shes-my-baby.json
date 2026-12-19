@@ -1,0 +1,401 @@
+{
+ "id": "wings-shes-my-baby",
+ "title": "She's My Baby",
+ "artist": "Wings (Paul McCartney)",
+ "bpm": 97,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "F",
+    "F",
+    "D7"
+   ],
+   "lyrics": "My baby, she comes out at night\nShe's takin' me by surprise\nShe's my baby",
+   "sheet": "C                            F\nMy baby, she comes out at night\n                D7      G7sus4\nShe's takin' me by surprise\n         C     G7sus4\nShe's my baby",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "F",
+    "D7",
+    "G7sus4"
+   ],
+   "lyrics": "Like gravy, down to the last drop\nI keep mopping her up, oh yeah\nShe's my baby",
+   "sheet": "     C                       F\nLike gravy, down to the last drop\n                   D7    G7sus4\nI keep mopping her up, oh yeah\n        C   C9\nShe's my baby",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Bridge 1",
+   "groove": "half-time",
+   "fill": true,
+   "bars": [
+    "F",
+    "Fm",
+    "C/E",
+    "Ebdim7",
+    "Dm7",
+    "Dm7/G",
+    "G7",
+    "Cmaj7",
+    "C7",
+    "Dm7",
+    "C/E",
+    "F",
+    "Fm",
+    "C/E"
+   ],
+   "lyrics": "She's a baby in the morning time\nWhen the sleep is in her eyes\nAnd the world is waking up, she has arisen\nOh, believe me I ain't lying\nShe's a woman\nShe's the lady in the evening tide\nWhen the stars are in the skies\nThat's the time she changes back into a kitten\nOh believe me I ain't lying",
+   "sheet": "F                            Fm\nShe's a baby in the morning time\n                         C/E\nWhen the sleep is in her eyes\n                        Ebdim7\nAnd the world is waking up, she has arisen\n      Dm7                  Dm7/G  G7\nOh, believe me I ain't lying\nCmaj7        C7      Dm7  C/E\nShe's a woman\nF                              Fm\nShe's the lady in the evening tide\n                          C/E\nWhen the stars are in the skies\n                            Ebdim7\nThat's the time she changes back into a kitten\n     Dm7                    G   G\nOh believe me I ain't lying",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "F",
+    "D7"
+   ],
+   "lyrics": "She's my baby, she comes out at night\nShe's takin' me by surprise\nShe's my baby",
+   "sheet": "               C                   F\nShe's my baby, she comes out at night\n                 D7      G7sus4\nShe's takin' me by surprise\n          C   G7sus4\nShe's my baby",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    1
+   ],
+   "syncStale": true
+  },
+  {
+   "name": "Verse 4",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "F",
+    "D7",
+    "G7sus4",
+    "C"
+   ],
+   "lyrics": "Like gravy, down to the last drop\nI keep mopping her up, yeah, yeah, yeah\nShe's my baby",
+   "sheet": "          C                  F\nLike gravy, down to the last drop\n                   D7        G7sus4\nI keep mopping her up, yeah, yeah, yeah\n         C  C9\nShe's my baby",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    1
+   ],
+   "syncStale": true
+  },
+  {
+   "name": "Bridge 2",
+   "groove": "half-time",
+   "fill": true,
+   "bars": [
+    "F",
+    "Fm",
+    "C/E",
+    "Ebdim7",
+    "Dm7",
+    "Dm7/G",
+    "G7",
+    "Cmaj7",
+    "C7",
+    "Dm7",
+    "C/E",
+    "F",
+    "Fm",
+    "C/E"
+   ],
+   "lyrics": "Well, she's a baby in the morning time\nWhen the sleep is in her eyes\nAnd the world is waking up, she has arisen\nOh, believe me I ain't lying\nShe's a woman\nShe's the lady of the evening tide\nWhen the stars are in the skies\nThat's the time she changes back into a kitten\nOh, believe me I ain't lying",
+   "sheet": "F                                  Fm\nWell, she's a baby in the morning time\n                         C/E\nWhen the sleep is in her eyes\n                        Ebdim7\nAnd the world is waking up, she has arisen\n      Dm7                  Dm7/G  G7\nOh, believe me I ain't lying\nCmaj7        C7      Dm7  C/E\nShe's a woman\nF                              Fm\nShe's the lady of the evening tide\n                          C/E\nWhen the stars are in the skies\n                            Ebdim7\nThat's the time she changes back into a kitten\n      Dm7                    G   G\nOh, believe me I ain't lying",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Verse 5",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "F",
+    "G7sus4"
+   ],
+   "lyrics": "She's my baby, she comes out at night\nShe's takin' me by surprise\nYeah, she's my baby",
+   "sheet": "               C                   F\nShe's my baby, she comes out at night\n                 D7      G7sus4\nShe's takin' me by surprise\n               C   G7sus4\nYeah, she's my baby",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Verse 6",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "F",
+    "D7",
+    "C",
+    "G7sus4"
+   ],
+   "lyrics": "Oh, like gravy, down to the last drop\nI keep mopping it up, mopping it up, yeah\nShe's my baby",
+   "sheet": "            C                    F\nOh, like gravy, down to the last drop\n                    D7               G7sus4\nI keep mopping it up, mopping it up, yeah\n         C\nShe's my baby",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Instrumental",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "C",
+    "F D7 G7sus4",
+    "C",
+    "C",
+    "F D7 G7sus4",
+    "C",
+    "C",
+    "F D7 G7sus4",
+    "C",
+    "C",
+    "F D7 G13sus4",
+    "C",
+    "C",
+    "F"
+   ],
+   "lyrics": "",
+   "sheet": "| C | F  D7  G7sus4 |\n| C | F  D7  G7sus4 |\n| C | F  D7  G7sus4 |\n| C | F  D7  G13sus4 |\n| C | F | D7  G7sus4 | C  G7sus4 |",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "C",
+    "C",
+    "F",
+    "G7sus4",
+    "G7sus4",
+    "C",
+    "G7sus4"
+   ],
+   "lyrics": "Ooh, like gravy, down to the last drop\nI keep mopping it up, mopping it up, yeah\nShe's my baby",
+   "sheet": "          C                       F\nOoh, like gravy, down to the last drop\n                    D7               G7sus4\nI keep mopping it up, mopping it up, yeah\n         C  G7sus4\nShe's my baby",
+   "sheetBars": [
+    3,
+    1,
+    4
+   ],
+   "sheetLead": 1
+  }
+ ],
+ "rev": 7,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "audio": {
+  "stems": {
+   "drums": "local/audio/wings-shes-my-baby/drums.mp3",
+   "bass": "local/audio/wings-shes-my-baby/bass.mp3",
+   "guitar": "local/audio/wings-shes-my-baby/guitar.mp3",
+   "piano": "local/audio/wings-shes-my-baby/piano.mp3",
+   "vocals": "local/audio/wings-shes-my-baby/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   0.465,
+   2.98,
+   5.5,
+   8.03,
+   10.54,
+   13.05,
+   15.54,
+   18.04,
+   20.52,
+   22.98,
+   25.46,
+   27.94,
+   30.45,
+   32.94,
+   35.41,
+   37.87,
+   40.33,
+   42.8,
+   45.25,
+   47.68,
+   50.12,
+   52.53,
+   55.08,
+   57.56,
+   60.07,
+   62.58,
+   65.04,
+   67.53,
+   70.0,
+   72.45,
+   74.94,
+   77.42,
+   79.91,
+   82.38,
+   84.85,
+   87.29,
+   89.74,
+   92.18,
+   94.62,
+   97.09,
+   99.56,
+   102.03,
+   104.48,
+   106.91,
+   109.42,
+   111.97,
+   114.44,
+   116.9,
+   119.38,
+   121.85,
+   124.32,
+   126.79,
+   129.26,
+   131.69,
+   134.12,
+   136.56,
+   138.99,
+   141.43,
+   143.87,
+   146.35,
+   148.82,
+   151.3,
+   153.75,
+   156.21,
+   158.67,
+   161.16,
+   163.6,
+   166.05,
+   168.49,
+   170.87,
+   173.31,
+   175.74,
+   178.16,
+   180.57,
+   183.01,
+   185.435
+  ],
+  "fills": [
+   14,
+   27,
+   30,
+   42,
+   45,
+   60,
+   65,
+   72
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 20.0,
+   "attack_ms": -10.0
+  },
+  "firstSound": 0.23,
+  "level": {
+   "db": 1.9,
+   "lufs": -19.9,
+   "peak": -1.7,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Instrumental"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "grid": "B",
+   "notes": [
+    "\"Verse 5\": 4 -> 3 bars (starts bar 45)",
+    "\"Verse 6\": 11 -> 5 bars (starts bar 48)",
+    "\"Instrumental\": 10 -> 15 bars (starts bar 53)",
+    "\"Outro\": 6 -> 8 bars (starts bar 68)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: C with D7, Fm and diminished passing chords; chromatic"
+ }
+}

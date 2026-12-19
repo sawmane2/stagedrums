@@ -1,0 +1,398 @@
+{
+ "id": "young-the-giant-call-me-back",
+ "title": "Call Me Back",
+ "artist": "Young the Giant",
+ "bpm": 90,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "G",
+    "Em",
+    "D",
+    "C"
+   ],
+   "lyrics": "",
+   "sheet": "| G | Em | D | C | G | Em | D | C |",
+   "repeat": 1,
+   "sheetBars": [
+    4
+   ],
+   "syncStale": true
+  },
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "Em",
+    "D",
+    "C",
+    "G",
+    "Em",
+    "D",
+    "C",
+    "G",
+    "Em",
+    "D",
+    "C",
+    "G",
+    "Em",
+    "D",
+    "C"
+   ],
+   "lyrics": "When I was just a boy\nBy the phone, by the phone\nMy head was stuck in the clouds\nFeet would not touch the ground\nYou didn't have to leave that way\nDidn't have to leave that way\nCuz I was just, just a boy\nBy the phone, by the phone",
+   "sheet": "G\nWhen I was just a boy\nEm            D            C\nBy the phone, by the phone\nG\nMy head was stuck in the clouds\nEm             D                C\nFeet would not touch the ground\nG\nYou didn't have to leave that way\n       Em            D        C\nDidn't have to leave that way\nG\nCuz I was just, just a boy\nEm            D            C\nBy the phone, by the phone",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    3,
+    1,
+    3,
+    1,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Pre-chorus 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "C",
+    "Em",
+    "C",
+    "Em",
+    "D",
+    "C",
+    "Em"
+   ],
+   "lyrics": "I'm still holding on to all your promises\nWhy'd you tell me you were on your way back\nI've been waiting so long\nDays have come and they've gone\nDon't leave me hanging",
+   "sheet": "C                      Em\nI'm still holding on to all your promises\nC                          Em      D\nWhy'd you tell me you were on your way back\nC\nI've been waiting so long\nEm                         C\nDays have come and they've gone\nN.C.\nDon't leave me hanging",
+   "sheetBars": [
+    2,
+    2,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "G",
+    "G",
+    "G",
+    "Em",
+    "Em",
+    "D",
+    "D",
+    "G",
+    "G",
+    "Em",
+    "D",
+    "G",
+    "Em",
+    "C",
+    "G"
+   ],
+   "lyrics": "Call me back, call me back, call me back, call me back\nBaby call me back, call me back, call me back, call me back\nI've been waiting by the phone love, I've been waiting by the phone love\nSo just call me back, call me back, call me back, call me back",
+   "sheet": "G                           Em            D            C\nCall me back, call me back, call me back, call me back\nG                                Em            D            C\nBaby call me back, call me back, call me back, call me back\nG                                               Em             D          C\nI've been waiting by the phone love, I've been waiting by the phone love\nG                                Em            D            C\nSo just call me back, call me back, call me back, call me back",
+   "repeat": 1,
+   "sheetBars": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "guessed": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "Em",
+    "D",
+    "C",
+    "G",
+    "Em",
+    "D",
+    "C"
+   ],
+   "lyrics": "You didn't have to be that way\nDidn't have to be that way\nCuz I was just, just a boy\nBy the phone, by the phone",
+   "sheet": "G\nYou didn't have to be that way\n       Em         D        C\nDidn't have to be that way\nG\nCuz I was just, just a boy\nEm            D            C\nBy the phone, by the phone",
+   "sheetBars": [
+    1,
+    3,
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Pre-chorus 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "C",
+    "C",
+    "Em",
+    "D",
+    "C",
+    "Em",
+    "C"
+   ],
+   "lyrics": "I'm still holding on to all your promises\nWhy'd you tell me you were on your way back\nI've been waiting so long\nDays have come and they've gone\nDon't leave me hanging",
+   "sheet": "C                      Em\nI'm still holding on to all your promises\nC                          Em      D\nWhy'd you tell me you were on your way back\nC\nI've been waiting so long\nEm                         C\nDays have come and they've gone\nN.C.\nDon't leave me hanging",
+   "sheetBars": [
+    2,
+    2,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "G",
+    "Em",
+    "Em",
+    "D",
+    "C",
+    "G",
+    "Em",
+    "D",
+    "C",
+    "Em",
+    "C"
+   ],
+   "lyrics": "Call me back, call me back, call me back, call me back\nBaby call me back, call me back, call me back, call me back\nI've been waiting by the phone love, I've been waiting by the phone love\nSo just call me back, call me back, call me back, call me back",
+   "sheet": "G                           Em            D            C\nCall me back, call me back, call me back, call me back\nG                                Em            D            C\nBaby call me back, call me back, call me back, call me back\nG                                               Em             D          C\nI've been waiting by the phone love, I've been waiting by the phone love\nG                                Em            D            C\nSo just call me back, call me back, call me back, call me back",
+   "repeat": 1,
+   "sheetBars": [
+    8,
+    1,
+    1,
+    2
+   ],
+   "guessed": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "G",
+    "Em",
+    "D",
+    "C",
+    "G",
+    "Em",
+    "D",
+    "C",
+    "G",
+    "Em",
+    "D"
+   ],
+   "lyrics": "",
+   "sheet": "| G | Em | D | C | G | Em | D | C |",
+   "repeat": 1,
+   "sheetBars": [
+    11
+   ],
+   "syncStale": true
+  },
+  {
+   "name": "Fade out",
+   "groove": "rock",
+   "fill": false,
+   "bars": [
+    "C",
+    "Em",
+    "D"
+   ],
+   "repeat": 1,
+   "fade": true
+  }
+ ],
+ "rev": 11,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "audio": {
+  "barTimes": [
+   10.293,
+   12.959,
+   15.626,
+   18.292,
+   20.959,
+   23.6,
+   26.264,
+   28.935,
+   31.599,
+   34.264,
+   36.934,
+   39.598,
+   42.269,
+   44.933,
+   47.598,
+   50.268,
+   52.932,
+   55.597,
+   58.267,
+   60.932,
+   63.602,
+   66.267,
+   68.937,
+   71.601,
+   74.266,
+   76.936,
+   79.601,
+   82.271,
+   84.953,
+   87.6,
+   90.27,
+   92.935,
+   95.599,
+   98.269,
+   100.934,
+   103.604,
+   106.269,
+   108.933,
+   111.604,
+   114.268,
+   116.932,
+   119.603,
+   122.267,
+   124.938,
+   127.602,
+   130.325,
+   132.972,
+   135.601,
+   138.266,
+   140.936,
+   143.601,
+   146.265,
+   148.935,
+   151.6,
+   154.27,
+   156.935,
+   159.599,
+   162.269,
+   164.934,
+   167.604,
+   170.286,
+   172.933,
+   175.604,
+   178.268,
+   180.932,
+   183.603,
+   186.267,
+   188.932,
+   191.602,
+   194.267,
+   196.937,
+   199.601,
+   202.272,
+   204.936,
+   207.601,
+   210.265,
+   212.935,
+   215.6,
+   218.27,
+   220.935,
+   223.599,
+   226.269,
+   228.934,
+   231.604,
+   234.269,
+   236.951,
+   239.621
+  ],
+  "stems": {
+   "drums": "local/audio/young-the-giant-call-me-back/drums.mp3",
+   "bass": "local/audio/young-the-giant-call-me-back/bass.mp3",
+   "guitar": "local/audio/young-the-giant-call-me-back/guitar.mp3",
+   "piano": "local/audio/young-the-giant-call-me-back/piano.mp3",
+   "other": "local/audio/young-the-giant-call-me-back/other.mp3",
+   "vocals": "local/audio/young-the-giant-call-me-back/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs (htdemucs + hdemucs_mmi); guitar/piano split from the 6-source model's ratios. local/audio/ is not in git.",
+  "fills": [
+   11,
+   21,
+   25,
+   28,
+   35,
+   43,
+   57,
+   68
+  ],
+  "grid": {
+   "attack_ms": -9.3
+  },
+  "firstSound": 0.23,
+  "level": {
+   "db": -6.3,
+   "lufs": -11.7,
+   "peak": -0.3,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 0.87,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Intro, Outro"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Verse 1\": 17 -> 16 bars (starts bar 5)",
+    "\"Pre-chorus 1\": 11 -> 8 bars (starts bar 21)",
+    "\"Chorus 1\": 12 -> 16 bars (starts bar 29)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": -1,
+  "scale": 0,
+  "why": "in key: modern diatonic G pop-rock; key mode"
+ }
+}

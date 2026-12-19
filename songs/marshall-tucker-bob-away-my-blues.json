@@ -1,0 +1,371 @@
+{
+ "id": "marshall-tucker-bob-away-my-blues",
+ "title": "Bob Away My Blues",
+ "artist": "The Marshall Tucker Band",
+ "bpm": 113,
+ "time": "4/4",
+ "groove": "shuffle",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "Em7b5",
+    "D#m7b5",
+    "Dm7b5",
+    "E A7",
+    "E A7",
+    "E A7"
+   ],
+   "lyrics": "",
+   "sheet": "| Em7b5 | D#m7b5 | Dm7b5 | E  A7 | E  A7 | E  A7 | E |",
+   "repeat": 1,
+   "sheetBars": [
+    6
+   ],
+   "syncStale": true
+  },
+  {
+   "name": "Verse 1",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "F#m7",
+    "E",
+    "C#7",
+    "F#m7",
+    "F#m7",
+    "B7",
+    "E",
+    "G#7",
+    "A",
+    "D9",
+    "E",
+    "F#m7",
+    "E",
+    "E",
+    "F#m7"
+   ],
+   "lyrics": "Well I'm goin' down to the river\nI've got a cane pole in my hand\nI've got my redworms in a Maxwell house coffee can\nI'm gonna sit under a shade tree on a riverbank where it's cool\nI'm gonna close my eyes and dream and let the cork bob away my blues",
+   "sheet": "     A         E           C#7\nWell I'm goin' down to the river\n           F#m7  B7        E    B7\nI've got a cane pole in my hand\n     E      C#7           F#m7                 B7\nI've got my redworms in a Maxwell house coffee can\n          E           G#7             A                    D9\nI'm gonna sit under a shade tree on a riverbank where it's cool\n          E                 C#7               F#m7     B7      E\nI'm gonna close my eyes and dream and let the cork bob away my blues",
+   "repeat": 1,
+   "sheetBars": [
+    7,
+    2,
+    5,
+    3,
+    4
+   ],
+   "sheetLead": 5
+  },
+  {
+   "name": "Verse 2",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "E",
+    "E",
+    "E",
+    "E",
+    "C#7",
+    "C#7",
+    "A7",
+    "D9"
+   ],
+   "lyrics": "Well I wake up every mornin', I pick peaches all day\nAnd on Saturday night we'll have a dance or two\nWe might wallow in the hay",
+   "sheet": "E                    C#7            A7          D9\nWell I wake up every mornin', I pick peaches all day\n       E                           C#7\nAnd on Saturday night we'll have a dance or two\n           F#m7          B7   C7  B7\nWe might wallow in the hay",
+   "repeat": 1,
+   "sheetBars": [
+    4,
+    2,
+    2
+   ],
+   "guessed": [
+    0
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "E",
+    "E",
+    "A7",
+    "D9",
+    "E",
+    "E",
+    "C#7",
+    "F#m7"
+   ],
+   "lyrics": "Now the only thing that ever whipped my pa\nWas this bad dude called old age\nAnd his last years were his best years\nAnd this is what he had to say",
+   "sheet": "        E                    C#7\nNow the only thing that ever whipped my pa\n         A7                  D9\nWas this bad dude called old age\n        E                        C#7\nAnd his last years were his best years\n    F#m7            B7     E    C7  B7\nAnd this is what he had to say",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "guessed": [
+    1
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Verse 4",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "A",
+    "A",
+    "A",
+    "E7",
+    "B7",
+    "C7",
+    "B7",
+    "A"
+   ],
+   "lyrics": "He said boy I've worked this dirt all my life\nBut things ain't been good for a while\nWhy don't you move to the city, make a little money\nYou might be the first one in the family ever to die with a smile",
+   "sheet": "        A                                D9\nHe said boy I've worked this dirt all my life\n           E7                  E\nBut things ain't been good for a while\nF#m7\nWhy don't you move to the city, make a little money\n                 B7               C7             B7\nYou might be the first one in the family ever to die with a smile",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    1,
+    2,
+    2
+   ],
+   "sheetLead": 2
+  },
+  {
+   "name": "Verse 5",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "E",
+    "A",
+    "A",
+    "A",
+    "D9",
+    "E",
+    "C#7"
+   ],
+   "lyrics": "Well I took his advice, things goin' well\nBut my friends are far and few\nBut whoever said a city boy can't have them country blues",
+   "sheet": "       E               C#7\nWell I took his advice, things goin' well\n       A                   D9\nBut my friends are far and few\n    E              C#7            F#m7              B7\nBut whoever said a city boy can't have them country blues",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "E",
+    "C#7",
+    "F#m7",
+    "B7",
+    "C#7",
+    "F#m7",
+    "B7",
+    "C7",
+    "B7",
+    "E",
+    "C#7"
+   ],
+   "lyrics": "Whoever said a city boy can't have them country blues\nWhoever said a city boy can't have them country blues\nWell honey they ain't talked to me and you",
+   "sheet": "E              C#7            F#m7              B7\nWhoever said a city boy can't have them country blues\nE              C#7            F#m7              B7\nWhoever said a city boy can't have them country blues\n     C7               B7               E\nWell honey they ain't talked to me and you",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    7
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "shuffle",
+   "fill": false,
+   "bars": [
+    "Gm7b5",
+    "Fm7b5",
+    "F#m7b5",
+    "Em7b5",
+    "Fm7b5",
+    "D#m7b5",
+    "E",
+    "Gm7b5"
+   ],
+   "lyrics": "",
+   "sheet": "| Gm7b5 | Fm7b5 | F#m7b5 | Em7b5 | Fm7b5 | D#m7b5 | E |",
+   "repeat": 1,
+   "syncStale": true,
+   "sheetBars": [
+    8
+   ],
+   "fade": true
+  }
+ ],
+ "rev": 10,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "audio": {
+  "barTimes": [
+   1.714,
+   3.85,
+   6.079,
+   8.14,
+   10.189,
+   12.546,
+   14.862,
+   17.161,
+   19.443,
+   21.689,
+   23.97,
+   26.194,
+   28.394,
+   30.588,
+   32.782,
+   34.948,
+   37.101,
+   39.243,
+   41.409,
+   43.562,
+   45.704,
+   47.864,
+   49.994,
+   52.142,
+   54.249,
+   56.374,
+   58.528,
+   60.629,
+   62.748,
+   64.919,
+   67.038,
+   69.197,
+   71.316,
+   73.429,
+   75.542,
+   77.678,
+   79.809,
+   81.974,
+   84.11,
+   86.223,
+   88.33,
+   90.449,
+   92.591,
+   94.687,
+   96.782,
+   98.89,
+   100.95,
+   103.098,
+   105.182,
+   107.266,
+   109.402,
+   111.539,
+   113.652,
+   115.753,
+   117.837,
+   119.898,
+   121.93,
+   124.014,
+   126.092,
+   128.141,
+   130.202,
+   132.251,
+   134.486,
+   136.57,
+   138.752,
+   140.854,
+   142.909,
+   144.917,
+   147.106,
+   149.352,
+   151.494,
+   153.625,
+   155.744,
+   157.775,
+   159.836,
+   161.88,
+   163.923,
+   165.966
+  ],
+  "stems": {
+   "drums": "local/audio/marshall-tucker-bob-away-my-blues/drums.mp3",
+   "bass": "local/audio/marshall-tucker-bob-away-my-blues/bass.mp3",
+   "guitar": "local/audio/marshall-tucker-bob-away-my-blues/guitar.mp3",
+   "piano": "local/audio/marshall-tucker-bob-away-my-blues/piano.mp3",
+   "other": "local/audio/marshall-tucker-bob-away-my-blues/other.mp3",
+   "vocals": "local/audio/marshall-tucker-bob-away-my-blues/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs (htdemucs + hdemucs_mmi); guitar/piano split from the 6-source model's ratios. local/audio/ is not in git.",
+  "fills": [
+   10,
+   20,
+   29,
+   35,
+   44,
+   54,
+   56,
+   58
+  ],
+  "grid": {
+   "attack_ms": -10.1
+  },
+  "firstSound": 0.58,
+  "level": {
+   "db": 0.8,
+   "lufs": -18.8,
+   "peak": -0.6,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 0.91,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Intro, Outro"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Verse 1\": 25 -> 21 bars (starts bar 7)",
+    "\"Verse 2\": 4 -> 8 bars (starts bar 28)",
+    "\"Verse 3\": 7 -> 8 bars (starts bar 36)",
+    "\"Verse 4\": 9 -> 8 bars (starts bar 44)",
+    "\"Verse 5\": 6 -> 7 bars (starts bar 52)",
+    "\"Chorus\": 12 -> 11 bars (starts bar 59)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: jazzy blues in E, half-diminished and dominant chords everywhere; chromatic"
+ }
+}

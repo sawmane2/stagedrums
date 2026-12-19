@@ -1,0 +1,447 @@
+{
+ "id": "weezer-island-in-the-sun",
+ "title": "Island In The Sun",
+ "artist": "Weezer",
+ "bpm": 114,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G"
+   ],
+   "lyrics": "Hip hip\nHip hip\nHip hip\nHip hip",
+   "sheet": "Em  Am  D  G\n            Hip hip\nEm  Am  D  G\n            Hip hip\nEm  Am  D  G\n            Hip hip\nEm  Am  D  G\n            Hip hip",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G"
+   ],
+   "lyrics": "When you're on a holiday\nYou can't find the words to say\nAll the things that come to you\nAnd I wanna feel it too",
+   "sheet": "Em  Am             D     G   Em  Am\n       When you're on a holiday\n           D        G        Em  Am\nYou can't find the words to say\n          D          G       Em  Am\nAll the things that come to you\n       D      G      Em  Am\nAnd I wanna feel it too",
+   "sheetBars": [
+    3,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G"
+   ],
+   "lyrics": "On an island in the sun\nWe'll be playing and having fun\nAnd it makes me feel so fine\nI can't control my brain",
+   "sheet": "      D      G       Em  Am\nOn an island in the sun\n           D          G      Em  Am\nWe'll be playing and having fun\n        D        G       Em\nAnd it makes me feel so fine\n   Am        D       G\nI can't control my brain",
+   "sheetBars": [
+    3,
+    2,
+    1,
+    2
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Interlude 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G"
+   ],
+   "lyrics": "Hip hip\nHip hip",
+   "sheet": "Em  Am  D  G\n            Hip hip\nEm  Am  D  G\n            Hip hip",
+   "sheetBars": [
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G"
+   ],
+   "lyrics": "When you're on a golden sea\nYou don't need no memory\nJust a place to call your own\nAs we drift into the zone",
+   "sheet": "Em  Am             D     G      Em  Am\n       When you're on a golden sea\n           D       G   Em  Am\nYou don't need no memory\n         D      G          Em  Am\nJust a place to call your own\n        D      G      Em  Am\nAs we drift into the zone",
+   "sheetBars": [
+    3,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G"
+   ],
+   "lyrics": "On an island in the sun\nWe'll be playing and having fun\nAnd it makes me feel so fine\nI can't control my brain",
+   "sheet": "      D      G       Em  Am\nOn an island in the sun\n           D          G      Em  Am\nWe'll be playing and having fun\n        D        G       Em\nAnd it makes me feel so fine\n   Am        D       G\nI can't control my brain",
+   "sheetBars": [
+    3,
+    2,
+    1,
+    2
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Bridge 1",
+   "groove": "half-time",
+   "fill": true,
+   "bars": [
+    "D",
+    "G",
+    "D",
+    "G",
+    "C",
+    "Am",
+    "D",
+    "D"
+   ],
+   "lyrics": "We'll run away together\nWe'll spend some time forever\nWe'll never feel bad anymore (Hip hip)",
+   "sheet": "D            G\n We'll run away together\nD                  G\n We'll spend some time forever\nC             Am          D\n We'll never feel bad anymore (Hip hip)",
+   "sheetBars": [
+    2,
+    2,
+    4
+   ]
+  },
+  {
+   "name": "Interlude 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G"
+   ],
+   "lyrics": "Hip hip\nHip hip",
+   "sheet": "Em  Am  D  G\n            Hip hip\nEm  Am  D  G\n            Hip hip",
+   "sheetBars": [
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Solo",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G"
+   ],
+   "lyrics": "",
+   "sheet": "Em  Am  D  G\nEm  Am  D  G\nEm  Am  D  G\nEm  Am  D  G",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Chorus 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G"
+   ],
+   "lyrics": "On an island in the sun\nWe'll be playing and having fun\nAnd it makes me feel so fine\nI can't control my brain",
+   "sheet": "Em  Am       D      G       Em  Am\n       On an island in the sun\n           D          G      Em  Am\nWe'll be playing and having fun\n        D        G       Em\nAnd it makes me feel so fine\n   Am        D       G\nI can't control my brain",
+   "sheetBars": [
+    3,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Bridge 2",
+   "groove": "half-time",
+   "fill": true,
+   "bars": [
+    "D",
+    "G",
+    "D",
+    "G",
+    "C",
+    "Am",
+    "D",
+    "D"
+   ],
+   "lyrics": "We'll run away together\nWe'll spend some time forever\nWe'll never feel bad anymore",
+   "sheet": "D            G\n We'll run away together\nD                  G\n We'll spend some time forever\nC             Am          D\n We'll never feel bad anymore",
+   "sheetBars": [
+    2,
+    2,
+    4
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am",
+    "D G",
+    "Em Am"
+   ],
+   "lyrics": "Hip hip\nHip hip (We'll never feel bad anymore)\nHip hip\nHip hip (No no)\nHip hip\nHip hip (We'll never feel bad anymore)\nHip hip\nHip hip (No no)",
+   "sheet": "        Em  Am  D  G\nHip hip\n        Em  Am  D  G\nHip hip (We'll never feel bad anymore)\n        Em  Am  D  G\nHip hip\n        Em  Am  D  G\nHip hip (No no)\n        Em  Am  D  G\nHip hip\n        Em  Am  D  G\nHip hip (We'll never feel bad anymore)\n        Em  Am  D  G\nHip hip\n        Em  Am  D  G\nHip hip (No no)",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ]
+  }
+ ],
+ "rev": 8,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "chartBars": 174,
+ "audio": {
+  "stems": {
+   "drums": "local/audio/weezer-island-in-the-sun/drums.mp3",
+   "bass": "local/audio/weezer-island-in-the-sun/bass.mp3",
+   "guitar": "local/audio/weezer-island-in-the-sun/guitar.mp3",
+   "other": "local/audio/weezer-island-in-the-sun/other.mp3",
+   "vocals": "local/audio/weezer-island-in-the-sun/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   3.106,
+   5.216,
+   7.316,
+   9.406,
+   11.506,
+   13.596,
+   15.696,
+   17.796,
+   19.896,
+   21.986,
+   24.096,
+   26.196,
+   28.286,
+   30.376,
+   32.476,
+   34.576,
+   36.676,
+   38.766,
+   40.866,
+   42.966,
+   45.066,
+   47.156,
+   49.256,
+   51.356,
+   53.446,
+   55.546,
+   57.646,
+   59.746,
+   61.846,
+   63.936,
+   66.036,
+   68.136,
+   70.236,
+   72.326,
+   74.426,
+   76.526,
+   78.616,
+   80.716,
+   82.816,
+   84.916,
+   87.016,
+   89.106,
+   91.206,
+   93.306,
+   95.396,
+   97.496,
+   99.596,
+   101.696,
+   103.786,
+   105.896,
+   107.976,
+   110.076,
+   112.176,
+   114.276,
+   116.376,
+   118.466,
+   120.566,
+   122.656,
+   124.766,
+   126.856,
+   128.956,
+   131.056,
+   133.156,
+   135.246,
+   137.346,
+   139.436,
+   141.546,
+   143.636,
+   145.726,
+   147.826,
+   149.926,
+   152.026,
+   154.116,
+   156.226,
+   158.326,
+   160.416,
+   162.516,
+   164.606,
+   166.716,
+   168.806,
+   170.906,
+   172.996,
+   175.096,
+   177.186,
+   179.286,
+   181.396,
+   183.496,
+   185.586,
+   187.676,
+   189.776,
+   191.876,
+   193.976,
+   196.066,
+   198.166,
+   200.266,
+   202.366
+  ],
+  "fills": [
+   3,
+   9,
+   25,
+   33,
+   37,
+   81,
+   85,
+   87
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-10-11",
+   "bias_ms": 15.0,
+   "why": "beat 1 on Em (music starts 3.03 s, drums enter on bar 3, hip-hips land on G as the sheet has them); the librosa grid had beat 1 on G, half a bar off",
+   "attack_ms": -8.8
+  },
+  "firstSound": 3.03,
+  "startsAt": 3.03,
+  "level": {
+   "db": -3.6,
+   "lufs": -14.4,
+   "peak": -1.1,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [],
+  "on": "2026-10-11",
+  "byEar": "every lyric line checked against the vocal stem; instrumental lengths and bar chords read from the band stems (local/hand/weezer-island-in-the-sun.json)"
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": -1,
+  "scale": 0,
+  "why": "in key: clean, diatonic Em-Am-D-G pop melody; firm and quick"
+ }
+}

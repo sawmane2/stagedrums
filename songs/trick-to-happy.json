@@ -2,11 +2,11 @@
  "id": "bahamas-trick-to-happy",
  "title": "Trick To Happy",
  "artist": "Bahamas",
- "bpm": 92,
+ "bpm": 89,
  "time": "4/4",
  "groove": "half-time",
  "feel": "loose",
- "rev": 3,
+ "rev": 12,
  "band": {
   "bass": "roots",
   "keys": "off",
@@ -44,8 +44,8 @@
    "fill": true,
    "sheetBars": [
     2,
-    2,
-    2,
+    3,
+    1,
     2
    ],
    "sheet": "F#7  Bm              Em           D\n        Was it going on behind my back?\nF#7  Bm           Em                    D\n        On second thought don't tell me that\nF#7  Bm         Em                   D\n        I don't need to know all the facts\n               F#7   Bm  Em  D\nI just need to know",
@@ -67,8 +67,8 @@
    "fill": true,
    "sheetBars": [
     2,
-    2,
-    2,
+    3,
+    1,
     2
    ],
    "sheet": "F#7  Bm            Em              D\n        Is there a price for doing well?\nF#7  Bm               Em                 D\n        Should I feel bad 'cause I can't tell?\nF#7  Bm        Em                 D\n        I felt guilty there for a spell\n                  F#7   Bm  Em  D\nBut now I need to know",
@@ -79,13 +79,11 @@
    "groove": "half-time",
    "bars": [
     "A7",
-    "A7",
-    "Em",
     "Em"
    ],
    "fill": true,
    "sheetBars": [
-    4
+    2
    ],
    "sheet": "A7                Em\n  Am I wasting my time?",
    "lyrics": "Am I wasting my time?"
@@ -152,13 +150,11 @@
    "groove": "half-time",
    "bars": [
     "A7",
-    "A7",
-    "Em",
     "Em"
    ],
    "fill": true,
    "sheetBars": [
-    4
+    2
    ],
    "sheet": "A7                Em\n  Am I wasting my time?",
    "lyrics": "Am I wasting my time?"
@@ -168,13 +164,13 @@
    "groove": "rock",
    "bars": [
     "F#7 Bm",
-    "Em D",
     "F#7 Bm",
     "Em D",
     "F#7 Bm",
     "Em D",
+    "Em D",
     "F#7 Bm",
-    "Em D"
+    "F#7 Bm"
    ],
    "crash": true,
    "fill": true,
@@ -192,7 +188,7 @@
    "groove": "rock",
    "bars": [
     "F#7 Bm",
-    "Em D",
+    "F#7 Bm",
     "F#7 Bm",
     "Em D"
    ],
@@ -205,19 +201,9 @@
    "lyrics": "And feel that life is moving past me\nI only told you 'cause you asked me"
   },
   {
-   "name": "Outro",
-   "groove": "rock",
+   "name": "Break",
+   "groove": "half-time",
    "bars": [
-    "F#7 Bm",
-    "Em D",
-    "F#7 Bm",
-    "Em D",
-    "F#7 Bm",
-    "Em D",
-    "F#7 Bm",
-    "Em D",
-    "F#7 Bm",
-    "Em D",
     "F#7 Bm",
     "Em D",
     "F#7 Bm",
@@ -226,6 +212,30 @@
     "Em D"
    ],
    "fill": true
+  },
+  {
+   "name": "Outro",
+   "groove": "rock",
+   "bars": [
+    "F#7 Bm",
+    "Em D",
+    "F#7 Bm",
+    "Em D"
+   ],
+   "fill": true
+  },
+  {
+   "name": "Fade out",
+   "groove": "rock",
+   "bars": [
+    "F#7 Bm",
+    "Em D",
+    "F#7 Bm",
+    "Em D",
+    "F#7 Bm"
+   ],
+   "fill": false,
+   "fade": true
   }
  ],
  "audio": {
@@ -245,11 +255,131 @@
   "mix": {
    "drums": 1,
    "bass": 1,
-   "guitar": 1,
+   "guitar": 0,
    "other": 1,
    "vocals": 0
   },
   "format": "vbr",
-  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git."
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   1.398,
+   4.097,
+   6.791,
+   9.467,
+   12.172,
+   14.854,
+   17.53,
+   20.229,
+   22.917,
+   25.628,
+   28.345,
+   31.061,
+   33.761,
+   36.472,
+   39.13,
+   41.841,
+   44.552,
+   47.263,
+   49.951,
+   52.65,
+   55.344,
+   58.054,
+   60.731,
+   63.43,
+   66.158,
+   68.834,
+   71.551,
+   74.245,
+   76.927,
+   79.626,
+   82.314,
+   85.013,
+   87.695,
+   90.382,
+   93.093,
+   95.799,
+   98.492,
+   101.191,
+   103.873,
+   106.567,
+   109.289,
+   111.971,
+   114.671,
+   117.376,
+   120.063,
+   122.769,
+   125.485,
+   128.156,
+   130.866,
+   133.548,
+   136.248,
+   138.953,
+   141.629,
+   144.334,
+   147.033,
+   149.715,
+   152.397,
+   155.096,
+   157.819,
+   160.524,
+   163.194,
+   165.882,
+   168.581,
+   171.246,
+   173.963,
+   176.703,
+   179.39,
+   182.095,
+   184.789,
+   187.483,
+   190.176,
+   192.87,
+   195.586,
+   198.303,
+   200.968,
+   203.655
+  ],
+  "fills": [
+   4,
+   12,
+   26,
+   31,
+   42,
+   51,
+   62,
+   64
+  ],
+  "grid": {
+   "attack_ms": -7.3
+  },
+  "firstSound": 0.63,
+  "level": {
+   "db": -0.2,
+   "lufs": -17.8,
+   "peak": -3.0,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Intro, Break, Outro"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Chorus 2\": 7 -> 8 bars (starts bar 49)",
+    "\"Tag\": 5 -> 4 bars (starts bar 57)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": -1,
+  "scale": 0,
+  "why": "in key: laid-back, diatonic B minor; key mode keeps it in the scale"
  }
 }

@@ -1,0 +1,409 @@
+{
+ "id": "chris-stapleton-what-am-i-gonna-do",
+ "title": "What Am I Gonna Do",
+ "artist": "Chris Stapleton",
+ "bpm": 126,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "C",
+    "C"
+   ],
+   "lyrics": "",
+   "sheet": "C"
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "C",
+    "C",
+    "C",
+    "G",
+    "C",
+    "C",
+    "F",
+    "G",
+    "C",
+    "C",
+    "C",
+    "C",
+    "G"
+   ],
+   "lyrics": "What am I gonna do\nWhen I get over you?\nWhat am I gonna be\nWhen you're just a memory?\nWhat am I gonna drink\nWhen I don't have to think about what I'm gonna do without you?",
+   "sheet": "C\nWhat am I gonna do\nC\nWhen I get over you?\nG\nWhat am I gonna be\n                          C\nWhen you're just a memory?\nC\nWhat am I gonna drink\n                     F           G                         C\nWhen I don't have to think about what I'm gonna do without you?",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    3,
+    1,
+    3,
+    1,
+    5
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "F",
+    "G",
+    "C",
+    "F",
+    "G",
+    "C",
+    "F",
+    "G",
+    "C",
+    "F"
+   ],
+   "lyrics": "Been drinkin' everythin' on that shelf\nFeels like I'm killin' myself\nYou're gone and it hurts like hell\nWishin' I was anybody else",
+   "sheet": "F                  G             C\nBeen drinkin' everythin' on that shelf\nF              G         C\nFeels like I'm killin' myself\nF                  G          C\nYou're gone and it hurts like hell\nF\nWishin' I was anybody else",
+   "sheetBars": [
+    4,
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "C",
+    "C",
+    "C",
+    "F",
+    "C",
+    "C",
+    "C",
+    "G",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C"
+   ],
+   "lyrics": "What am I gonna do\nWhen I get over you?\nWhat am I gonna be\nWhen you're just a memory?\nWhat am I gonna drink\nWhen I don't have to think about what I'm gonna do without you?",
+   "sheet": "C\nWhat am I gonna do\nC\nWhen I get over you?\nG\nWhat am I gonna be\n                          C\nWhen you're just a memory?\nC\nWhat am I gonna drink\n                     F           G                         C\nWhen I don't have to think about what I'm gonna do without you?",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    3,
+    1,
+    2,
+    2,
+    7
+   ]
+  },
+  {
+   "name": "Solo",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Dm",
+    "Dm",
+    "Am",
+    "Dm",
+    "G",
+    "Dm",
+    "Am",
+    "Dm",
+    "C",
+    "Dm"
+   ],
+   "lyrics": "",
+   "sheet": "Dm   Am   Dm   G    C",
+   "repeat": 1,
+   "sheetBars": [
+    10
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "F",
+    "G",
+    "C",
+    "C",
+    "G",
+    "C",
+    "F"
+   ],
+   "lyrics": "Jukebox with a neon glow\nKeeps playin' \"That's The Way Love Goes\"\nTime keeps tickin' on by so slow\nThey say it'll heal you, but I hope it don't though",
+   "sheet": "F              G    C\nJukebox with a neon glow\nF                         G        C\nKeeps playin' \"That's The Way Love Goes\"\nF                     G     C\nTime keeps tickin' on by so slow\n     F\nThey say it'll heal you, but I hope it don't though",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Chorus",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "C",
+    "C",
+    "G",
+    "C",
+    "C",
+    "F",
+    "G",
+    "C",
+    "C",
+    "C",
+    "G",
+    "C",
+    "C",
+    "F",
+    "G",
+    "C",
+    "C"
+   ],
+   "lyrics": "What am I gonna do\nWhen I get over you?\nWhat am I gonna be\nWhen you're just a memory?\nWhat am I gonna drink\nWhen I don't have to think about what I'm gonna do without you?",
+   "sheet": "C\nWhat am I gonna do\nC\nWhen I get over you?\nG\nWhat am I gonna be\n                          C\nWhen you're just a memory?\nC\nWhat am I gonna drink\n                     F           G                         C\nWhen I don't have to think about what I'm gonna do without you?",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    3,
+    1,
+    2,
+    2,
+    7
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Outro",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Bb",
+    "Bb",
+    "F",
+    "C",
+    "Bb",
+    "F",
+    "C",
+    "Bb",
+    "F",
+    "Bb",
+    "F",
+    "C",
+    "Bb"
+   ],
+   "lyrics": "",
+   "sheet": "Bb  F  C   Bb  F  C   Bb  F  C\nBb  F  C",
+   "repeat": 1,
+   "sheetBars": [
+    9,
+    4
+   ]
+  },
+  {
+   "name": "Fade out",
+   "groove": "rock",
+   "fill": false,
+   "bars": [
+    "C",
+    "Bb",
+    "F",
+    "C",
+    "C"
+   ],
+   "repeat": 1,
+   "fade": true
+  }
+ ],
+ "rev": 11,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "chartBars": 62,
+ "audio": {
+  "stems": {
+   "drums": "local/audio/chris-stapleton-what-am-i-gonna-do/drums.mp3",
+   "bass": "local/audio/chris-stapleton-what-am-i-gonna-do/bass.mp3",
+   "guitar": "local/audio/chris-stapleton-what-am-i-gonna-do/guitar.mp3",
+   "other": "local/audio/chris-stapleton-what-am-i-gonna-do/other.mp3",
+   "vocals": "local/audio/chris-stapleton-what-am-i-gonna-do/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   0.254,
+   2.184,
+   4.114,
+   6.054,
+   7.974,
+   9.964,
+   11.884,
+   13.814,
+   15.744,
+   17.654,
+   19.534,
+   21.484,
+   23.404,
+   25.284,
+   27.204,
+   29.094,
+   30.994,
+   32.904,
+   34.794,
+   36.714,
+   38.624,
+   40.534,
+   42.454,
+   44.374,
+   46.284,
+   48.204,
+   50.104,
+   52.044,
+   53.964,
+   55.884,
+   57.794,
+   59.744,
+   61.644,
+   63.574,
+   65.494,
+   67.414,
+   69.314,
+   71.194,
+   73.114,
+   75.034,
+   76.954,
+   78.864,
+   80.764,
+   82.704,
+   84.614,
+   86.524,
+   88.424,
+   90.324,
+   92.204,
+   94.114,
+   95.974,
+   97.864,
+   99.754,
+   101.714,
+   103.614,
+   105.534,
+   107.434,
+   109.354,
+   111.264,
+   113.164,
+   115.064,
+   117.014,
+   118.934,
+   120.864,
+   122.764,
+   124.694,
+   126.604,
+   128.514,
+   130.414,
+   132.344,
+   134.254,
+   136.154,
+   138.064,
+   139.964,
+   141.884,
+   143.794,
+   145.674,
+   147.604,
+   149.514,
+   151.444,
+   153.324,
+   155.234,
+   157.134,
+   159.034,
+   160.914,
+   162.834,
+   164.734,
+   166.644,
+   168.534,
+   170.444,
+   172.374,
+   174.284,
+   176.194,
+   178.104,
+   180.014
+  ],
+  "fills": [
+   9,
+   25,
+   38,
+   41,
+   49,
+   67,
+   75,
+   83
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 20.0,
+   "attack_ms": -15.9
+  },
+  "firstSound": 0.03,
+  "startsAt": 0.03,
+  "level": {
+   "db": 1.2,
+   "lufs": -19.2,
+   "peak": -0.3,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [
+   "these ran far longer than the sheet describes, so the recording probably has a repeat or an instrumental the chart is missing: Outro (19 bars for 2 lines)",
+   "length interpolated, not measured (no words to go on): Solo, Outro"
+  ],
+  "on": "2026-10-19",
+  "fit": {
+   "on": "2026-09-27",
+   "grid": "B",
+   "notes": [
+    "\"Intro\": 4 -> 2 bars (starts bar 1)",
+    "\"Chorus\": 11 -> 14 bars (starts bar 3)",
+    "\"Solo\": 11 -> 10 bars (starts bar 43)",
+    "\"Verse 2\": 6 -> 7 bars (starts bar 53)",
+    "\"Outro\": 15 -> 13 bars (starts bar 77)",
+    "\"Fade out\": 4 -> 5 bars (starts bar 90)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: country shuffle in C with Stapleton's bends; chromatic, light, slow"
+ }
+}

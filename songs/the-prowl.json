@@ -6,7 +6,7 @@
  "time": "4/4",
  "groove": "rock-heavy",
  "feel": "loose",
- "rev": 5,
+ "rev": 11,
  "band": {
   "bass": "roots",
   "keys": "off",
@@ -17,6 +17,7 @@
    "name": "Intro (drums)",
    "groove": "rock-heavy",
    "bars": [
+    "Gm",
     "Gm",
     "Gm",
     "Gm",
@@ -34,8 +35,7 @@
     "Gm",
     "Gm",
     "Gm",
-    "Cm",
-    "D7"
+    "Cm"
    ],
    "fill": true
   },
@@ -55,29 +55,46 @@
     "Gm",
     "Cm",
     "Cm",
-    "Gm",
-    "Gm"
+    "Cm",
+    "Cm",
+    "Cm"
    ],
    "fill": true,
-   "sheet": "I see you walkin' after dark\nTradin' looks with other men\nBut I'm the only one you need\nAnd I know just where you've been\nOh, can't you see the tears I've cried?\nAnd soak them up like a towel\nFor now I'll be one step behind",
-   "lyrics": "I see you walkin' after dark\nTradin' looks with other men\nBut I'm the only one you need\nAnd I know just where you've been\nOh, can't you see the tears I've cried?\nAnd soak them up like a towel\nFor now I'll be one step behind"
+   "sheet": "Gm            %\nI see you walkin' after dark\nGm            %\nTradin' looks with other men\nGm            %\nBut I'm the only one you need\nEb              D7\nAnd I know just where you've been\nGm                  %\nOh, can't you see the tears I've cried?\nCm            %\nAnd soak them up like a towel\nGm              %\nFor now I'll be one step behind",
+   "lyrics": "I see you walkin' after dark\nTradin' looks with other men\nBut I'm the only one you need\nAnd I know just where you've been\nOh, can't you see the tears I've cried?\nAnd soak them up like a towel\nFor now I'll be one step behind",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    1
+   ]
   },
   {
    "name": "Refrain 1",
    "groove": "rock-heavy",
    "bars": [
     "Eb",
-    "Gm",
     "Cm",
     "Cm",
     "Cm",
     "Cm",
-    "D7"
+    "Cm",
+    "Cm"
    ],
    "crash": true,
    "fill": true,
-   "sheet": "Oh, girl you got me on the prowl\nOh girl\nOh girl\nOh girl",
-   "lyrics": "Oh, girl you got me on the prowl\nOh girl\nOh girl\nOh girl"
+   "sheet": "Eb              Gm\nOh, girl you got me on the prowl\nCm  %\nOh girl\nCm\nOh girl\nCm  D7\nOh girl",
+   "lyrics": "Oh, girl you got me on the prowl\nOh girl\nOh girl\nOh girl",
+   "sheetBars": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "sheetLead": 1
   },
   {
    "name": "Verse 2",
@@ -88,19 +105,28 @@
     "Gm",
     "Gm",
     "Gm",
-    "Gm",
     "Eb",
     "D7",
     "Gm",
     "Gm",
-    "Cm",
-    "Cm",
     "Gm",
+    "Cm",
+    "Cm",
     "Gm"
    ],
    "fill": true,
-   "sheet": "I crawl around most every night\nAnd I'm all wrapped up in your spell\nI wish someone would understand\nBut you know I could never tell\nI'll just live on in the dark\nIf there's no harm, there's no foul\nWell now my love for you is strange",
-   "lyrics": "I crawl around most every night\nAnd I'm all wrapped up in your spell\nI wish someone would understand\nBut you know I could never tell\nI'll just live on in the dark\nIf there's no harm, there's no foul\nWell now my love for you is strange"
+   "sheet": "Gm              %\nI crawl around most every night\nGm                %\nAnd I'm all wrapped up in your spell\nGm              %\nI wish someone would understand\nEb              D7\nBut you know I could never tell\nGm            %\nI'll just live on in the dark\nCm                %\nIf there's no harm, there's no foul\nGm                %\nWell now my love for you is strange",
+   "lyrics": "I crawl around most every night\nAnd I'm all wrapped up in your spell\nI wish someone would understand\nBut you know I could never tell\nI'll just live on in the dark\nIf there's no harm, there's no foul\nWell now my love for you is strange",
+   "sheetBars": [
+    3,
+    1,
+    1,
+    2,
+    3,
+    2,
+    1
+   ],
+   "sheetLead": 2
   },
   {
    "name": "Refrain 2",
@@ -111,13 +137,19 @@
     "Cm",
     "Cm",
     "Cm",
-    "Cm",
     "D7"
    ],
    "crash": true,
    "fill": true,
-   "sheet": "Oh, girl you got me on the prowl\nOh girl\nOh girl\nOh girl\nYeah",
-   "lyrics": "Oh, girl you got me on the prowl\nOh girl\nOh girl\nOh girl\nYeah"
+   "sheet": "Eb\nOh, girl you got me on the prowl\nGm  Cm\nOh girl\nCm\nOh girl\nCm  %\nOh girl\nD7\nYeah",
+   "lyrics": "Oh, girl you got me on the prowl\nOh girl\nOh girl\nOh girl\nYeah",
+   "sheetBars": [
+    1,
+    1,
+    1,
+    1,
+    2
+   ]
   },
   {
    "name": "Outro (no drums)",
@@ -134,6 +166,7 @@
     "Gm",
     "Gm",
     "Cm",
+    "Gm",
     "Gm"
    ]
   },
@@ -144,9 +177,10 @@
     "Gm",
     "Gm",
     "Gm",
-    "Gm",
     "Gm"
-   ]
+   ],
+   "fade": true,
+   "fill": false
   }
  ],
  "audio": {
@@ -179,95 +213,94 @@
   "mix": {
    "drums": 1,
    "bass": 1,
-   "guitar": 1,
+   "guitar": 0,
    "vocals": 0
   },
   "fade": {
    "out": 8
   },
   "barTimes": [
-   0.0,
-   2.775,
-   5.538,
-   8.133,
-   10.861,
-   13.735,
-   16.533,
-   19.336,
-   22.117,
-   24.927,
-   27.73,
-   30.54,
-   33.338,
-   36.124,
-   38.946,
-   41.72,
-   44.501,
-   47.27,
-   50.074,
-   52.866,
-   55.652,
-   58.439,
-   61.243,
-   64.046,
-   66.804,
-   69.573,
-   72.377,
-   75.151,
-   78.054,
-   80.84,
-   83.609,
-   86.372,
-   89.141,
-   91.893,
-   94.865,
-   97.773,
-   100.589,
-   103.445,
-   106.255,
-   109.099,
-   111.943,
-   114.753,
-   117.545,
-   120.378,
-   123.182,
-   125.986,
-   128.755,
-   131.68,
-   134.653,
-   137.462,
-   140.272,
-   143.029,
-   145.804,
-   148.544,
-   151.272,
-   154.024,
-   156.746,
-   159.492,
-   162.267,
-   165.03,
-   167.787,
-   170.539,
-   173.285,
-   175.967,
-   178.73,
-   181.51,
-   184.233,
-   186.961,
-   189.695,
-   192.47,
-   195.257,
-   196.38666666666666
+   0.3,
+   3.08,
+   5.86,
+   8.6,
+   11.31,
+   14.38,
+   17.22,
+   20.02,
+   22.82,
+   25.62,
+   28.43,
+   31.23,
+   34.04,
+   36.81,
+   39.62,
+   42.41,
+   45.19,
+   47.97,
+   50.76,
+   53.55,
+   56.33,
+   59.12,
+   61.93,
+   64.73,
+   67.5,
+   70.27,
+   72.49,
+   74.8,
+   77.66,
+   80.47,
+   83.26,
+   86.01,
+   88.77,
+   91.53,
+   95.22,
+   98.11,
+   100.94,
+   103.77,
+   106.61,
+   109.44,
+   112.27,
+   115.08,
+   117.89,
+   120.7,
+   123.52,
+   126.31,
+   129.09,
+   131.97,
+   135.33,
+   138.12,
+   140.94,
+   143.71,
+   146.46,
+   149.2,
+   151.95,
+   154.69,
+   157.42,
+   160.16,
+   162.94,
+   165.66,
+   168.46,
+   171.21,
+   173.9,
+   176.63,
+   179.41,
+   182.14,
+   184.89,
+   187.63,
+   190.37,
+   193.11,
+   195.85
   ],
   "fills": [
-   3,
-   8,
-   14,
+   2,
+   4,
+   10,
+   17,
    19,
    21,
-   24,
-   35,
-   43
+   28,
+   36
   ],
   "stems": {
    "drums": "local/audio/dan-auerbach-the-prowl/drums.mp3",
@@ -282,6 +315,41 @@
    "cymbals": "local/audio/dan-auerbach-the-prowl/kit/cymbals.mp3"
   },
   "format": "vbr",
-  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git."
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 35.0,
+   "attack_ms": -34.8
+  },
+  "firstSound": 0.23,
+  "level": {
+   "db": -3.2,
+   "lufs": -14.8,
+   "peak": -0.1,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Intro (drums), Riff, Outro (no drums), Fade out"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Refrain 1\": 5 -> 7 bars (starts bar 28)",
+    "\"Verse 2\": 15 -> 13 bars (starts bar 35)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: the vocal is a fuzzed radio sound; just a light chromatic steadying under the effect"
  }
 }

@@ -1,0 +1,360 @@
+{
+ "id": "fleet-foxes-wading-in-waist-high-water",
+ "title": "Wading In Waist-High Water",
+ "artist": "Fleet Foxes (Shore, 2020)",
+ "bpm": 129,
+ "time": "4/4",
+ "groove": "ballad",
+ "feel": "loose",
+ "rev": 15,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "ballad",
+   "bars": [
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6"
+   ],
+   "sheet": "A Asus2 Amaj13 Dmaj7 D6\nA Asus2 Amaj13 Dmaj7 D6\nA Asus2 Amaj13 Dmaj7 D6\nA Asus2 Amaj13 Dmaj7 D6",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "crash": false,
+   "lyrics": ""
+  },
+  {
+   "name": "Verse 1a",
+   "groove": "ballad",
+   "bars": [
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6"
+   ],
+   "sheet": "A Asus2 Amaj13 Dmaj7 D6\n Summer all over\nA Asus2 Amaj13 Dmaj7 D6\n Blame it on timing\nA Asus2 Amaj13 Dmaj7 D6\n Weakening August water",
+   "sheetBars": [
+    2,
+    2,
+    4
+   ],
+   "fill": true,
+   "lyrics": "Summer all over\nBlame it on timing\nWeakening August water"
+  },
+  {
+   "name": "Verse 1b",
+   "groove": "ballad",
+   "bars": [
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2"
+   ],
+   "sheet": "A Asus2 Amaj13 Dmaj7 D6\n Loose-eyed in morning\nA Asus2 Amaj13 Dmaj7 D6\n Sunlight covered over\nA Asus2 Amaj13 Dmaj7 D6\n Wading in sight of fire",
+   "sheetBars": [
+    2,
+    2,
+    3
+   ],
+   "fill": true,
+   "lyrics": "Loose-eyed in morning\nSunlight covered over\nWading in sight of fire",
+   "guessed": [
+    0
+   ]
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "ballad",
+   "bars": [
+    "Dmaj7",
+    "A D/A",
+    "Dmaj7",
+    "Amaj13 Bm/A",
+    "Dmaj7",
+    "A D/A",
+    "Dmaj7",
+    "Amaj13 Bm/A",
+    "A Asus2"
+   ],
+   "sheet": "Dmaj7     A  D/A\n And we're finally aligning\nDmaj7          Amaj13   Bm/A\n More than maybe I can choose",
+   "sheetBars": [
+    3,
+    6
+   ],
+   "crash": true,
+   "fill": true,
+   "lyrics": "And we're finally aligning\nMore than maybe I can choose",
+   "sheetLead": 1
+  },
+  {
+   "name": "Verse 2a",
+   "groove": "ballad",
+   "bars": [
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "A Asus2",
+    "A Asus2"
+   ],
+   "sheet": "A Asus2 Amaj13 Dmaj7 D6\n Soon as I knew you\nA Asus2 Amaj13 Dmaj7 D6\n All so wide open\nA Asus2 Amaj13 Dmaj7 D6\n Wading inside of fire",
+   "sheetBars": [
+    2,
+    3,
+    3
+   ],
+   "fill": true,
+   "lyrics": "Soon as I knew you\nAll so wide open\nWading inside of fire"
+  },
+  {
+   "name": "Verse 2b",
+   "groove": "ballad",
+   "bars": [
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2"
+   ],
+   "sheet": "A Asus2 Amaj13 Dmaj7 D6\n As if I just saw you\nA Asus2 Amaj13 Dmaj7 D6\n Cross Second Avenue\nA Asus2 Amaj13 Dmaj7 D6\n Wading in waist-high water",
+   "sheetBars": [
+    2,
+    2,
+    3
+   ],
+   "fill": true,
+   "lyrics": "As if I just saw you\nCross Second Avenue\nWading in waist-high water"
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "ballad",
+   "bars": [
+    "Dmaj7",
+    "Dmaj7",
+    "Dmaj7",
+    "A Asus2",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6"
+   ],
+   "sheet": "Dmaj7     A  D/A\n And I love you so violent\nDmaj7          Amaj13   Bm/A\n More than maybe I can do",
+   "sheetBars": [
+    3,
+    6
+   ],
+   "crash": true,
+   "fill": true,
+   "lyrics": "And I love you so violent\nMore than maybe I can do",
+   "sheetLead": 1
+  },
+  {
+   "name": "Outro",
+   "groove": "ballad",
+   "bars": [
+    "Dmaj7",
+    "Dmaj7",
+    "Dmaj7",
+    "Amaj13 Bm/A",
+    "Dmaj7",
+    "A D/A",
+    "Dmaj7",
+    "Amaj13 Bm/A"
+   ],
+   "sheet": "Dmaj7     A  D/A\n Now we're finally aligning\nDmaj7          Amaj13   Bm/A\n More than maybe I can choose",
+   "sheetBars": [
+    2,
+    6
+   ],
+   "fill": true,
+   "lyrics": "Now we're finally aligning\nMore than maybe I can choose",
+   "sheetLead": 1
+  },
+  {
+   "name": "Ending",
+   "groove": "ballad",
+   "bars": [
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6",
+    "A Asus2",
+    "Amaj13 Dmaj7 D6"
+   ],
+   "sheet": "A Asus2 Amaj13 Dmaj7 D6\nA Asus2 Amaj13 Dmaj7 D6\nA Asus2 Amaj13 Dmaj7 D6\nA Asus2 Amaj13 Dmaj7 D6\n (to the end)",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "lyrics": "(to the end)"
+  }
+ ],
+ "audio": {
+  "stems": {
+   "drums": "local/audio/fleet-foxes-wading-in-waist-high-water/drums.mp3",
+   "bass": "local/audio/fleet-foxes-wading-in-waist-high-water/bass.mp3",
+   "guitar": "local/audio/fleet-foxes-wading-in-waist-high-water/guitar.mp3",
+   "piano": "local/audio/fleet-foxes-wading-in-waist-high-water/piano.mp3",
+   "other": "local/audio/fleet-foxes-wading-in-waist-high-water/other.mp3",
+   "vocals": "local/audio/fleet-foxes-wading-in-waist-high-water/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   0.0,
+   1.748,
+   3.629,
+   5.486,
+   7.39,
+   9.294,
+   11.152,
+   13.033,
+   14.913,
+   16.794,
+   18.652,
+   20.573,
+   22.39,
+   24.248,
+   26.152,
+   28.033,
+   29.914,
+   31.835,
+   33.652,
+   35.55,
+   37.39,
+   39.283,
+   41.129,
+   43.021,
+   44.821,
+   46.748,
+   48.675,
+   50.55,
+   52.344,
+   54.202,
+   56.106,
+   57.992,
+   59.867,
+   61.719,
+   63.565,
+   65.399,
+   67.193,
+   69.028,
+   70.844,
+   72.673,
+   74.502,
+   76.33,
+   78.17,
+   80.005,
+   81.81,
+   83.633,
+   85.525,
+   87.29,
+   89.159,
+   90.901,
+   92.793,
+   94.686,
+   96.601,
+   98.482,
+   100.34,
+   102.267,
+   104.148,
+   106.087,
+   108.049,
+   109.929,
+   111.88,
+   113.807,
+   115.758,
+   117.604,
+   119.589,
+   121.493,
+   123.351,
+   125.208,
+   127.066,
+   128.923,
+   130.781,
+   132.639,
+   134.514
+  ],
+  "fills": [
+   34,
+   36,
+   38,
+   40,
+   42,
+   44,
+   46,
+   62
+  ],
+  "grid": {
+   "attack_ms": -17.0
+  },
+  "firstSound": 0.18,
+  "level": {
+   "db": 0.0,
+   "lufs": -18.0,
+   "peak": 0.4,
+   "target": -18.0
+  }
+ },
+ "tuningSemis": -2,
+ "check": {
+  "heard": 0.94,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Intro"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Verse 2a\": 6 -> 8 bars (starts bar 33)",
+    "\"Chorus 2\": 10 -> 9 bars (starts bar 48)",
+    "\"Outro\": 9 -> 8 bars (starts bar 57)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": -1,
+  "scale": 0,
+  "why": "in key: diatonic folk in A, soft female-style melody; light and slow"
+ }
+}

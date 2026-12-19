@@ -40,25 +40,68 @@ def fill_scores(drums_wav, bar_times, sr=22050):
     score = 1.0 * z(busy) + 0.8 * z(late) + 0.6 * z(np.log1p(skin_ratio))
     return score, hits, busy, late, skin_ratio
 
-def main():
-    drums, bars_json, out_json = sys.argv[1], sys.argv[2], sys.argv[3]
-    top = int(sys.argv[4]) if len(sys.argv) > 4 else 8
-    bar_times = json.load(open(bars_json))
-    if isinstance(bar_times, dict): bar_times = bar_times['barTimes']
-    score, hits, busy, late, skin = fill_scores(drums, bar_times)
-    n = len(score)
-    # a fill leads somewhere: prefer bars whose neighbours are ordinary, and never the very first/last bar
+def pick(score, n, top, skip=()):
+    """The best-scoring bars, spaced apart. A fill leads somewhere, so never the first two bars or the
+    last, and never a bar the caller rules out — a bar inside a recorded fade-out is one, because a
+    fill borrowed from it would dip the loop it is meant to lift."""
     order = np.argsort(-score)
     picked = []
     for i in order:
-        if i < 2 or i >= n - 1: continue
+        if i < 2 or i >= n - 1 or int(i) in skip: continue
         if any(abs(i - j) < 2 for j in picked): continue
         if score[i] < 0.8: break
         picked.append(int(i))
         if len(picked) >= top: break
-    picked.sort()
+    return sorted(picked)
+
+def for_song(sid, top=8, write=False):
+    """Song-id mode, so the pipeline can call it: reads the drum stem and grid from the song itself."""
+    import os
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    p = f'{ROOT}/songs/{sid}.json'
+    s = json.load(open(p)); s = s[0] if isinstance(s, list) else s
+    a = s.get('audio') or {}
+    bt, stems = a.get('barTimes'), a.get('stems') or {}
+    if not bt or 'drums' not in stems: return None, 'no grid or no drum stem'
+    if s.get('noDrums'): return None, 'marked as a song without drums'
+    drums = stems['drums'] if os.path.isabs(stems['drums']) else os.path.join(ROOT, stems['drums'])
+    if not os.path.exists(drums): return None, 'drum stem not on this machine'
+    fade, off = set(), 0
+    for sec in s['sections']:
+        n_ = len(sec['bars']) * int(sec.get('repeat', 1) or 1)
+        if sec.get('fade'): fade.update(range(off, off + n_))
+        off += n_
+    score, *_ = fill_scores(drums, bt)
+    picked = pick(score, len(score), top, fade)
+    if write:
+        a['fills'] = picked; s['audio'] = a
+        json.dump(s, open(p, 'w'), indent=1)
+    return picked, None
+
+def main():
+    args = sys.argv[1:]
+    if args and not args[0].lower().endswith(('.wav', '.mp3', '.flac')):
+        # find_fills.py <song-id ...> [--write] [--missing]
+        write = '--write' in args; missing = '--missing' in args
+        ids = [x for x in args if not x.startswith('--')]
+        import os, glob
+        ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        if not ids: ids = [os.path.basename(q)[:-5] for q in sorted(glob.glob(f'{ROOT}/songs/*.json')) if not q.endswith('index.json')]
+        for sid in ids:
+            if missing:
+                s = json.load(open(f'{ROOT}/songs/{sid}.json')); s = s[0] if isinstance(s, list) else s
+                if (s.get('audio') or {}).get('fills'): continue
+            got, why = for_song(sid, write=write)
+            print(f'{sid:<40} ' + (f'skipped: {why}' if why else f'{len(got)} fills: {got}'))
+        return
+    drums, bars_json, out_json = args[0], args[1], args[2]
+    top = int(args[3]) if len(args) > 3 else 8
+    bar_times = json.load(open(bars_json))
+    if isinstance(bar_times, dict): bar_times = bar_times['barTimes']
+    score, hits, busy, late, skin = fill_scores(drums, bar_times)
+    picked = pick(score, len(score), top)
     json.dump(picked, open(out_json, 'w'))
-    print('bars scored:', n)
+    print('bars scored:', len(score))
     for i in picked:
         print(f'  bar {i:3d} at {bar_times[i]:7.2f}s  score {score[i]:5.2f}  hits {hits[i]:3.0f} ({busy[i]:.2f}x)  late {late[i]:.2f}  skins/metal {skin[i]:5.2f}')
     print('fills ->', picked)

@@ -16,6 +16,11 @@
 
 <header class="topbar">
   <div class="brand">🥁 StageDrums</div>
+  <nav class="nav" role="tablist">
+    <button id="navPlay" class="navbtn on" role="tab">Play</button>
+    <button id="navSets" class="navbtn" role="tab">Sets</button>
+    <button id="navSync" class="navbtn" role="tab">Sync</button>
+  </nav>
   <div class="transport">
     <button id="btnPrev" class="icon" title="Previous section">⏮</button>
     <button id="btnPlay" class="primary big" title="Play / Stop">▶ Play</button>
@@ -29,7 +34,6 @@
     <button id="tempoUp" class="icon">+</button>
   </div>
   <div class="role">
-    <button id="btnViewTop" class="icon" title="Words / chord grid">📄 Words</button>
     <button id="btnMixer" class="icon" title="Live mixer (interface inputs)">🎚 Mixer</button>
     <select id="roleSelect" title="Sync role">
       <option value="solo">Solo (no sync)</option>
@@ -38,19 +42,22 @@
     </select>
     <span id="syncStatus" class="pill">offline</span>
     <button id="btnVersion" class="pill vpill" title="Version & updates">v…</button>
+    <button id="btnQuitTop" class="icon quit" title="Stop the server on this computer" hidden>⏻ Stop</button>
   </div>
 </header>
 
 <main class="layout">
   <aside class="sidebar">
-    <div class="sidebar-head">
-      <h2>Songs</h2>
-      <button id="btnNewSong" class="small">+ Import</button>
+    <div id="paneSongs">
+      <div class="sidebar-head">
+        <h2>Songs</h2>
+        <button id="btnNewSong" class="small">+ Import</button>
+      </div>
+      <input id="songSearch" class="search" placeholder="Search songs…">
+      <ul id="songList" class="songlist"></ul>
     </div>
-    <input id="songSearch" class="search" placeholder="Search songs… (drag to set the running order)">
-    <ul id="songList" class="songlist"></ul>
+    <div class="sidebar-rest">
     <div class="sidebar-foot">
-      <button id="btnView" class="small">View: Sheet</button>
       <button id="btnLyrics" class="small">Paste lyrics</button>
       <button id="btnEdit" class="small">Edit song JSON</button>
       <button id="btnExport" class="small">Export</button>
@@ -60,10 +67,14 @@
     <div class="mix backing">
       <label>Source <select id="backingMode"><option value="audio">Recording (audio file)</option><option value="synth">Synth drums + band</option></select></label>
       <label>Level <input type="range" id="volAudio" min="0" max="1.5" step="0.01" value="1"></label>
+      <label class="chk" title="Every song's recording is turned up or down so they all play equally loud. Your Level, stem faders and the StageDrums fader still work on top."><input type="checkbox" id="chkLevelSongs" checked> Even out song volumes <span id="levelSongsHint" class="hint"></span></label>
+      <details id="stemsPanel" class="fold" open>
+        <summary><h3>Stems <span class="hint" id="stemsPanelHint"></span></h3></summary>
       <label id="stemScopeRow" hidden>Mixing <select id="stemScope"></select></label>
       <label class="chk" id="splitDrumsRow" hidden><input type="checkbox" id="chkSplitDrums"> Split drums into kick / snare / toms / cymbals</label>
       <label class="chk" id="loopFillsRow" hidden><input type="checkbox" id="chkLoopFills" checked> Fill into loops — borrow a real fill from this recording <span id="loopFillsCount" class="hint"></span></label>
       <label id="keyRow" hidden>Key <select id="keyShift"></select> <span id="keyStatus" class="hint"></span></label>
+      <label class="chk" id="standardRow" hidden><input type="checkbox" id="chkStandard"> Raise to standard tuning <span id="standardHint" class="hint"></span></label>
       <label class="chk" id="tapToggleRow" hidden><input type="checkbox" id="chkTapTempo"> Tap tempo (experimental)</label>
       <div id="tempoRow" class="taprow" hidden>
         <button id="btnTap" class="small">Tap ×4</button> <span id="tapInfo" class="hint">tap along to set tonight's tempo</span>
@@ -71,6 +82,7 @@
       </div>
       <label id="fadeRow">Fade out the last <input type="number" id="fadeOut" min="0" max="30" step="1" value="0" style="width:52px"> s</label>
       <div id="stemMix" class="stems"></div>
+      </details>
       <div class="sidebar-foot">
         <button id="btnAudioLoad" class="small">Load audio file…</button>
         <button id="btnStemsLoad" class="small" title="Pick several files at once: drums, bass, vocals, other/guitar… (named so)">Load stems…</button>
@@ -78,37 +90,43 @@
         <button id="btnAudioNudgeR" class="small" title="Chart is early: push it later by 50 ms">50ms ▸</button>
         <button id="btnAudioClear" class="small danger">Remove</button>
       </div>
+      <div class="sidebar-foot"><button id="btnWave" class="small primary" hidden title="See the recording as a waveform: drag the start flag, cut out stretches (non-destructive, undoable)">✂ Edit recording…</button></div>
+      <span id="editStatus" class="hint"></span>
       <input type="file" id="audioFile" accept=".mp3,.wav,.m4a,.ogg,.flac,audio/*" hidden>
       <input type="file" id="stemFiles" accept=".mp3,.wav,.m4a,.ogg,.flac,audio/*" multiple hidden>
       <span id="audioStatus" class="hint">No recording for this song — using synth drums + band.</span>
       <span id="health" class="hint health" title="Audio engine health: sample rate · decoded stems in memory · output latency · dropouts (audio clock falling behind the wall clock) in the last minute"></span>
     </div>
-    <h3>Drum kit</h3>
-    <select id="kitSelect" title="Drum sound"></select>
-    <label class="chk"><input type="checkbox" id="chkVintage" checked> Vintage bus (tape, room, glue)</label>
-    <span id="kitStatus" class="hint"></span>
-    <h3>Drum mix</h3>
-    <div class="mix">
-      <label>Master <input type="range" id="volMaster" min="0" max="1" step="0.01" value="0.8"></label>
-      <label>Kick <input type="range" id="volKick" min="0" max="1.5" step="0.01" value="1"></label>
-      <label>Snare <input type="range" id="volSnare" min="0" max="1.5" step="0.01" value="0.9"></label>
-      <label>Hats <input type="range" id="volHat" min="0" max="1.5" step="0.01" value="0.6"></label>
-      <label>Cymbals <input type="range" id="volCym" min="0" max="1.5" step="0.01" value="0.7"></label>
-      <label>Toms <input type="range" id="volTom" min="0" max="1.5" step="0.01" value="0.9"></label>
-      <label>Cowbell/perc <input type="range" id="volPerc" min="0" max="1.5" step="0.01" value="0.8"></label>
-      <label>Click (in-ears) <input type="range" id="volClick" min="0" max="1.5" step="0.01" value="0"></label>
-    </div>
-    <label class="chk"><input type="checkbox" id="chkFollowerAudio"> Follower plays drums too</label>
-    <h3>Band (bass · keys · guitar)</h3>
-    <div class="mix band">
-      <label>Bass <select id="bandBass"></select></label>
-      <label>Keys <select id="bandKeys"></select></label>
-      <label>Guitar <select id="bandGtr"></select></label>
-      <label>Bass level <input type="range" id="volBass" min="0" max="1.5" step="0.01" value="0.9"></label>
-      <label>Keys level <input type="range" id="volKeys" min="0" max="1.5" step="0.01" value="0.5"></label>
-      <label>Guitar level <input type="range" id="volGtr" min="0" max="1.5" step="0.01" value="0.6"></label>
-      <p class="hint">Follows the chord chart. Saved per song; a section can override with <code>"band": {"bass": "pump", "keys": "organ", "gtr": "off"}</code> in Edit song JSON.</p>
-    </div>
+    <details id="synthPanel" class="fold">
+      <summary><h3>Synth drums &amp; band <span class="hint" id="synthPanelHint"></span></h3></summary>
+      <h3>Drum kit</h3>
+      <select id="kitSelect" title="Drum sound"></select>
+      <label class="chk"><input type="checkbox" id="chkVintage" checked> Vintage bus (tape, room, glue)</label>
+      <span id="kitStatus" class="hint"></span>
+      <h3>Drum mix</h3>
+      <div class="mix">
+        <label>Master <input type="range" id="volMaster" min="0" max="1" step="0.01" value="0.8"></label>
+        <label>Kick <input type="range" id="volKick" min="0" max="1.5" step="0.01" value="1"></label>
+        <label>Snare <input type="range" id="volSnare" min="0" max="1.5" step="0.01" value="0.9"></label>
+        <label>Hats <input type="range" id="volHat" min="0" max="1.5" step="0.01" value="0.6"></label>
+        <label>Cymbals <input type="range" id="volCym" min="0" max="1.5" step="0.01" value="0.7"></label>
+        <label>Toms <input type="range" id="volTom" min="0" max="1.5" step="0.01" value="0.9"></label>
+        <label>Cowbell/perc <input type="range" id="volPerc" min="0" max="1.5" step="0.01" value="0.8"></label>
+        <label>Click (in-ears) <input type="range" id="volClick" min="0" max="1.5" step="0.01" value="0"></label>
+        <label>Count-in sticks <input type="range" id="volCount" min="0" max="1.5" step="0.01" value="1"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="chkFollowerAudio"> Follower plays drums too</label>
+      <h3>Band (bass · keys · guitar)</h3>
+      <div class="mix band">
+        <label>Bass <select id="bandBass"></select></label>
+        <label>Keys <select id="bandKeys"></select></label>
+        <label>Guitar <select id="bandGtr"></select></label>
+        <label>Bass level <input type="range" id="volBass" min="0" max="1.5" step="0.01" value="0.9"></label>
+        <label>Keys level <input type="range" id="volKeys" min="0" max="1.5" step="0.01" value="0.5"></label>
+        <label>Guitar level <input type="range" id="volGtr" min="0" max="1.5" step="0.01" value="0.6"></label>
+        <p class="hint">Follows the chord chart. Saved per song; a section can override with <code>"band": {"bass": "pump", "keys": "organ", "gtr": "off"}</code> in Edit song JSON.</p>
+      </div>
+    </details>
     <h3>Cues (in-ears)</h3>
     <div class="mix cues">
       <label>Click <input type="range" id="cueClick" min="0" max="1.5" step="0.01" value="0"></label>
@@ -118,9 +136,9 @@
     </div>
     <h3>Foot pedal</h3>
     <div class="pedal">
-      <div class="pedalrow"><span>Left · loop this section</span><button id="pedalLearnL" class="small">Learn</button><code id="pedalKeyL">—</code></div>
-      <div class="pedalrow"><span>Right · next song</span><button id="pedalLearnR" class="small">Learn</button><code id="pedalKeyR">—</code></div>
-      <p class="hint" id="pedalHint">A Bluetooth pedal is just a keyboard: press Learn, then tap the pedal button. Single taps only; holding a button does nothing extra.</p>
+      <div class="pedalrow"><span>Left</span><select id="pedalActL" class="pedalact"></select><button id="pedalLearnL" class="small">Learn</button><code id="pedalKeyL">—</code></div>
+      <div class="pedalrow"><span>Right</span><select id="pedalActR" class="pedalact"></select><button id="pedalLearnR" class="small">Learn</button><code id="pedalKeyR">—</code></div>
+      <p class="hint" id="pedalHint">A Bluetooth pedal is just a keyboard. Most send the arrow keys, which is what these start on — pick what each side should do above. If yours sends something else, press Learn and tap the pedal. Single taps only; holding a button does nothing extra.</p>
     </div>
     <h3>MIDI</h3>
     <div class="midi">
@@ -135,15 +153,18 @@
       <input type="file" id="midiFile" accept=".mid,.midi,audio/midi" hidden>
       <p class="hint" id="midiInfo">Export writes drums (GM channel 10), a reference chord track, tempo and section markers for any DAW. Import a .mid with a drum track to play a real transcription instead of the grooves.</p>
     </div>
-  </aside>
+  </div>
+</aside>
 
   <section class="stage">
     <div class="nowbar">
       <div class="now-section" id="nowSection">—</div>
+      <div class="now-key" id="nowKey" hidden></div>
       <div class="now-chord" id="nowChord">—</div>
       <div class="now-next">Next: <span id="nextSection">—</span> <span id="nextIn"></span></div>
       <div class="beats" id="beats"></div>
       <div class="bar-counter" id="barCounter">Bar — / —</div>
+      <div class="bar-counter setbadge" id="setBadge" hidden></div>
       <div class="now-lyric" id="nowLyric"></div>
       <div class="next-lyric" id="nextLyric"></div>
     </div>
@@ -159,6 +180,80 @@
   </section>
 </main>
 
+<section id="pageSets" class="page" hidden>
+  <div class="page-in wide">
+    <div class="page-head">
+      <h1>Sets <span class="page-sub">running orders for a show</span></h1>
+      <div class="page-actions">
+        <select id="setPick" title="Which set"></select>
+        <button id="btnNewSet" class="small">+ New set</button>
+        <button id="btnRenameSet" class="small" title="Rename this set">Rename</button>
+        <button id="btnDeleteSet" class="small danger" title="Delete this set">Delete</button>
+      </div>
+    </div>
+    <div class="twocol">
+      <div class="col-main">
+        <label class="chk setlive"><input type="checkbox" id="chkSetLive"> <b>Use live</b> <span class="hint">the pedal's next-song and ⏭ walk this order and stop at the end</span></label>
+        <ol id="setList" class="songlist setlist"></ol>
+        <p class="hint" id="setTotal"></p>
+      </div>
+      <aside class="col-side">
+        <h3>Add from the library</h3>
+        <input id="setAdd" class="search" placeholder="Type to search…">
+        <ul id="setAddList" class="songlist addlist"></ul>
+        <p class="hint">Drag a song in the list to reorder it. ✕ takes it out of the set — the song stays in your library.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="pageSync" class="page" hidden>
+  <div class="page-in wide">
+    <div class="page-head">
+      <h1>Sync words <span id="syncSongName" class="page-sub"></span></h1>
+      <div class="page-actions">
+        <button id="syncApply" class="small primary" disabled>Save timing</button>
+        <button id="syncRevert" class="small" disabled>Revert</button>
+        <button id="syncEven" class="small" title="Spread every line evenly across its section — the starting point when nothing is known">Spread evenly</button>
+      </div>
+    </div>
+    <div class="twocol">
+      <div class="col-main">
+        <div class="syncbar">
+          <button id="syncTap" class="primary big">Tap — next line</button>
+          <button id="syncPlay" class="small">▶ From this line</button>
+          <button id="syncBack" class="small" title="Back four bars">⏪ 4</button>
+        <button id="syncGuessJump" class="small" title="Jump to the next line the transcriber could not find — those are the ones worth your ear" hidden>Next guess</button>
+        </div>
+        <ol id="syncLines" class="synclines"></ol>
+      </div>
+      <aside class="col-side">
+        <div class="nowbox">
+          <div class="nowbox-bar"><span id="syncBar">—</span><small>bar</small></div>
+          <div class="nowbox-meta"><b id="syncSec">—</b><span id="syncTime">0:00</span></div>
+          <div class="prog"><div id="syncProg" class="prog-in"></div></div>
+          <div class="nowbox-line" id="syncNowLine">—</div>
+        </div>
+        <h3>Monitor</h3>
+        <label class="chk" title="While you are syncing, every stem plays and the voice is pushed up so you can hear the words. Your per-song mix is untouched and comes back when you leave this page."><input type="checkbox" id="syncMonitor" checked> <b>Hear the whole mix</b></label>
+        <label>Voice <input type="range" id="syncVox" min="0" max="1.5" step="0.01" value="1.2"></label>
+        <label>Everything else <input type="range" id="syncBed" min="0" max="1.5" step="0.01" value="0.7"></label>
+        <p class="hint">The backing normally plays with the voice muted. Here it is turned up so you can place the lines by ear.</p>
+        <h3>Keys</h3>
+        <ul class="keys">
+          <li><kbd>space</kbd> stamp the next line</li>
+          <li><kbd>◂</kbd> <kbd>▸</kbd> on a row, nudge it a bar</li>
+          <li>tap a row to make it next</li>
+        </ul>
+        <p class="hint" id="syncCount"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- chord shape popover: tap any chord to see how it is played -->
+<div id="chordPop" class="chordpop" hidden><div id="chordPopBody"></div><div class="chordpop-foot"><button id="chordPopJump" class="small">Jump here</button><button id="chordPopClose" class="small">Close</button></div></div>
+
 <!-- Mixer panel -->
 <section id="mixerPanel" class="mixer-panel" hidden>
   <div class="mix-head">
@@ -169,20 +264,32 @@
     <select id="mixOutput" title="Output device"></select>
     <span id="mixStatus" class="pill">interface not open</span>
     <label class="chk"><input type="checkbox" id="mixAuto"> Auto-start</label>
+    <label class="chk" title="Let a song put its own effect on the strip you sing through, and change it section by section. Off until you say so — a studio reverb at full wet on a stage mic is a feedback loop."><input type="checkbox" id="mixVoxOn"> <b>Mic effects</b></label>
+    <label class="prm" title="How far any song is allowed to take your voice. Everything the song asks for is scaled by this, so one knob rides the whole night down if a room starts ringing."><span>Amount</span><input type="range" id="mixVoxAmt" min="0" max="1" step="0.05" value="0.7"><b id="mixVoxAmtV">70%</b></label>
+    <span id="mixVoxLatency" class="pill" title="What the mic costs you end to end: the interface, this app, and the output buffer. Under about 10 ms is inaudible; past 20 ms you will hear yourself late."></span>
+    <label class="chk persong" title="Tick this and the mixer as it is right now — every strip's EQ, gate, pitch fix, compressor, effects and fader — is kept for this song and comes back whenever the song loads. Untick to go back to the base mixer for it."><input type="checkbox" id="mixPerSong"> <b>Save for this song</b> <span id="mixPerSongInfo" class="hint"></span></label>
+    <label class="prm trim" title="How far the sound lags the app. The browser reports what the audio hardware is holding; add to it by ear if the PA, a wireless pair or a desk delay puts the room further behind. Nudge until the highlighted line changes exactly when you hear the words.">
+      <span>Sound delay</span>
+      <input type="range" id="audioTrim" min="-100" max="500" step="5" value="0">
+      <b id="audioTrimV">auto</b>
+    </label>
     <button id="mixClose" class="small" style="margin-left:auto">Close ✕</button>
   </div>
-  <p class="hint mix-hint">Open this on the <b>computer</b> at <code>http://localhost:8080</code> in Chrome or Edge (they can pick the output device and give you all interface inputs; Safari and remote addresses only give a stereo pair). Turn <b>off</b> Direct Monitor on the interface if you want to hear the processed sound. Each strip: Trim → HPF → EQ → Gate → Compressor → Reverb send → Pan → Fader. Drums run through the same master and limiter.</p>
+  <p class="hint mix-hint">Open this on the <b>computer</b> at <code>http://localhost:8080</code> in Chrome or Edge (they can pick the output device and give you all interface inputs; Safari and remote addresses only give a stereo pair). Turn <b>off</b> Direct Monitor on the interface if you want to hear the processed sound. Each strip: Trim → HPF → EQ → Gate → Compressor → Reverb send → Pan → Fader. StageDrums (the backing track and drums) has its own level, apart from the live inputs' master.</p>
   <div class="mix-body">
     <div id="strips" class="strips"></div>
     <div class="master">
-      <div class="grp-title">Master</div>
+      <div class="grp-title" title="Everything StageDrums plays: the recording's stems and the synth drums / band. Separate from your live channels.">StageDrums</div>
+      <div class="meter"><div class="lvl" id="backingLvl"></div></div>
+      <label class="prm"><span>Level</span><input type="range" id="mixBacking" min="-60" max="6" step="1" value="0"><b id="mixBackingV">0 dB</b></label>
+      <div class="grp-title">Live inputs</div>
       <div class="meter"><div class="lvl" id="masterLvl"></div><div class="gr" id="masterGr"></div></div>
       <label class="prm"><span>Master</span><input type="range" id="mixMaster" min="-30" max="6" step="1" value="0"><b id="mixMasterV">0 dB</b></label>
       <div class="grp-title">Reverb</div>
       <label class="prm"><span>Decay</span><input type="range" id="mixRevDecay" min="0.3" max="6" step="0.1" value="1.8"><b id="mixRevDecayV">1.8 s</b></label>
       <label class="prm"><span>Tone</span><input type="range" id="mixRevTone" min="1500" max="12000" step="100" value="5000"><b id="mixRevToneV">5.0k</b></label>
       <label class="prm"><span>Return</span><input type="range" id="mixRevReturn" min="-40" max="6" step="1" value="0"><b id="mixRevReturnV">0 dB</b></label>
-      <p class="hint">Limiter on the master is always on (−1 dB ceiling). Red on a meter = clipping range.</p>
+      <p class="hint">Limiter on the live-inputs master is always on (−1 dB ceiling). Red on a meter = clipping range.</p>
     </div>
   </div>
 </section>
@@ -256,13 +363,45 @@ Here comes the sun..."></textarea>
     <div class="fxhead">
       <label class="chk"><input type="checkbox" id="fxEnabled"> On</label>
       <label class="fxint">Intensity <input type="range" id="fxIntensity" min="0" max="1" step="0.01" value="0.75"> <span id="fxIntensityVal">75%</span></label>
-      <label>Preset <select id="fxPreset"><option value="">choose…</option></select></label>
-      <label>Add <select id="fxAdd"><option value="">effect…</option></select></label>
+      <label>Add preset <select id="fxPreset"><option value="">choose…</option></select></label>
+      <label>Add effect <select id="fxAdd"><option value="">choose…</option></select></label>
+      <label class="chk" id="fxReplaceRow" hidden title="Off: this song's effects go on top of your everyday mic effects. On: only this song's effects (none at all if the list is empty)."><input type="checkbox" id="fxReplace"> Replace my everyday mic effects in this song</label>
     </div>
     <div id="fxChain" class="fxchain"></div>
-    <p class="hint">Saved with the song and loaded with it. The intensity knob scales every effect toward "off" together, so a preset can be dialled back without editing it. Order matters: filters before the drive keep the low end clean.</p>
+    <p class="hint" id="fxHint">Saved with the song and loaded with it. The intensity knob scales every effect toward "off" together, so a preset can be dialled back without editing it. Order matters: filters before the drive keep the low end clean.</p>
     <div class="actions">
       <button id="fxClear" type="button" class="small danger">Remove all</button>
+      <button value="ok" class="primary">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Waveform editor (wave-editor.js): trim the start, cut out stretches. Nothing is re-rendered. -->
+<dialog id="dlgWave">
+  <form method="dialog" class="dlg wide wavedlg">
+    <h2>Edit recording · <span id="wvTitle"></span></h2>
+    <div class="wvtools">
+      <button type="button" id="wvHear" class="small" title="Hear the recording from the cursor, exactly as recorded (space)">▶ Hear from cursor</button>
+      <button type="button" id="wvPlayEdit" class="small" title="Play the edited song from the cursor's bar, through any cuts (no count-in)">▶ Play edit</button>
+      <button type="button" id="wvStop" class="small">■ Stop</button>
+      <label class="chk" title="Hear the whole record (vocals and guitar too), which makes it easier to find your place. Untick to hear the backing as it plays on stage."><input type="checkbox" id="wvVocals" checked> whole record</label>
+      <span class="wvsep"></span>
+      <button type="button" id="wvCut" class="small primary" disabled title="Leave the selected bars out (Delete key)">✂ Cut selection</button>
+      <button type="button" id="wvRestore" class="small" disabled title="Put the selected stretch back">Restore</button>
+      <button type="button" id="wvUndo" class="small" disabled title="Undo (⌘Z)">↶ Undo</button>
+      <button type="button" id="wvRedo" class="small" disabled title="Redo (⇧⌘Z)">↷ Redo</button>
+      <span class="wvsep"></span>
+      <label>Snap <select id="wvSnap"><option value="bar">to bars</option><option value="section">to sections</option></select></label>
+      <button type="button" id="wvZoomOut" class="small" title="Zoom out (−)">−</button>
+      <button type="button" id="wvZoomIn" class="small" title="Zoom in (+)">+</button>
+      <button type="button" id="wvZoomAll" class="small">Whole song</button>
+    </div>
+    <canvas id="wvOverview" class="wvover"></canvas>
+    <canvas id="wvMain" class="wvmain"></canvas>
+    <p class="hint" id="wvInfo"></p>
+    <p class="hint">Drag the green <b>start</b> flag to where the song should begin; the count-in counts into the first bar after it (hold ⌥ Option while dragging to place it between bar lines, e.g. to keep a pickup when there's no count-in). Drag across the waveform to select bars, then <b>Cut</b>. Click a red cut to select it and <b>Restore</b> it. Your recording files are never changed.</p>
+    <div class="actions">
+      <button type="button" id="wvReset" class="small danger">Remove all edits</button>
       <button value="ok" class="primary">Done</button>
     </div>
   </form>
@@ -282,14 +421,17 @@ Here comes the sun..."></textarea>
 </dialog>
 
 <script src="drums.js"></script>
+<script src="edit.js"></script>
 <script src="effects.js"></script>
 <script src="pitch.js"></script>
+<script src="chords.js"></script>
 <script src="parser.js"></script>
 <script src="sync.js"></script>
 <script src="midi.js"></script>
 <script src="instruments.js"></script>
 <script src="mixer.js"></script>
 <script src="mixer-ui.js"></script>
+<script src="wave-editor.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

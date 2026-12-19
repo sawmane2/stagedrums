@@ -1,0 +1,423 @@
+{
+ "id": "radiohead-fake-plastic-trees",
+ "title": "Fake Plastic Trees",
+ "artist": "Radiohead (The Bends, 1995)",
+ "bpm": 74,
+ "time": "4/4",
+ "groove": "ballad",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "ballad",
+   "bars": [
+    "A"
+   ],
+   "fill": false,
+   "crash": false,
+   "lyrics": "",
+   "sheet": "A  F#m7",
+   "sheetBars": [
+    1
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "A",
+    "A",
+    "A",
+    "E",
+    "D",
+    "A",
+    "A",
+    "A",
+    "D",
+    "D",
+    "A",
+    "E",
+    "E",
+    "D"
+   ],
+   "lyrics": "A green plastic watering can\nFor a fake Chinese rubber plant\nIn the fake plastic earth\nThat she bought from a rubber man\nIn a town full of rubber plans\nTo get rid of itself",
+   "sheet": "A                               F#m7\n    A green plastic watering can\n                      E      D\nFor a fake Chinese rubber plant\n              A     D\nIn the fake plastic earth\nA                                    F#m7\n    That she bought from a rubber man\n                     E      D\nIn a town full of rubber plans\n       A        D\nTo get rid of itself",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    1,
+    5,
+    2,
+    1,
+    2
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Chorus",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "Bm7",
+    "A",
+    "Bm7",
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "lyrics": "It wears her out..\nIt wears her out..\nIt wears her out..\nIt wears her out",
+   "sheet": "             Bm7\nIt wears her out..\n             A\nIt wears her out..\n             Bm7\nIt wears her out..\n             A\nIt wears her out",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    1,
+    4
+   ],
+   "guessed": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "D",
+    "D",
+    "D",
+    "D",
+    "A",
+    "A",
+    "F#m7",
+    "E",
+    "D",
+    "D",
+    "D",
+    "A",
+    "A"
+   ],
+   "lyrics": "She lives with a broken man\nA cracked polystyrene man\nWho just crumbles and burns\nHe used to do surgery\nFor girls in the eighties\nBut gravity always wins",
+   "sheet": "A                              F#m7\n    She lives with a broken man\n                 E      D\nA cracked polystyrene man\n          A           D\nWho just crumbles and burns\nA                        F#m7\n    He used to do surgery\n                   E   D\nFor girls in the eighties\n            A     D\nBut gravity always wins",
+   "repeat": 1,
+   "sheetBars": [
+    6,
+    1,
+    5,
+    2,
+    1,
+    4
+   ],
+   "sheetLead": 4
+  },
+  {
+   "name": "Chorus",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "Bm",
+    "Bm",
+    "A",
+    "Asus4",
+    "Bm",
+    "A"
+   ],
+   "lyrics": "And it wears him out..\nIt wears him out..\nIt wears him out..\nIt weeeeeaaaars",
+   "sheet": "                 Bm\nAnd it wears him out..\n             A\nIt wears him out..\n             Bm\nIt wears him out..\n      Asus4     A\nIt weeeeeaaaars",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "sheetLead": 2,
+   "guessed": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "D",
+    "F#m7",
+    "F#m7",
+    "D",
+    "D",
+    "A",
+    "A",
+    "F#m7",
+    "D",
+    "D",
+    "A"
+   ],
+   "lyrics": "She looks like the real thing\nShe tastes like the real thing\nMy fake plastic love\nBut I can't help the feeling\nI could blow through the ceiling\nIf I just turn and run",
+   "sheet": "A                                F#m7\n    She looks like the real thing\n                      E    D\nShe tastes like the real thing\n          A     D\nMy fake plastic love\nA                               F#m7\n    But I can't help the feeling\n                          E   D\nI could blow through the ceiling\n         A         D\nIf I just turn and run",
+   "repeat": 1,
+   "sheetBars": [
+    5,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "sheetLead": 3
+  },
+  {
+   "name": "Chorus",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "Bm7",
+    "Bm7",
+    "A",
+    "Bm7",
+    "Bm7",
+    "Bm7"
+   ],
+   "lyrics": "And it wears me out\nIt wears me out\nIt wears me out\nIt wears me out",
+   "sheet": "                Bm7\nAnd it wears me out\n            A\nIt wears me out\n            Bm7\nIt wears me out\n            A\nIt wears me out",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Outro",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "Bm7",
+    "Bm7",
+    "Bm7",
+    "A",
+    "Bm7",
+    "Bm7",
+    "A",
+    "A",
+    "Bm7",
+    "Bm7",
+    "A",
+    "A"
+   ],
+   "lyrics": "And if I could be who you wanted\nIf I could be who you wanted\nAll the time..\nAll the time..",
+   "sheet": "               Bm7\nAnd if I could be who you wanted\n           A\nIf I could be who you wanted\n     Bm7\nAll the time..\n     A\nAll the time..\nBm7   A",
+   "repeat": 1,
+   "sheetBars": [
+    5,
+    2,
+    1,
+    2,
+    2
+   ],
+   "guessed": [
+    2,
+    3
+   ],
+   "sheetLead": 3
+  },
+  {
+   "name": "Outro 2",
+   "groove": "ballad",
+   "fill": false,
+   "bars": [
+    "D",
+    "A",
+    "E",
+    "Bm7",
+    "D",
+    "A",
+    "A",
+    "D"
+   ],
+   "added": "fit_chart",
+   "fade": true
+  }
+ ],
+ "rev": 17,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "audio": {
+  "stems": {
+   "drums": "local/audio/radiohead-fake-plastic-trees/drums.mp3",
+   "bass": "local/audio/radiohead-fake-plastic-trees/bass.mp3",
+   "guitar": "local/audio/radiohead-fake-plastic-trees/guitar.mp3",
+   "other": "local/audio/radiohead-fake-plastic-trees/other.mp3",
+   "vocals": "local/audio/radiohead-fake-plastic-trees/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   0.0,
+   1.221,
+   4.484,
+   7.746,
+   11.009,
+   14.271,
+   17.534,
+   20.715,
+   23.873,
+   27.031,
+   30.235,
+   33.602,
+   36.87,
+   40.15,
+   43.343,
+   46.652,
+   49.903,
+   53.153,
+   56.404,
+   59.701,
+   62.952,
+   66.203,
+   69.396,
+   72.705,
+   75.955,
+   79.183,
+   82.428,
+   85.673,
+   88.959,
+   92.221,
+   95.466,
+   98.705,
+   101.973,
+   105.271,
+   108.521,
+   111.766,
+   115.023,
+   118.303,
+   121.594,
+   124.845,
+   128.084,
+   131.457,
+   134.737,
+   137.999,
+   141.25,
+   144.501,
+   147.728,
+   150.939,
+   154.125,
+   157.423,
+   160.708,
+   163.977,
+   167.187,
+   170.449,
+   173.752,
+   177.015,
+   180.289,
+   183.51,
+   186.767,
+   190.047,
+   193.321,
+   196.618,
+   199.869,
+   203.166,
+   206.452,
+   209.691,
+   213.0,
+   216.25,
+   219.501,
+   222.729,
+   225.98,
+   229.23,
+   232.574,
+   235.848,
+   239.018,
+   242.309,
+   245.612,
+   248.851,
+   252.166,
+   255.359,
+   258.667,
+   261.866,
+   265.157,
+   268.408,
+   271.676,
+   274.91,
+   278.195,
+   281.649,
+   284.958,
+   288.325
+  ],
+  "fills": [
+   25,
+   28,
+   33,
+   35,
+   38,
+   49,
+   72,
+   81
+  ],
+  "grid": {
+   "attack_ms": -9.5
+  },
+  "firstSound": 0.0,
+  "level": {
+   "db": 7.2,
+   "lufs": -25.2,
+   "peak": -7.4,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 0.68,
+  "notes": [
+   "68% of the words were found \u2014 usable, but give it one listen."
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Chorus\": 10 -> 7 bars (starts bar 16)",
+    "\"Verse 2\": 14 -> 19 bars (starts bar 23)",
+    "\"Chorus\": 10 -> 6 bars (starts bar 42)",
+    "\"Verse 3\": 15 -> 16 bars (starts bar 48)",
+    "\"Outro 2\": 7 -> 8 bars (starts bar 82)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": -1,
+  "scale": 0,
+  "why": "in key: diatonic A, long exposed falsetto notes; key mode helps them land"
+ }
+}

@@ -22,7 +22,7 @@
       this.comp.connect(ctx.destination);
       this.setBus('vintage');
       this.bus = {};
-      for (const name of ['kick', 'snare', 'hat', 'cym', 'tom', 'perc', 'click']) {
+      for (const name of ['kick', 'snare', 'hat', 'cym', 'tom', 'perc', 'click', 'count']) {
         const g = ctx.createGain(); g.connect(this.master); this.bus[name] = g;
       }
       this.bus.click.gain.value = 0;
@@ -191,6 +191,22 @@
       }
       const n = this._noiseSrc(t, 0.012); const nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 2500; nf.Q.value = 1;
       const ng = this._env(t, 0.25 * v, 0.012); n.connect(nf); nf.connect(ng); ng.connect(lp);
+    }
+    /**
+     * A drummer's count: two hickory sticks knocked together. Synthesized so it sounds the same on every
+     * kit, and on its own bus (Drum mix → Count-in) so pulling the hats down doesn't lose the count.
+     * The wood is a few stiff, quickly damped modes over a very short crack of noise.
+     */
+    sticks(t, accent = false) {
+      const ctx = this.ctx, v = accent ? 1 : 0.82, out = this.bus.count;
+      const tune = 1 + (Math.random() - 0.5) * 0.02;
+      for (const [fr, amp, dec] of [[2380, 1, 0.045], [3610, 0.6, 0.03], [5150, 0.32, 0.018], [1210, 0.35, 0.025]]) {
+        const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = fr * tune;
+        const g = this._env(t, 0.42 * v * amp, dec);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + dec * 4 + 0.02);
+      }
+      const n = this._noiseSrc(t, 0.02); const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 1.4;
+      const ng = this._env(t, 0.9 * v, 0.006); n.connect(bp); bp.connect(ng); ng.connect(out);
     }
     click(t, accent = false) {
       const ctx = this.ctx;
@@ -419,6 +435,33 @@
   }
 
   // ---------- Transport / scheduler ----------
+  /**
+   * Where the song's sound begins, in seconds: the first moment the whole band (every stem, muted or not —
+   * a part the band plays live still starts the song) comes up out of the file's leading silence.
+   * Measured on 10 ms windows against the loud part of the first 40 s, at -40 dB, and it has to stay up
+   * for 30 ms so a click or a breath of tape noise doesn't count.
+   */
+  function songStart(stems, from = 0) {
+    // `from`: where the song now begins (a trimmed start, waveform editor) — measure the entry from there
+    const bufs = []; for (const v of Object.values(stems)) for (const b of v) if (b) bufs.push(b);
+    if (!bufs.length) return from;
+    const sr = bufs[0].sampleRate, win = Math.round(sr * 0.01), off = Math.max(0, Math.round(from * sr));
+    const len = Math.min(Math.round(sr * 40), ...bufs.map(b => b.length - off)), n = Math.floor(len / win);
+    if (n < 4) return from;
+    const chans = bufs.map(b => b.getChannelData(0));
+    const rms = new Float32Array(n);
+    for (let w = 0; w < n; w++) {
+      let acc = 0;
+      for (let i = off + w * win, e = i + win; i < e; i += 2) { let x = 0; for (const c of chans) x += c[i]; acc += x * x; }
+      rms[w] = Math.sqrt(acc / (win / 2));
+    }
+    const sorted = Array.from(rms).sort((x, y) => x - y), ref = sorted[Math.floor(n * 0.99)];
+    if (!(ref > 0)) return from;
+    const thr = ref * Math.pow(10, -40 / 20);
+    for (let w = 0; w < n - 3; w++) if (rms[w] > thr && rms[w + 1] > thr && rms[w + 2] > thr) return from + w * 0.01;
+    return from;
+  }
+
   class Transport {
     constructor(kit) {
       this.kit = kit; this.ctx = kit.ctx;
@@ -430,11 +473,19 @@
       this.onLive = null;  // callback when hold/extra/queued change
       this.countIn = true; this.audible = true; this.humanize = true;
       this.lookahead = 0.12; this.tick = 25;
+      this.seamFade = 0.03;  // crossfade (each side) at a cut made in the waveform editor
+      this._cut = null; this._startSec = 0;
+      this.latency = 0;   // seconds of output delay to subtract when reporting the position
       this.onBar = null; this.onBeat = null; this.onStop = null; this.onAnchor = null;
       this._timer = null;
       this._anchor = null; // {bar, ctxTime, bpm}
     }
-    setSong(song) { this.song = song; this.tl = buildTimeline(song); this.bpm = song.bpm || 120; if (this.audio) this.setAudio(null); }
+    setSong(song) {
+      const changed = !this.song || this.song.id !== song.id;
+      this.song = song; this.tl = buildTimeline(song); this.bpm = song.bpm || 120; if (this.audio) this.setAudio(null);
+      // a different song starts at the top: the bar you stopped the last one on is not a place in this one
+      if (changed) { this._pausedPos = 0; this.hold = false; this.extra = 0; this.queued = null; }
+    }
     /**
      * Audio backing mode: play a real recording (an AudioBuffer, e.g. the song with the vocals removed) instead of
      * synthesized drums + band. `barTimes` = seconds into the recording where each bar starts (total+1 entries,
@@ -457,7 +508,7 @@
         if (!bt.length) bt.push(last);
         while (bt.length < total + 1) { last += spb; bt.push(last); }
       }
-      this._aGain = this.ctx.createGain(); this._aLevel = a.gain ?? 1; this._aGain.gain.value = this._aLevel; this._aGain.connect(this.ctx.destination);
+      this._aGain = this.ctx.createGain(); this._aLevel = a.gain ?? 1; this._aGain.gain.value = this._aLevel; this._aGain.connect(this.out || this.ctx.destination); // out = the mixer's StageDrums fader
       this.fadeOut = +(a.fadeOut || 0); this._fading = false;
       const gains = {}, fxIn = {}; const mix = a.mix || {};
       for (const k of Object.keys(stems)) {
@@ -465,7 +516,8 @@
         const i = this.ctx.createGain(); i.connect(g); fxIn[k] = i; // effect chains are inserted between fxIn and the fader (pre-fader)
       }
       const duration = Math.max(...Object.values(stems).map(v => Math.max(...v.map(b => b.duration))));
-      this.audio = { stems, gains, fxIn, fx: {}, barTimes: bt, name: a.name || '', duration, buffer: stems[Object.keys(stems)[0]][0] };
+      this.audio = { stems, gains, fxIn, fx: {}, barTimes: bt, name: a.name || '', duration, buffer: stems[Object.keys(stems)[0]][0], firstSound: +(a.firstSound || 0) };
+      this.audio.songStart = songStart(stems, this._startSec || 0);
       this.fills = (a.fills || []).filter(b => b >= 0 && b < total); // bars of the recording that contain a drum fill
     }
     setAudioGain(g) { this._aLevel = g; if (this._aGain && !this._fading) this._aGain.gain.value = g; }
@@ -497,12 +549,102 @@
       const mix = this.stemMixFor(bar) || {};
       for (const k of Object.keys(this.audio.gains)) if (mix[k] != null) this.setStemGain(k, mix[k], when);
     }
+    /**
+     * The effect the song wants on the *singer* through this section — not on the recording, on the
+     * live mic. Rides on the same bar line as the stem mix, so a verse that wants a telephone filter
+     * and a chorus that wants it gone are one chart, not two pedal presses.
+     */
+    applyVoxFx(bar, when) {
+      if (!this.voxFxFor || !this.onVoxFx) return;
+      const spec = this.voxFxFor(bar);
+      const key = spec ? JSON.stringify(spec) : '';
+      if (key === this._voxKey) return;          // nothing changed at this boundary; leave the mic alone
+      this._voxKey = key;
+      this.onVoxFx(spec || null, when);
+    }
     /** Shift every bar time by `sec` (nudge the chart against the recording). */
     nudgeAudio(sec) { if (this.audio) this.audio.barTimes = this.audio.barTimes.map(t => t + sec); }
     /** Duration of bar `b` in seconds (audio mode uses the recording's real bar lengths). */
     barSec(b) {
       if (this.audio) { const bt = this.audio.barTimes; b = Math.max(0, Math.min(bt.length - 2, b)); return Math.max(0.2, bt[b + 1] - bt[b]); }
       return this.secPerBar();
+    }
+    /**
+     * How long to count for. A count-in is a tempo reference — four clicks that tell the room what is
+     * coming — so it has to be a bar of the *song*, not a bar of the grid. Bar 1 is the single least
+     * reliable measurement in a recording: it is where the beat tracker has the least to go on, and on
+     * Fake Plastic Trees it came out at 1.23s against a 3.26s song. Counting that bar gives four quick
+     * clicks and then an apparent wait for the band. The median of the bars around where we are
+     * starting is the tempo a person would count, and it survives one bad bar.
+     */
+    countBar(from = 0) {
+      if (!this.audio) return this.secPerBar();
+      const bt = this.audio.barTimes, n = bt.length - 1;
+      const a = Math.max(0, Math.min(n - 1, from)), b = Math.min(n, a + 8);
+      const lens = [];
+      for (let i = a; i < b; i++) lens.push(bt[i + 1] - bt[i]);
+      if (!lens.length) return this.barSec(from);
+      lens.sort((x, y) => x - y);
+      return Math.max(0.2, lens[lens.length >> 1]);
+    }
+    /**
+     * Where a counted-in start actually begins. The count ends and the song should sound on the very next
+     * beat — but bar 1 of the grid is measured from the drums, and on some records the band doesn't come
+     * in on it: Jolene, Cowpoke and Holding Out for a Hero all sit a full beat of silence after their bar
+     * line, so a count went "1, 2, 3, 4, (nothing), song". Here the silent beats are skipped in whole beats
+     * of the grid, so the record's own pulse still lines up with the count. An entry on an off-beat (the
+     * "and" of 1) is left where it is: that half beat is the music, not silence.
+     * Returns {bar, beats, shift}: start the chart at `bar`, with `beats` (= `shift` seconds) of it
+     * already gone when the count ends. Only from the top of the song.
+     */
+    countLead(from = 0) {
+      const none = { bar: from, beats: 0, shift: 0 };
+      const top = this._top();
+      if (!this.audio || from !== top || !this.tl) return none;
+      const bt = this.audio.barTimes, nb = this.tl.sig.beats, start = this.audio.songStart || 0;
+      const beat = this.barSec(top) / nb, d = (start - bt[top]) / beat;
+      if (!(d > 0.7)) return none;
+      const r = Math.round(d), k = Math.abs(d - r) <= 0.3 ? r : Math.floor(d);
+      const bar = top + Math.min(Math.floor(k / nb), Math.max(0, this.tl.total - 1 - top)), beats = k - (bar - top) * nb;
+      if (this._cut && this._cut[bar]) return none;
+      if (beats < 0 || beats >= nb) return none;
+      return { bar, beats, shift: beats * this.barSec(bar) / nb };
+    }
+    /**
+     * Where the pickup in front of bar `top` starts in the recording, or null if there is none worth playing.
+     * Only the stems you can hear count (the parts the band plays live are muted and shouldn't start the
+     * song), and only real sound: within 20 dB of how loud the song is once it's going, held for 20 ms —
+     * not the -40 dB tape hiss `songStart` notices. Across the library the grids put beat 1 where the kick
+     * lands hardest, so what sits up to `maxBeats` in front of it is a pickup, not a misplaced bar line.
+     * Longer than that is an uncharted intro, which the count still skips.
+     */
+    pickup(top, maxBeats = 2.25) {
+      const a = this.audio; if (!a || !this.tl) return null;
+      const bt0 = a.barTimes[top], beat = this.barSec(top) / this.tl.sig.beats;
+      const lo = Math.max(this._startSec || 0, bt0 - maxBeats * beat, 0);
+      if (!(bt0 - lo > 0.08)) return null;
+      const bufs = [];
+      for (const k of Object.keys(a.stems)) { const g = a.gains && a.gains[k]; if (g && g.gain.value < 0.001) continue; for (const b of a.stems[k]) if (b) bufs.push(b); }
+      if (!bufs.length) return null;
+      const sr = bufs[0].sampleRate, win = Math.round(sr * 0.005), i0 = Math.round(lo * sr), i1 = Math.round((bt0 + 2 * this.barSec(top)) * sr);
+      const chans = bufs.map(b => b.getChannelData(0)), end = Math.min(i1, ...bufs.map(b => b.length));
+      const n = Math.floor((end - i0) / win); if (n < 8) return null;
+      const e = new Float32Array(n);
+      for (let w = 0; w < n; w++) { let acc = 0; for (let i = i0 + w * win, j = i + win; i < j; i += 2) { let x = 0; for (const c of chans) x += c[i]; acc += x * x; } e[w] = acc; }
+      const tail = Array.from(e.subarray(Math.floor((bt0 - lo) * sr / win))).sort((x, y) => x - y);
+      const ref = tail[Math.floor(tail.length * 0.99)] || 0, thr = ref * 0.01;   // -20 dB in power
+      // the song has to be going at bar 1 (louder than -40 dBFS); on a record that's still near-silent there,
+      // whatever is "20 dB down" is tape noise
+      if (!(ref / (win / 2) > 1e-4)) return null;
+      for (let w = 0; w < n - 4; w++) {
+        const t = lo + w * win / sr; if (t > bt0 - 0.08) return null;
+        if (e[w] > thr && e[w + 1] > thr && e[w + 2] > thr && e[w + 3] > thr) {
+          // already sounding where the window opens: that's a longer intro running through, not a pickup
+          if (w === 0 && lo > Math.max(0, this._startSec || 0) + 0.001) return null;
+          return Math.max(lo, t - 0.02);
+        }
+      }
+      return null;
     }
     setBpm(bpm) {
       bpm = Math.min(240, Math.max(40, bpm));
@@ -520,16 +662,28 @@
     secPerBar() { return this.secPerStep() * this.tl.sig.steps; }
 
     /** Fractional bar position (may be negative during count-in). */
+    /**
+     * Where the music is *at the speakers*, as a fractional bar.
+     *
+     * ctx.currentTime is the scheduling clock: it is already counting the audio the hardware has
+     * been handed but has not played yet. Over an interface or a Bluetooth pair that buffer is
+     * tens to hundreds of milliseconds deep, so a chart driven straight off currentTime runs ahead
+     * of what the room hears, and the recording sounds late. `latency` pulls the reported position
+     * back by the output delay (plus the player's own trim for a PA), so the highlight, the iPad
+     * and the sound in the room are the same moment.
+     */
     position(ctxTime) {
       if (!this.playing || !this._anchor) return this._pausedPos || 0;
-      const t = ctxTime ?? this.ctx.currentTime;
+      const t = (ctxTime ?? this.ctx.currentTime) - (this.latency || 0);
       const a = this._anchor;
       const barSec = a.barSec || this.secPerBar();
+      if (this._countEnd && t < this._countEnd) return Math.max(-1, (t - this._countEnd) / (this._countDur || barSec)); // count-in progress (-1..0)
       if (a.countIn && t < a.ctxTime) return (t - a.ctxTime) / barSec; // negative: count-in progress (-1..0)
       if (this.audio && this._aSegs && this._aSegs.length) {
         // map ctx time → recording time (via the playing segment) → fractional bar (via barTimes)
         let seg = this._aSegs[0]; for (const s of this._aSegs) if (s.ctx <= t) seg = s;
-        if (t < seg.ctx) return Math.max(-1, (t - seg.ctx) / barSec); // still counting in
+        if (t < seg.ctx) return this._anchor.countIn ? Math.max(-1, (t - seg.ctx) / barSec)
+                                                     : this._barAt(seg.offset);   // sound not out yet
         return Math.min(this.tl.total, this._barAt(seg.offset + (t - seg.ctx)));
       }
       let pos = a.bar + (t - a.ctxTime) / barSec;
@@ -538,21 +692,29 @@
     }
     /** Fractional bar at a time in the recording (audio mode). */
     _barAt(sec) {
-      const bt = this.audio.barTimes; let lo = 0, hi = bt.length - 2;
+      const bt = this.audio.barTimes;
+      if (sec <= bt[0]) return this._top();       // in the lead-in: the chart waits on the first bar
+      let lo = 0, hi = bt.length - 2;
       while (lo < hi) { const m = (lo + hi + 1) >> 1; if (bt[m] <= sec) lo = m; else hi = m - 1; }
-      return lo + (sec - bt[lo]) / Math.max(0.2, bt[lo + 1] - bt[lo]);
+      // a cut bar is never "where we are": in a trimmed lead-in, or the few ms of crossfade at a seam,
+      // the chart waits on the next bar that plays
+      if (this._cut && this._cut[lo]) return Math.min(this.tl ? this.tl.total : lo, this._keptFrom(lo));
+      return lo + Math.min(0.9999, (sec - bt[lo]) / Math.max(0.2, bt[lo + 1] - bt[lo]));
     }
     /**
      * Start (or re-start at a seek) the recording at ctx time `when`, from `offset` seconds into it.
      * `keys` limits it to some stems — that's how a fill is spliced in: the drums jump to a bar the drummer
      * filled while the rest of the band carries on. Every start/stop is crossfaded so seams don't click.
      */
-    _aStart(when, offset, keys) {
+    _aStart(when, offset, keys, xf) {
       const all = !keys;
       if (all && this._fading) { const g = this._aGain.gain; g.cancelScheduledValues(when); g.setValueAtTime(g.value, when); g.linearRampToValueAtTime(this._aLevel, when + 0.05); this._fading = false; }
       keys = keys || Object.keys(this.audio.stems);
       this._aSrc = this._aSrc || {};
-      const fade = 0.012;
+      const fade = xf || 0.012;
+      // A seam (a cut made in the waveform editor) is a true crossfade centred on the bar line: the new
+      // side starts `fade` early from `fade` before its bar line, so both sides are at half level on the line.
+      const pre = xf ? Math.min(fade, Math.max(0, when - this.ctx.currentTime), offset) : 0;
       for (const k of keys) {
         for (const old of (this._aSrc[k] || [])) { try { old.g.gain.setValueAtTime(old.g.gain.value, Math.max(when - fade, this.ctx.currentTime)); old.g.gain.linearRampToValueAtTime(0, when + fade); old.src.stop(when + fade + 0.01); } catch (e) {} }
         const started = [];
@@ -562,12 +724,15 @@
           const g = this.ctx.createGain();
           g.gain.setValueAtTime(0, Math.max(when - fade, 0)); g.gain.linearRampToValueAtTime(1, when + fade);
           src.connect(g); g.connect(this.audio.fxIn[k]);
-          src.start(Math.max(when, this.ctx.currentTime), Math.max(0, offset));
+          src.start(Math.max(when - pre, this.ctx.currentTime), Math.max(0, offset - pre));
           started.push({ src, g });
         }
         this._aSrc[k] = started;
       }
-      if (all) { this._aSegs.push({ ctx: when, offset }); if (this._aSegs.length > 4) this._aSegs.shift(); }
+      // Record when the sound *actually* starts, not when we asked for it. If the schedule time has
+      // already gone by — a resume, a stall, a slow first decode — the source starts now, and a
+      // segment claiming the earlier time would leave the chart permanently ahead of the recording.
+      if (all) { this._aSegs.push({ ctx: Math.max(when, this.ctx.currentTime), offset }); if (this._aSegs.length > 4) this._aSegs.shift(); }
     }
     _aStop() {
       for (const k of Object.keys(this._aSrc || {})) for (const o of (this._aSrc[k] || [])) { try { o.src.stop(); } catch (e) {} }
@@ -581,7 +746,7 @@
     /** True when the pass ends at `bar` and the transport will loop or jump instead of carrying straight on. */
     _willTurnAround(bar) {
       const tl = this.tl, sec = tl.sections[tl.bars[bar].section];
-      if (bar !== sec.end - 1) return false;
+      if (bar !== this._secEnd(sec) - 1) return false;
       return this.hold || this.extra > 0 || !!this.queued;
     }
     /** Integer bar the transport is in (or about to enter during count-in / when stopped). */
@@ -602,7 +767,7 @@
     /** Queue a section: plays when the current section ends (or at the next bar if now=true). */
     queueSection(section, now = false) {
       if (section < 0 || section >= this.tl.sections.length) return;
-      if (!this.playing) { this._pausedPos = this.tl.sections[section].start; if (this.onBar) this.onBar(this._pausedPos); return; }
+      if (!this.playing) { this._pausedPos = Math.min(this.tl.total - 1, this._secFirst(this.tl.sections[section])); if (this.onBar) this.onBar(this._pausedPos); return; }
       this.queued = { section, now: !!now }; if (now) { this.hold = false; this.extra = 0; }
       this._liveChanged();
     }
@@ -619,31 +784,96 @@
     /** Called when the scheduler leaves bar `prev` and has tentatively advanced to this._bar. Returns true if it moved non-linearly. */
     _resolveBoundary(prev) {
       const tl = this.tl; const sec = tl.sections[tl.bars[prev].section];
+      this._seam = false;
       if (this.queued && this.queued.now) {
-        this._bar = tl.sections[this.queued.section].start; this.queued = null; this._fire(() => this._liveChanged(), null, this._nextStepTime); return true;
+        this._bar = this._secFirst(tl.sections[this.queued.section]); this.queued = null; this._fire(() => this._liveChanged(), null, this._nextStepTime); return true;
       }
-      if (this._bar >= sec.end) {
-        if (this.hold) { this._bar = sec.start; return true; }
-        if (this.extra > 0) { this.extra--; this._bar = sec.start; this._fire(() => this._liveChanged(), null, this._nextStepTime); return true; }
-        if (this.queued) { this._bar = tl.sections[this.queued.section].start; this.queued = null; this._fire(() => this._liveChanged(), null, this._nextStepTime); return true; }
+      // Cut bars (waveform editor) are never played: a section "ends" after its last bar that plays,
+      // so Hold and +1 loop what is left of it, and running on skips straight across the cut.
+      const next = this._keptFrom(this._bar);
+      if (next >= this._secEnd(sec)) {
+        if (this.hold) { this._bar = this._secFirst(sec); return true; }
+        if (this.extra > 0) { this.extra--; this._bar = this._secFirst(sec); this._fire(() => this._liveChanged(), null, this._nextStepTime); return true; }
+        if (this.queued) { this._bar = this._secFirst(tl.sections[this.queued.section]); this.queued = null; this._fire(() => this._liveChanged(), null, this._nextStepTime); return true; }
       }
+      if (next !== this._bar) { this._bar = next; this._seam = true; return true; }
       return false;
     }
+    /**
+     * Waveform-editor edit, already mapped to bars: `cut[b]` = 1 for bars that don't play, `startSec` = where
+     * the recording may begin (a trimmed start; seconds of transport time, i.e. after a tempo change).
+     */
+    setEdit(e) {
+      const cut = e && e.cut && Array.prototype.some.call(e.cut, x => x) ? Uint8Array.from(e.cut) : null;
+      this._cut = cut; this._startSec = Math.max(0, +(e && e.startSec) || 0);
+      if (this.audio) this.audio.songStart = songStart(this.audio.stems, this._startSec);
+      if (!this.playing && this.tl && cut && cut[this._pausedPos | 0]) this._pausedPos = Math.min(this.tl.total - 1, this._keptFrom(this._pausedPos | 0));
+    }
+    /** First bar at or after `b` that plays (tl.total if none). */
+    _keptFrom(b) { const c = this._cut, n = this.tl ? this.tl.total : b; if (!c) return b; while (b < n && c[b]) b++; return b; }
+    /** The song's first bar that plays. */
+    _top() { return this._cut ? this._keptFrom(0) : 0; }
+    /** First bar of a section that plays (the next section's, if all of it is cut). */
+    _secFirst(sec) { return this._keptFrom(sec.start); }
+    /** One past the last bar of a section that plays (sec.start if none does). */
+    _secEnd(sec) { const c = this._cut; if (!c) return sec.end; let e = sec.end; while (e > sec.start && c[e - 1]) e--; return e; }
+    /** Seconds of recording still to play from the start of bar `b`, cut bars left out. */
+    _remain(b) { let s = 0; for (let i = b; i < this.tl.total; i++) if (!(this._cut && this._cut[i])) s += this.barSec(i); return s; }
 
     start(fromBar = 0) {
       if (!this.tl || !this.tl.total) return;
-      if (this.ctx.state === 'suspended') this.ctx.resume();
+      // Resuming is asynchronous, and the clock does not move while suspended. Scheduling against a
+      // frozen currentTime and then waiting a few hundred milliseconds for the hardware to come up
+      // is how the recording ends up behind the chart for the whole song. Wait for it, then start.
+      if (this.ctx.state !== 'running') {
+        if (this._resuming) return;
+        this._resuming = true;
+        Promise.resolve(this.ctx.resume()).catch(() => {}).then(() => { this._resuming = false; this.start(fromBar); if (this.onStart) this.onStart(); });
+        return;
+      }
       this.stop(true);
       this.playing = true;
-      const now = this.ctx.currentTime + 0.05;
+      // A little ahead of the clock so the first sound is scheduled, not late — but only a little: every
+      // millisecond here is a millisecond between pressing play and hearing anything.
+      const now = this.ctx.currentTime + 0.02;
+      // counted in from the top: skip whole beats of silence between bar 1 and where the band comes in
+      fromBar = this._keptFrom(Math.max(0, fromBar | 0));
+      if (fromBar >= this.tl.total) fromBar = this._top();
+      if (fromBar >= this.tl.total) { this.playing = false; return; }
+      const top = this._top(), atTop = fromBar === top, startSec = this._startSec || 0;
+      const lead = this.countIn && this.audio ? this.countLead(fromBar) : { bar: fromBar, beats: 0, shift: 0 };
+      fromBar = lead.bar; this._lead = lead;
       this._bar = this.countIn ? -1 : fromBar; this._step = 0;
       this._nextStepTime = now;
       this._countFrom = fromBar; this._barHits = null; this.queued = null;
-      const firstBar = this.barSec(fromBar);
-      this._anchor = { bar: fromBar, ctxTime: this.countIn ? now + firstBar : now, bpm: this.bpm, countIn: this.countIn, barSec: firstBar };
+      const firstBar = this.countIn ? this.countBar(fromBar) : this.barSec(fromBar);
+      this._countDur = this.countIn ? firstBar : 0; this._countEnd = this.countIn ? now + firstBar : 0;
+      // Whatever is on the tape before the drummer's first hit — a pickup, a held chord, a count-off —
+      // is part of the song, and the bar grid is measured from the hit. Played from the top, that lead-in
+      // has to go somewhere: with no count-in the grid waits for it, and with a count-in it plays under
+      // the clicks, so either way bar 1 lands on the downbeat instead of a beat ahead of it.
+      // Played from the top without a count, the recording starts where its sound starts: many files open
+      // with a second or two of nothing, and pressing play into silence feels like the app lagging.
+      // And when the band doesn't come in until after bar 1's line (Jolene: half a second in), play starts
+      // where the band does — the chart is already that far into bar 1 when the sound arrives.
+      // A trimmed start (waveform editor) moves "the top": bar `top` and the recording from `startSec`.
+      // Whatever sits between the flag and that bar line is the lead-in, under exactly the rules above.
+      const bt0 = this.audio ? (this.audio.barTimes[top] || 0) : 0, ss = this.audio ? (this.audio.songStart || 0) : 0;
+      const fs = (top === 0 && !startSec) ? (this.audio && this.audio.firstSound || 0) : startSec + 0.02;
+      const skip = (this.audio && atTop && !this.countIn)
+        ? (ss > bt0 + 0.05 ? ss - 0.02 : Math.max(startSec ? Math.max(0, startSec - 0.005) : 0, Math.min(fs - 0.02, bt0 - 0.02))) : 0;
+      const leadIn = (this.audio && atTop) ? Math.max(0, bt0 - skip) : 0;
+      const into = (this.audio && atTop && !this.countIn) ? Math.max(0, skip - bt0) : 0;   // seconds of bar 1 already gone
+      this._skipUntil = this.countIn ? this._countEnd : (into ? now : 0);
+      this._anchor = { bar: fromBar, ctxTime: this.countIn ? now + firstBar - lead.shift : now + leadIn - into, bpm: this.bpm, countIn: this.countIn, barSec: firstBar, countShift: lead.beats };
       if (this.audio) {
-        this._aSegs = []; this._aSrc = null; this._aNextBarCtx = now; this._aPrev = null; this._aSec = null; this._aFill = false; this._fading = false;
-        if (!this.countIn) this._aStart(now, this.audio.barTimes[fromBar]);
+        this._aSegs = []; this._aSrc = null; this._aNextBarCtx = now + (this.countIn ? 0 : leadIn - into); this._aPrev = null; this._aSec = null; this._aFill = false; this._fading = false;
+        // Starting at the top means starting the recording at the top. The bar grid is measured from
+        // the drums, so bar 1 is wherever the drummer first hits — not where the music begins. Seeking
+        // to it threw away whatever came before: a pickup, a held chord, a count-off. Every song in
+        // the library was losing between half a bar and two bars off the front. From bar 0 we play the
+        // file from its beginning and let the chart sit on bar 1 until the downbeat arrives.
+        if (!this.countIn) this._aStart(now, atTop ? skip : this.audio.barTimes[fromBar]);
         this._emitAnchor();
         this._timer = setInterval(() => this._scheduleAudio(), this.tick);
         this._scheduleAudio();
@@ -659,7 +889,7 @@
       if (this.band) this.band.stopAll();
       this._pausedPos = this.playing ? Math.max(0, Math.floor(this.position())) : (this._pausedPos || 0);
       if (this.audio) { this._aStop(); if (this._fading) { const g = this._aGain.gain; g.cancelScheduledValues(0); g.value = this._aLevel; this._fading = false; } }
-      this.playing = false; this._follow = false;
+      this.playing = false; this._follow = false; this._voxKey = undefined; this._countEnd = 0; this._skipUntil = 0;
       if (this._timer) clearInterval(this._timer); this._timer = null;
       if (!silent && this.onStop) this.onStop();
       if (!silent) this._emitAnchor();
@@ -696,16 +926,21 @@
           if (anchorCtxTime > now) this._anchor = prevAnchor; // position() keeps reading from the bar we are actually in
           return;
         }
-        const start = countIn ? anchorCtxTime - barSec : anchorCtxTime;
+        // a count that skips silent beats (countShift) ends that many beats after the chart's bar line
+        const shift = countIn ? Math.max(0, state.countShift || 0) : 0; this._fShift = shift;
+        const start = countIn ? anchorCtxTime + shift * beatSec - barSec : anchorCtxTime;
+        this._countEnd = countIn ? start + barSec : 0; this._countDur = barSec;
         let beatsAhead = Math.max(0, Math.ceil((now - start) / beatSec));
         this._fNext = start + beatsAhead * beatSec; this._fBarSec = barSec;
-        if (countIn) { if (beatsAhead < sig.beats) { this._fBar = -1; this._fBeat = beatsAhead; } else { this._fBar = state.anchorBar; this._fBeat = beatsAhead - sig.beats; } }
+        this._fEnter = false;
+        if (countIn) { if (beatsAhead < sig.beats) { this._fBar = -1; this._fBeat = beatsAhead; } else { this._fBar = state.anchorBar; this._fBeat = beatsAhead - sig.beats + shift; } }
         else { this._fBar = state.anchorBar + Math.floor(beatsAhead / sig.beats); this._fBeat = beatsAhead % sig.beats; }
         if (!this._follow || !this._timer) { if (this._timer) clearInterval(this._timer); this._timer = setInterval(() => this._scheduleFollow(), this.tick); }
         this._follow = true; this.playing = true;
         return;
       }
       if (this._follow) { this._follow = false; if (this._timer) { clearInterval(this._timer); this._timer = null; } }
+      this._countEnd = 0;
       let bar, step;
       if (countIn) {
         const startCtx = anchorCtxTime - this.secPerBar();
@@ -730,8 +965,12 @@
       if (this.onAnchor) this.onAnchor({
         playing: this.playing, bpm: this.bpm, hold: this.hold, extra: this.extra, queued: this.queued,
         anchorBar: this._anchor ? this._anchor.bar : (this._pausedPos || 0),
-        anchorCtxTime: this._anchor ? this._anchor.ctxTime : this.ctx.currentTime,
+        // Send the moment the bar is *heard*, not the moment it was handed to the hardware. The iPad
+        // makes no sound of its own, so it cannot know the computer's output delay; putting it into
+        // the anchor means every follower lines up with the room without knowing anything about it.
+        anchorCtxTime: (this._anchor ? this._anchor.ctxTime : this.ctx.currentTime) + (this.latency || 0),
         countIn: !!(this._anchor && this._anchor.countIn),
+        countShift: this._anchor && this._anchor.countIn ? (this._anchor.countShift || 0) : 0,
         barSec: this._anchor && this._anchor.barSec ? this._anchor.barSec : undefined,
         audio: !!this.audio || undefined,
         pausedPos: this._pausedPos || 0,
@@ -744,16 +983,33 @@
       // schedule a little further ahead than followers do, so our per-bar anchors reach them before they place that bar
       while (this._aNextBarCtx < this.ctx.currentTime + this.lookahead + 0.1) {
         const t = this._aNextBarCtx;
-        if (this._bar < 0) { // count-in: one bar of clicks at the tempo of the first bar
-          const dur = this.barSec(this._countFrom), beat = dur / sig.beats;
+        if (this._bar < 0) { // count-in: one bar of clicks at the song's tempo where we are starting
+          const dur = this.countBar(this._countFrom), beat = dur / sig.beats;
           for (let b = 0; b < sig.beats; b++) {
-            if (this.audible) this.kit.hit('H', b === 0 ? 'X' : 'x', t + b * beat);
+            if (this.audible) this.kit.sticks(t + b * beat, b === 0);
             this.kit.click(t + b * beat, b === 0);
             this._fire(this.onBeat, b, t + b * beat, -1);
           }
           this._fire(this.onBar, -1, t);
-          this._bar = this._countFrom; this._aNextBarCtx = t + dur;
-          this._aStart(t + dur, bt[this._countFrom]);
+          const lead = this._lead || { beats: 0, shift: 0 };
+          this._countEnd = this._skipUntil = t + dur; this._countDur = dur;
+          this._bar = this._countFrom; this._aNextBarCtx = t + dur - lead.shift;
+          // A count-in *is* the pickup: you count the band in and the band comes in. So the count ends
+          // and the song starts, and whatever sits on the tape in front of bar 1 does not sound under
+          // the clicks. Treating that material as a pickup worth playing was wrong — across this
+          // library it is a beat and a half on the median song and three beats on plenty of them,
+          // which is not a pickup, it is the tracker's idea of where bar 1 begins. Only the downbeat's
+          // own attack is taken early, so the first note is not clipped off its own front.
+          // When silent beats are being skipped (countLead), the beat the band comes in on is what lands
+          // on the count's downbeat; a note that leans in just ahead of it still gets its front.
+          const down = (bt[this._countFrom] || 0) + lead.shift;
+          let from = Math.max(0, down - Math.min(down, 0.06));
+          if (this._countFrom === this._top() && this._startSec) from = Math.max(from, Math.min(down, this._startSec));
+          if (lead.beats && this.audio.songStart > 0) from = Math.max(0, Math.min(from, this.audio.songStart - 0.02));
+          // A real pickup (up to a couple of beats of music in front of a bar 1 that is right) plays under the
+          // end of the count, so the count lands on the song's "1" instead of cutting its first notes off.
+          else if (this._countFrom === this._top()) { const pu = this.pickup(this._countFrom); if (pu != null) from = Math.min(from, pu); }
+          this._aStart(t + dur - (down - from), from);
           continue;
         }
         // a bar line is about to pass (within lookahead): decide NOW what starts there, so Hold / +1 / Go / queue
@@ -761,7 +1017,7 @@
         if (this._aPrev != null) {
           this._nextStepTime = t;
           const jumped = this._resolveBoundary(this._aPrev);
-          if (this._bar < tl.total && (jumped || this._bar !== this._aPrev + 1)) this._aStart(Math.max(t, this.ctx.currentTime), bt[this._bar]);
+          if (this._bar < tl.total && (jumped || this._bar !== this._aPrev + 1)) this._aStart(Math.max(t, this.ctx.currentTime), bt[this._bar], null, this._seam ? this.seamFade : 0);
           this._aPrev = null;
         }
         if (this._bar >= tl.total) { for (const k of Object.keys(this._aSrc || {})) for (const o of (this._aSrc[k] || [])) { try { o.src.stop(t + 0.05); } catch (e) {} } this._fire(() => this.stop(), null, t); return; }
@@ -769,17 +1025,19 @@
         // per-song fade-out: once the end of the recording is within `fadeOut` seconds and nothing will loop or jump,
         // ramp the backing level down so a studio fade doesn't end in a hard cut
         if (this.fadeOut > 0) {
-          const end = bt[tl.total], startsFade = end - bt[this._bar] <= this.fadeOut + 0.01;
+          const left = this._cut ? this._remain(this._bar) : bt[tl.total] - bt[this._bar], startsFade = left <= this.fadeOut + 0.01;
           if (startsFade && !this._willTurnAround(this._bar) && !this._fading) {
-            const g = this._aGain.gain; g.cancelScheduledValues(t); g.setValueAtTime(this._aLevel, t); g.linearRampToValueAtTime(0.0005, t + (end - bt[this._bar]));
+            const g = this._aGain.gain; g.cancelScheduledValues(t); g.setValueAtTime(this._aLevel, t); g.linearRampToValueAtTime(0.0005, t + left);
             this._fading = true;
           }
         }
         // per-section stem mix: ramp at the bar line whenever the section changes (and on the first bar / after a jump)
         const secNow = tl.bars[this._bar].section;
-        if (secNow !== this._aSec) { this.applyStemMix(this._bar, t); this._aSec = secNow; }
-        this._fire(this.onBar, this._bar, t);
-        for (let b = 0; b < sig.beats; b++) { this.kit.click(t + b * beat, b === 0); this._fire(this.onBeat, b, t + b * beat, this._bar); }
+        if (secNow !== this._aSec) { this.applyStemMix(this._bar, t); this.applyVoxFx(this._bar, t); this._aSec = secNow; }
+        // the beats of a skipped lead (countLead) pass under the count: they're not played or shown twice
+        const ce = this._skipUntil || 0;
+        this._fire(this.onBar, this._bar, Math.max(t, ce));
+        for (let b = 0; b < sig.beats; b++) { const tb = t + b * beat; if (tb < ce - 0.005) continue; this.kit.click(tb, b === 0); this._fire(this.onBeat, b, tb, this._bar); }
         // Fills: when this bar is the last of a pass that will loop, borrow a bar the drummer actually filled
         // (from this same recording) for the kit stems only — the band keeps playing this bar as written.
         const dk = this.fills && this.fills.length ? this._drumKeys() : null;
@@ -806,13 +1064,15 @@
         if (pa && pa.ctx <= t + beatSec / 2) {
           this._fAnch.shift();
           if (pa.ctx < t - beatSec / 2) continue; // stale duplicate
+          if (pa.ctx < (this._countEnd || 0) - 0.01) continue; // a bar line under the count (silent beats skipped): the count carries on
           bar = pa.bar; beat = 0; t = Math.max(pa.ctx, now); this._fBarSec = pa.barSec;
           this._anchor = { bar, ctxTime: pa.ctx, bpm: this.bpm, barSec: pa.barSec };
         }
         if (bar >= this.tl.total) { this._fire(() => this.stop(), null, t); return; }
-        if (beat === 0) this._fire(this.onBar, bar, t);
+        if (beat === 0 || this._fEnter) this._fire(this.onBar, bar, t);
+        this._fEnter = false;
         this.kit.click(t, beat === 0); this._fire(this.onBeat, beat, t, bar);
-        beat++; if (beat >= sig.beats) { beat = 0; bar = bar < 0 ? this._countFrom : bar + 1; }
+        beat++; if (beat >= sig.beats) { this._fEnter = bar < 0; beat = bar < 0 ? (this._fShift || 0) : 0; bar = bar < 0 ? this._countFrom : bar + 1; }
         this._fBar = bar; this._fBeat = beat;
         this._fNext = t + (this._fBarSec || this.secPerBar()) / sig.beats;
       }
@@ -824,7 +1084,7 @@
         const t = this._nextStepTime;
         if (this._bar < 0) {
           // count-in bar: clicks on beats, always audible through master (not click bus)
-          if (this._step % sig.stepsPerBeat === 0 && this.audible) this.kit.hit('H', this._step === 0 ? 'X' : 'x', t);
+          if (this._step % sig.stepsPerBeat === 0 && this.audible) this.kit.sticks(t, this._step === 0);
           if (this._step % sig.stepsPerBeat === 0) this.kit.click(t, this._step === 0);
           if (this._step === 0) this._fire(this.onBar, this._bar, t);
           if (this._step % sig.stepsPerBeat === 0) this._fire(this.onBeat, this._step / sig.stepsPerBeat, t, this._bar);

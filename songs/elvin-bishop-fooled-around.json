@@ -1,0 +1,417 @@
+{
+ "id": "elvin-bishop-fooled-around",
+ "title": "Fooled Around And Fell In Love",
+ "artist": "Elvin Bishop",
+ "bpm": 76,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "D",
+    "F#m",
+    "C",
+    "G",
+    "D",
+    "F#m",
+    "C",
+    "G"
+   ],
+   "lyrics": "",
+   "sheet": "D F#m C G\nD F#m C G",
+   "sheetBars": [
+    4,
+    4
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "F#m",
+    "C",
+    "G",
+    "D",
+    "F#m",
+    "C",
+    "G"
+   ],
+   "lyrics": "I must have been through about a million girls\nI'd love 'em then I'd leave 'em alone\nI didn't care how much they cried, no sir\nTheir tears left me cold as a stone",
+   "sheet": "  D                              F#m\nI must have been through about a million girls\n    C                            G\nI'd love 'em then I'd leave 'em alone\nD                           F#m\nI didn't care how much they cried, no sir\n      C                       G\nTheir tears left me cold as a stone",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "F#m",
+    "C",
+    "G",
+    "D",
+    "F#m",
+    "C",
+    "G"
+   ],
+   "lyrics": "But then I fooled around and fell in love\nI fooled around and fell in love, yes I did\nI fooled around and fell in love\nI fooled around and fell in love",
+   "sheet": "           D                         F#m\nBut then I fooled around and fell in love\n  C                         G\nI fooled around and fell in love, yes I did\n  D                         F#m\nI fooled around and fell in love\n  C                         G\nI fooled around and fell in love",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "F#m",
+    "C",
+    "G",
+    "D",
+    "F#m",
+    "C",
+    "G"
+   ],
+   "lyrics": "It used to be when I'd see a girl that I liked\nI'd get out my book and write down her name\nBut when the grass got a little greener over on the other side\nI'd just tear out that page",
+   "sheet": "D                            F#m\nIt used to be when I'd see a girl that I liked\n    C                                 G\nI'd get out my book and write down her name\n             D                                      F#m\nBut when the grass got a little greener over on the other side\n         C             G\nI'd just tear out that page",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "F#m",
+    "C",
+    "G",
+    "D",
+    "F#m",
+    "C"
+   ],
+   "lyrics": "But then I fooled around and fell in love\nI fooled around and fell in love, yes I did\nI fooled around and fell in love\nI fooled around and fell in love",
+   "sheet": "           D                         F#m\nBut then I fooled around and fell in love\n  C                        G\nI fooled around and fell in love, yes I did\n  D                         F#m\nI fooled around and fell in love\n  C                         G\nI fooled around and fell in love",
+   "sheetBars": [
+    2,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Chorus 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "F#m",
+    "C",
+    "G",
+    "D",
+    "F#m",
+    "C"
+   ],
+   "lyrics": "But then I fooled around and fell in love\nI fooled around and fell in love, yes I did\nI fooled around and fell in love\nI fooled around and fell in love",
+   "sheet": "           D                         F#m\nBut then I fooled around and fell in love\n  C                        G\nI fooled around and fell in love, yes I did\n  D                         F#m\nI fooled around and fell in love\n  C                         G\nI fooled around and fell in love",
+   "sheetBars": [
+    2,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Solo",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "F#m",
+    "C",
+    "G",
+    "D",
+    "F#m",
+    "C",
+    "G",
+    "D",
+    "F#m",
+    "C",
+    "G",
+    "D",
+    "F#m",
+    "C",
+    "D"
+   ],
+   "lyrics": "",
+   "sheet": "D F#m C G\nD F#m C G",
+   "sheetBars": [
+    8,
+    8
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "C",
+    "D",
+    "C"
+   ],
+   "lyrics": "Free, on my own is the way I used to be\nAh, but since I met you baby, love's got a hold on me\nIt's got a hold on me now\nI can't let go of you baby",
+   "sheet": "D                            F#m\nFree, on my own is the way I used to be\nC                             G\nAh, but since I met you baby, love's got a hold on me\nD                     F#m\nIt's got a hold on me now\n  C                     G\nI can't let go of you baby",
+   "sheetBars": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Chorus 4",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "F#m",
+    "C",
+    "G",
+    "D",
+    "F#m",
+    "C",
+    "D"
+   ],
+   "lyrics": "But then I fooled around and fell in love\nI fooled around and fell in love, yes I did\nI fooled around and fell in love\nI fooled around and fell in love",
+   "sheet": "           D                         F#m\nBut then I fooled around and fell in love\n  C                         G\nI fooled around and fell in love, yes I did\n  D                         F#m\nI fooled around and fell in love\n  C                         G\nI fooled around and fell in love",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Chorus 5",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "D",
+    "F#m",
+    "C",
+    "G",
+    "D",
+    "F#m",
+    "C",
+    "D"
+   ],
+   "lyrics": "But then I fooled around and fell in love\nI fooled around and fell in love, yes I did\nI fooled around and fell in love\nI fooled around and fell in love",
+   "sheet": "           D                         F#m\nBut then I fooled around and fell in love\n  C                         G\nI fooled around and fell in love, yes I did\n  D                         F#m\nI fooled around and fell in love\n  C                         G\nI fooled around and fell in love",
+   "sheetBars": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "rock",
+   "fill": false,
+   "bars": [
+    "D",
+    "F#m",
+    "C",
+    "D"
+   ],
+   "fade": true
+  }
+ ],
+ "rev": 7,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "chartBars": 72,
+ "audio": {
+  "stems": {
+   "drums": "local/audio/elvin-bishop-fooled-around/drums.mp3",
+   "bass": "local/audio/elvin-bishop-fooled-around/bass.mp3",
+   "guitar": "local/audio/elvin-bishop-fooled-around/guitar.mp3",
+   "piano": "local/audio/elvin-bishop-fooled-around/piano.mp3",
+   "other": "local/audio/elvin-bishop-fooled-around/other.mp3",
+   "vocals": "local/audio/elvin-bishop-fooled-around/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   1.067,
+   4.266,
+   7.417,
+   10.596,
+   13.766,
+   16.946,
+   20.136,
+   23.336,
+   26.506,
+   29.696,
+   32.887,
+   36.097,
+   39.277,
+   42.436,
+   45.626,
+   48.817,
+   51.966,
+   55.156,
+   58.326,
+   61.536,
+   64.696,
+   67.907,
+   71.067,
+   74.237,
+   77.386,
+   80.576,
+   83.767,
+   86.937,
+   90.086,
+   93.276,
+   96.446,
+   99.636,
+   102.767,
+   105.946,
+   109.086,
+   112.267,
+   115.407,
+   118.586,
+   121.756,
+   124.916,
+   128.057,
+   131.227,
+   134.407,
+   137.587,
+   140.717,
+   143.857,
+   147.007,
+   150.207,
+   153.396,
+   156.587,
+   159.747,
+   162.927,
+   166.107,
+   169.297,
+   172.396,
+   175.567,
+   178.717,
+   181.907,
+   185.067,
+   188.237,
+   191.407,
+   194.597,
+   197.737,
+   200.907,
+   204.057,
+   207.257,
+   210.427,
+   213.587,
+   216.757,
+   219.947,
+   223.067,
+   226.267,
+   229.437,
+   232.617,
+   235.727,
+   238.877,
+   242.017,
+   245.167,
+   248.257,
+   251.396,
+   254.547,
+   257.696,
+   260.797,
+   263.896,
+   267.021,
+   270.146,
+   273.271
+  ],
+  "fills": [
+   11,
+   31,
+   33,
+   40,
+   61,
+   63,
+   67,
+   73
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 17.5,
+   "attack_ms": -11.3
+  },
+  "firstSound": 0.18,
+  "level": {
+   "db": 1.7,
+   "lufs": -19.7,
+   "peak": -1.4,
+   "target": -18.0
+  }
+ },
+ "capo": 3,
+ "check": {
+  "heard": 0.57,
+  "notes": [
+   "57% of the words were found \u2014 usable, but give it one listen.",
+   "length interpolated, not measured (no words to go on): Intro, Solo"
+  ],
+  "on": "2026-09-21",
+  "fit": {
+   "on": "2026-09-27",
+   "grid": "B",
+   "notes": [
+    "\"Solo\": 15 -> 16 bars (starts bar 47)",
+    "\"Verse 3\": 8 -> 4 bars (starts bar 63)",
+    "\"Chorus 4\": 7 -> 8 bars (starts bar 67)",
+    "\"Chorus 5\": 7 -> 8 bars (starts bar 75)",
+    "\"Outro\": 3 -> 4 bars (starts bar 83)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: D with C (flat 7), soulful falsetto; chromatic and gentle"
+ }
+}

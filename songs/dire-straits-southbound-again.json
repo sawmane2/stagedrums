@@ -1,0 +1,343 @@
+{
+ "id": "dire-straits-southbound-again",
+ "title": "Southbound Again",
+ "artist": "Dire Straits (Communiqu\u00e9, 1979)",
+ "bpm": 106,
+ "time": "4/4",
+ "groove": "shuffle",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "A5",
+    "A5",
+    "A5"
+   ],
+   "lyrics": "",
+   "sheet": "| A5 | A5 | A5 | A5 |",
+   "repeat": 1,
+   "sheetBars": [
+    3
+   ],
+   "syncStale": true
+  },
+  {
+   "name": "Verse 1",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "A7",
+    "G",
+    "D",
+    "A7",
+    "A7",
+    "D",
+    "A7",
+    "D",
+    "A7",
+    "A7",
+    "G",
+    "D",
+    "D",
+    "A7",
+    "A7",
+    "A7",
+    "A7",
+    "D",
+    "D",
+    "A7",
+    "A7"
+   ],
+   "lyrics": "Southbound again I don't know if I'm going or leaving home\nSouthbound again I don't know if I'm going or leaving home\nBoy got to be moving\nSeems like the boy is bound to roam",
+   "sheet": "A7               G                   D                A7\nSouthbound again I don't know if I'm going or leaving home\nA7               D                                    A7\nSouthbound again I don't know if I'm going or leaving home\n                    D\nBoy got to be moving\n                               A7\nSeems like the boy is bound to roam",
+   "repeat": 1,
+   "sheetBars": [
+    6,
+    5,
+    2,
+    8
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Verse 2",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "A7",
+    "G",
+    "A7",
+    "A7",
+    "D",
+    "G",
+    "G",
+    "D",
+    "A7"
+   ],
+   "lyrics": "Every single time I roll across the rolling River Tyne\nEvery single time I roll across the rolling River Tyne\nI get the same old feeling\nEvery time I'm moving down the line",
+   "sheet": "A7                  G               D             A7\nEvery single time I roll across the rolling River Tyne\nA7                  D                             A7\nEvery single time I roll across the rolling River Tyne\n                          D\nI get the same old feeling\n                               A7\nEvery time I'm moving down the line",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Instrumental",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "A7",
+    "A7",
+    "G",
+    "D",
+    "A7",
+    "A7",
+    "A7",
+    "D",
+    "A7",
+    "A7",
+    "A7",
+    "D",
+    "A7",
+    "A7",
+    "A5",
+    "A5",
+    "A5",
+    "A7",
+    "A7",
+    "G"
+   ],
+   "lyrics": "",
+   "sheet": "| A7 | A7 | G | D | A7 | A7 |\n| A7 | D | A7 | A7 |\n| A7 | D | A7 | A7 |\n| A5 | A5 | A5 | A5 |",
+   "repeat": 1,
+   "syncStale": true,
+   "sheetBars": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "A7",
+    "G",
+    "D",
+    "A7",
+    "A7",
+    "D",
+    "A7",
+    "D",
+    "A7",
+    "A7",
+    "G",
+    "D",
+    "A7"
+   ],
+   "lyrics": "Southbound again last night I felt like crying\nSouthbound again last night I felt like crying\nRight now I'm sick of living\nBut I'm going to keep on trying",
+   "sheet": "A7               G            D            A7\nSouthbound again last night I felt like crying\nA7               D                         A7\nSouthbound again last night I felt like crying\n                            D\nRight now I'm sick of living\n                            A7\nBut I'm going to keep on trying",
+   "repeat": 1,
+   "sheetBars": [
+    5,
+    5,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "A7",
+    "A7",
+    "A7",
+    "A7",
+    "A7",
+    "A7",
+    "A7",
+    "A7"
+   ],
+   "lyrics": "",
+   "sheet": "| A7 | A7 | A7 | A7 |",
+   "repeat": 1,
+   "syncStale": true,
+   "sheetBars": [
+    8
+   ]
+  },
+  {
+   "name": "Fade out",
+   "groove": "shuffle",
+   "fill": false,
+   "bars": [
+    "A7",
+    "A7",
+    "A7",
+    "A7",
+    "A7"
+   ],
+   "repeat": 1,
+   "fade": true
+  }
+ ],
+ "rev": 12,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "chartBars": 53,
+ "audio": {
+  "stems": {
+   "drums": "local/audio/dire-straits-southbound-again/drums.mp3",
+   "bass": "local/audio/dire-straits-southbound-again/bass.mp3",
+   "guitar": "local/audio/dire-straits-southbound-again/guitar.mp3",
+   "vocals": "local/audio/dire-straits-southbound-again/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Re-separated from a CD-quality FLAC (16-bit/44.1 kHz) from your purchase, 11 Oct 2026: Demucs htdemucs + hdemucs_mmi averaged, guitar/piano split by htdemucs_6s ratios, folded onto the stems this song already had. Previous stems (from a 128 kbps rip) kept in local/audio/<id>/v1/. The old copy ran about 0.25% fast (a video rip), so instead of cutting the new stems to fit, the chart's bar times and lyric times were mapped onto the CD by matching drum hits every 4 s (tools/remap_times.py).",
+  "barTimes": [
+   0.227,
+   2.536,
+   4.836,
+   7.139,
+   9.391,
+   11.694,
+   13.957,
+   16.26,
+   18.542,
+   20.806,
+   23.079,
+   25.312,
+   27.574,
+   29.838,
+   32.082,
+   34.324,
+   36.567,
+   38.825,
+   41.084,
+   43.358,
+   45.622,
+   47.875,
+   50.168,
+   52.441,
+   54.709,
+   56.987,
+   59.262,
+   61.535,
+   63.798,
+   66.063,
+   68.332,
+   70.598,
+   72.851,
+   75.124,
+   77.388,
+   79.657,
+   81.925,
+   84.228,
+   86.515,
+   88.795,
+   91.049,
+   93.302,
+   95.572,
+   97.849,
+   100.114,
+   102.37,
+   104.639,
+   106.896,
+   109.162,
+   111.405,
+   113.659,
+   115.906,
+   118.17,
+   120.373,
+   122.66,
+   124.931,
+   127.234,
+   129.499,
+   131.778,
+   134.046,
+   136.309,
+   138.586,
+   140.856,
+   143.12,
+   145.394,
+   147.67,
+   149.932,
+   152.195,
+   154.465,
+   156.741,
+   159.003,
+   161.262,
+   163.531,
+   165.803,
+   168.069,
+   170.33,
+   172.59,
+   174.847,
+   177.102,
+   179.356
+  ],
+  "fills": [
+   3,
+   6,
+   9,
+   16,
+   44,
+   48,
+   52,
+   59
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 22.5,
+   "attack_ms": -12.4
+  },
+  "firstSound": 0.156,
+  "level": {
+   "db": 3.4,
+   "lufs": -21.4,
+   "peak": -1.6,
+   "target": -18.0
+  },
+  "separation": "hq-1"
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Instrumental, Outro"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Verse 1\": 16 -> 21 bars (starts bar 4)",
+    "\"Verse 2\": 14 -> 9 bars (starts bar 25)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: A7 blues-rock, Knopfler talk-singing; chromatic and light"
+ }
+}

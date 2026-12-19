@@ -10,7 +10,7 @@ Pipeline (all local, all free):
   3. KIT        DrumSep the ensemble drums into kick / snare / toms / cymbals (they sum back to it).
   4. GRID       beat-track the drum stem for bar times, and score every bar for "the drummer filled here".
   5. ENCODE     VBR MP3 (mono where the stem is mono) into local/audio/<song-id>/, and update the song JSON.
-                The four kit parts replace the drums stem rather than adding to it.
+                The kit parts ship alongside the drums stem; the app loads them only when the kit is split.
 
 usage: prepare_song.py <song-json> <work-dir> [name] [--format flac|mp3-320|mp3-160]
        --format mp3-320 (default) matches the quality of the sources we get; flac is lossless but ~4x the size.
@@ -51,16 +51,21 @@ def encode(src, dst):
     keeps them a fraction of the size of the mix they came from without touching what you hear."""
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     x, sr = sf.read(src, dtype='float32', always_2d=True)
+    # Drums and the kit parts are the ones you solo and push hardest, and cymbals live in exactly the
+    # band a low bitrate throws away first. They keep their stereo image and get a much higher setting;
+    # the extra megabyte per song is nothing next to a soloed kit that swirls.
+    exposed = re.search(r'(drums|kick|snare|toms|cymbals)\.', os.path.basename(dst)) is not None
     mono = False
-    if x.shape[1] == 2:
+    if x.shape[1] == 2 and not exposed:
         mid, side = (x[:, 0] + x[:, 1]) / 2, (x[:, 0] - x[:, 1]) / 2
         mono = rms_db(side) - rms_db(mid) < -22        # nothing meaningful in the sides: fold to mono
     ch = ['-ac', '1'] if mono else []
+    q = '2' if exposed else '5'
     if FORMAT == 'flac':
         dst = re.sub(r'\.mp3$', '.flac', dst)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src] + ch + ['-codec:a', 'flac', '-compression_level', '5', dst], check=True)
     elif FORMAT == 'vbr':
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src] + ch + ['-codec:a', 'libmp3lame', '-q:a', '5', dst], check=True)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src] + ch + ['-codec:a', 'libmp3lame', '-q:a', q, dst], check=True)
     else:
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src] + ch + ['-codec:a', 'libmp3lame', '-b:a', FORMAT.split('-')[1] + 'k', dst], check=True)
     return os.path.basename(dst)
@@ -83,9 +88,13 @@ def main():
         run(['python3', '/home/claude/tools/split_other.py', f'{ens}/other.wav', six, f'{work}/split'])
         for p in ['guitar', 'piano', 'other']:
             if os.path.exists(f'{work}/split/{p}.wav'): os.replace(f'{work}/split/{p}.wav', f'{ens}/{p}.wav')
-    # kit parts
+    # kit parts — optional: without the DrumSep model the song simply ships the whole drums stem,
+    # and the app's "Split drums" box stays hidden for it rather than the whole run failing
     if not os.path.exists(f'{work}/ds/drumsep/drums/bombo.wav'):
-        run(['demucs', '-n', 'drumsep', '--repo', '/tmp/drumsep', '--segment', '20', '-j', '1', '-d', 'cpu', '-o', f'{work}/ds', f'{ens}/drums.wav'])
+        if os.path.exists('/tmp/drumsep'):
+            run(['demucs', '-n', 'drumsep', '--repo', '/tmp/drumsep', '--segment', '20', '-j', '1', '-d', 'cpu', '-o', f'{work}/ds', f'{ens}/drums.wav'])
+        else:
+            print('  (no DrumSep model here — shipping the drums stem without kick/snare/toms/cymbals)')
 
     # keep only stems that actually contain something
     stems = {}
@@ -103,7 +112,8 @@ def main():
     for esp, en in DRUMSEP.items():
         f = f'{work}/ds/drumsep/drums/{esp}.wav'
         if os.path.exists(f): kit[en] = base + 'kit/' + encode(f, f'{ROOT}/{base}kit/{en}.mp3')
-    if kit: stems.pop('drums', None)   # the four kit parts add back up to the drum stem — no need to ship both
+    # keep the drums stem as well as the kit parts: it is small (VBR, ~2 MB) and it means the common case decodes
+    # one buffer instead of four — memory, not disk, is what runs out on a laptop
     files = {}
     for p, f in stems.items(): files[p] = base + encode(f, f'{ROOT}/{base}{p}.mp3')
 
@@ -111,7 +121,8 @@ def main():
     a['stems'] = files
     if kit: a['kit'] = kit
     mix = a.get('mix', {}) or {}
-    for p in stems: mix.setdefault(p, 0 if p == 'vocals' else 1)
+    # the vocal and the guitar start silent: Dalton sings and plays guitar live
+    for p in stems: mix.setdefault(p, 0 if p in ('vocals', 'guitar', 'rhythm', 'lead', 'acoustic') else 1)
     a['mix'] = {p: mix[p] for p in stems}
     a['format'] = FORMAT
     a['note'] = ("Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the "

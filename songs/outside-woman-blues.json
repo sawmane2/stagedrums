@@ -2,7 +2,7 @@
  "id": "cream-outside-woman-blues",
  "title": "Outside Woman Blues",
  "artist": "Cream (Disraeli Gears, 1967)",
- "bpm": 113,
+ "bpm": 114,
  "time": "4/4",
  "groove": "baker-blues",
  "sections": [
@@ -12,7 +12,6 @@
    "crash": false,
    "fill": true,
    "bars": [
-    "E7",
     "E7",
     "E7",
     "E7"
@@ -35,6 +34,7 @@
     "E7",
     "B7",
     "B7",
+    "B7",
     "E7",
     "E7"
    ],
@@ -42,10 +42,11 @@
    "sheet": "        E\nIf you lose your money, great God, don't lose your mind\n       E\nIf you lose your money, great God, don't lose your mind\n            B7                                      E\nAnd if you lose your woman, please don't fool with mine",
    "lyrics": "If you lose your money, great God, don't lose your mind\nIf you lose your money, great God, don't lose your mind\nAnd if you lose your woman, please don't fool with mine",
    "sheetBars": [
-    4,
+    5,
     4,
     4
-   ]
+   ],
+   "sheetLead": 1
   },
   {
    "name": "Verse 2",
@@ -64,6 +65,7 @@
     "B7",
     "B7",
     "E7",
+    "E7",
     "E7"
    ],
    "notes": "Busier: more kick, tom answers, ghosts.",
@@ -73,7 +75,35 @@
     4,
     4,
     2,
-    2
+    3
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "baker-busy",
+   "crash": true,
+   "fill": true,
+   "bars": [
+    "E7",
+    "E7",
+    "E7",
+    "E7",
+    "E7",
+    "E7",
+    "E7",
+    "B7",
+    "B7",
+    "E7",
+    "E7",
+    "E7"
+   ],
+   "sheet": "           E\nWell, you can't watch your wife and your outside women, too\n             E\nYou know you can't watch your wife and your outside womens, too\n                  B7\nCause when you're out with your women, your wife will be at home,\n                                                              E\nCooking your food, doing your dirt, buddy what you trying to do?",
+   "lyrics": "Well, you can't watch your wife and your outside women, too\nYou know you can't watch your wife and your outside womens, too\nCause when you're out with your women, your wife will be at home,\nCooking your food, doing your dirt, buddy what you trying to do?",
+   "sheetBars": [
+    4,
+    3,
+    2,
+    3
    ]
   },
   {
@@ -93,37 +123,10 @@
     "B7",
     "B7",
     "E7",
+    "E7",
     "E7"
    ],
    "notes": "Jazz ride pattern, snare comping, swung. Baker opens up."
-  },
-  {
-   "name": "Verse 3",
-   "groove": "baker-busy",
-   "crash": true,
-   "fill": true,
-   "bars": [
-    "E7",
-    "E7",
-    "E7",
-    "E7",
-    "E7",
-    "E7",
-    "E7",
-    "E7",
-    "B7",
-    "B7",
-    "E7",
-    "E7"
-   ],
-   "sheet": "           E\nWell, you can't watch your wife and your outside women, too\n             E\nYou know you can't watch your wife and your outside womens, too\n                  B7\nCause when you're out with your women, your wife will be at home,\n                                                              E\nCooking your food, doing your dirt, buddy what you trying to do?",
-   "lyrics": "Well, you can't watch your wife and your outside women, too\nYou know you can't watch your wife and your outside womens, too\nCause when you're out with your women, your wife will be at home,\nCooking your food, doing your dirt, buddy what you trying to do?",
-   "sheetBars": [
-    4,
-    4,
-    2,
-    2
-   ]
   },
   {
    "name": "Verse 4 (reprise)",
@@ -137,10 +140,10 @@
     "E7",
     "E7",
     "E7",
-    "E7",
-    "E7",
     "B7",
     "B7",
+    "B7",
+    "E7",
     "E7",
     "E7"
    ],
@@ -162,15 +165,20 @@
    "bars": [
     "E7",
     "E7",
-    "E7",
-    "E7 . . B7"
+    "E7"
    ],
    "notes": "Riff out; end on the last hit together.",
    "sheet": "N.C.\nHmm Hmmm Hmm",
-   "lyrics": "Hmm Hmmm Hmm"
+   "lyrics": "Hmm Hmmm Hmm",
+   "sheetBars": [
+    3
+   ],
+   "guessed": [
+    0
+   ]
   }
  ],
- "rev": 8,
+ "rev": 19,
  "audio": {
   "stems": {
    "drums": "local/audio/cream-outside-woman-blues/drums.mp3",
@@ -187,91 +195,127 @@
   "mix": {
    "drums": 1,
    "bass": 1,
-   "guitar": 1,
+   "guitar": 0,
    "vocals": 0
   },
   "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
   "barTimes": [
-   0.255,
-   2.601,
-   4.778,
-   6.896,
-   8.975,
-   11.059,
-   13.131,
-   15.285,
-   17.374,
-   19.505,
-   21.618,
-   23.76,
-   25.861,
-   27.957,
-   30.006,
-   32.131,
-   34.162,
-   36.27,
-   38.365,
-   40.513,
-   42.638,
-   44.745,
-   46.835,
-   48.971,
-   51.101,
-   53.203,
-   55.298,
-   57.4,
-   59.53,
-   61.597,
-   63.687,
-   65.776,
-   67.918,
-   70.008,
-   72.127,
-   74.205,
-   76.353,
-   78.437,
-   80.585,
-   82.709,
-   84.817,
-   86.918,
-   89.02,
-   91.167,
-   93.251,
-   95.364,
-   97.448,
-   99.567,
-   101.645,
-   103.747,
-   105.854,
-   108.025,
-   110.155,
-   112.367,
-   114.463,
-   116.576,
-   118.666,
-   120.75,
-   122.851,
-   124.976,
-   127.048,
-   129.132,
-   131.216,
-   133.341,
-   135.454,
-   137.578,
-   139.685,
-   141.81,
-   147.467
+   0.301,
+   2.541,
+   4.751,
+   6.871,
+   8.961,
+   11.041,
+   13.121,
+   15.261,
+   17.361,
+   19.481,
+   21.601,
+   23.741,
+   25.841,
+   27.931,
+   30.001,
+   32.121,
+   34.161,
+   36.261,
+   38.351,
+   40.491,
+   42.621,
+   44.721,
+   46.821,
+   48.961,
+   51.091,
+   53.181,
+   55.281,
+   57.391,
+   59.511,
+   61.581,
+   63.671,
+   65.771,
+   67.901,
+   70.001,
+   72.111,
+   74.191,
+   76.861,
+   79.491,
+   81.621,
+   83.741,
+   85.841,
+   87.961,
+   90.071,
+   92.171,
+   94.271,
+   96.411,
+   98.471,
+   100.571,
+   102.671,
+   104.801,
+   106.911,
+   109.081,
+   111.261,
+   113.411,
+   115.471,
+   117.571,
+   119.671,
+   121.791,
+   123.901,
+   125.971,
+   128.051,
+   130.161,
+   132.251,
+   134.381,
+   136.481,
+   138.581,
+   140.681,
+   142.781,
+   144.881,
+   146.981
   ],
   "fills": [
+   6,
    15,
    28,
-   36,
-   41,
+   35,
+   40,
    45,
-   49,
    53,
-   61
+   60
   ],
-  "format": "vbr"
+  "format": "vbr",
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 35.0,
+   "attack_ms": -34.4
+  },
+  "firstSound": 0.18,
+  "level": {
+   "db": -1.8,
+   "lufs": -16.2,
+   "peak": -1.7,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 0.94,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Guitar Solo"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Verse 2\": 11 -> 13 bars (starts bar 17)",
+    "\"Verse 3\": 14 -> 12 bars (starts bar 30)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: E7 blues; blue notes everywhere, chromatic only"
  }
 }

@@ -1,0 +1,348 @@
+{
+ "id": "dolly-parton-jolene",
+ "title": "Jolene",
+ "artist": "Dolly Parton (Jolene, 1974)",
+ "bpm": 110,
+ "time": "4/4",
+ "groove": "shuffle",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "shuffle",
+   "bars": [
+    "Am",
+    "C",
+    "G",
+    "Am"
+   ],
+   "fill": false,
+   "crash": false,
+   "lyrics": "",
+   "sheet": "Am  C  G  Am",
+   "sheetBars": [
+    4
+   ]
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "Am",
+    "C",
+    "G",
+    "Am",
+    "G",
+    "Am",
+    "Am",
+    "C",
+    "G",
+    "Am",
+    "G"
+   ],
+   "lyrics": "Jolene, Jolene, Jolene, Jolene\nI'm beggin' of you please don't take my man\nJolene, Jolene, Jolene, Jolene\nPlease don't take him just because you can",
+   "sheet": "Am      C       G       Am\nJolene, Jolene, Jolene, Jolene\nG                                   Am\nI'm beggin' of you please don't take my man\nAm      C       G       Am\nJolene, Jolene, Jolene, Jolene\nG                                      Am\nPlease don't take him just because you can",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "Am",
+    "C",
+    "G",
+    "Am",
+    "G",
+    "Am",
+    "Am",
+    "C",
+    "G"
+   ],
+   "lyrics": "Your beauty is beyond compare\nWith flaming locks of auburn hair\nWith iv'ry skin and eyes of emerald green\nYour smile is like a breath of spring\nYour voice is soft like summer rain\nAnd I cannot compete with you, Jolene",
+   "sheet": "Am             C\nYour beauty is beyond compare\nG                Am\nWith flaming locks of auburn hair\nG                              Am\nWith iv'ry skin and eyes of emerald green\nAm                   C\nYour smile is like a breath of spring\nG                  Am\nYour voice is soft like summer rain\nG                          Am\nAnd I cannot compete with you, Jolene",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    3,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "Am",
+    "C",
+    "G",
+    "Am",
+    "G",
+    "Am",
+    "Am",
+    "C",
+    "G",
+    "Am",
+    "G"
+   ],
+   "lyrics": "He talks about you in his sleep\nAnd there is nothing I can do\nTo keep from crying when he calls your name, Jolene\nAnd I can easily understand\nHow you could easily take my man\nBut you don't know what he means to me, Jolene",
+   "sheet": "Am                 C\nHe talks about you in his sleep\nG                Am\nAnd there is nothing I can do\nG                                         Am\nTo keep from crying when he calls your name, Jolene\nAm               C\nAnd I can easily understand\nG                Am\nHow you could easily take my man\nG                                   Am\nBut you don't know what he means to me, Jolene",
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    1,
+    3,
+    1,
+    1,
+    3
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "Am",
+    "C",
+    "G",
+    "Am",
+    "G",
+    "Am",
+    "Am",
+    "Am",
+    "C",
+    "G",
+    "Am"
+   ],
+   "lyrics": "Jolene, Jolene, Jolene, Jolene\nI'm beggin' of you please don't take my man\nJolene, Jolene, Jolene, Jolene\nPlease don't take him just because you can",
+   "sheet": "Am      C       G       Am\nJolene, Jolene, Jolene, Jolene\nG                                   Am\nI'm beggin' of you please don't take my man\nAm      C       G       Am\nJolene, Jolene, Jolene, Jolene\nG                                      Am\nPlease don't take him just because you can",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "Am",
+    "G",
+    "Am",
+    "Am",
+    "G",
+    "Em",
+    "Am",
+    "C",
+    "C",
+    "C"
+   ],
+   "lyrics": "You could have your choice of men\nBut I could never love again\nHe's the only one for me, Jolene\nI had to have this talk with you\nMy happiness depends on you\nWhatever you decide to do, Jolene",
+   "sheet": "Am                    C\nYou could have your choice of men\nG              Am\nBut I could never love again\nG           Em           Am\nHe's the only one for me, Jolene\nAm               C\nI had to have this talk with you\nG           Am\nMy happiness depends on you\nG           Em           Am\nWhatever you decide to do, Jolene",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    3,
+    1,
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Chorus 3",
+   "groove": "shuffle",
+   "fill": true,
+   "bars": [
+    "Am",
+    "C",
+    "G",
+    "Am",
+    "G",
+    "Am",
+    "G",
+    "G",
+    "Am",
+    "G",
+    "Em",
+    "Am",
+    "Am",
+    "C",
+    "G",
+    "Am",
+    "G",
+    "Am"
+   ],
+   "lyrics": "Jolene, Jolene, Jolene, Jolene\nI'm begging of you, please don't take my man\nJolene, Jolene, Jolene, Jolene\nPlease don't take him even though you can",
+   "sheet": "Am      C       G       Am\nJolene, Jolene, Jolene, Jolene\nG                                 Am\nI'm begging of you, please don't take my man\nAm      C       G       Am\nJolene, Jolene, Jolene, Jolene\nG                    Em            Am\nPlease don't take him even though you can",
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    3,
+    2,
+    10
+   ]
+  }
+ ],
+ "rev": 10,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "audio": {
+  "stems": {
+   "drums": "local/audio/dolly-parton-jolene/drums.mp3",
+   "bass": "local/audio/dolly-parton-jolene/bass.mp3",
+   "guitar": "local/audio/dolly-parton-jolene/guitar.mp3",
+   "piano": "local/audio/dolly-parton-jolene/piano.mp3",
+   "other": "local/audio/dolly-parton-jolene/other.mp3",
+   "vocals": "local/audio/dolly-parton-jolene/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   0.685,
+   2.85,
+   5.021,
+   7.175,
+   9.334,
+   11.493,
+   13.688,
+   15.853,
+   18.018,
+   20.166,
+   22.331,
+   24.502,
+   26.685,
+   28.879,
+   31.039,
+   33.204,
+   35.398,
+   37.575,
+   39.781,
+   41.964,
+   44.129,
+   46.329,
+   48.524,
+   50.718,
+   52.906,
+   55.077,
+   57.26,
+   59.448,
+   61.62,
+   63.796,
+   65.956,
+   68.127,
+   70.304,
+   72.487,
+   74.658,
+   76.829,
+   78.988,
+   81.188,
+   83.382,
+   85.559,
+   87.73,
+   89.901,
+   92.084,
+   94.273,
+   96.479,
+   98.65,
+   100.797,
+   102.974,
+   105.157,
+   107.363,
+   109.54,
+   111.722,
+   113.905,
+   116.094,
+   118.288,
+   120.471,
+   122.647,
+   124.83,
+   127.03,
+   129.207,
+   131.372,
+   133.555,
+   135.714,
+   137.915,
+   140.091,
+   142.28,
+   144.445,
+   146.616,
+   148.77,
+   150.935,
+   153.118,
+   155.277,
+   157.431,
+   159.59,
+   161.761
+  ],
+  "fills": [
+   29,
+   34,
+   53,
+   55,
+   60,
+   62,
+   64,
+   66
+  ],
+  "grid": {
+   "attack_ms": -12.2
+  },
+  "firstSound": 1.08,
+  "level": {
+   "db": 5.9,
+   "lufs": -23.9,
+   "peak": -1.7,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Intro",
+   "Jolene                     (capo 1)    chart agrees  31%   best +11  77%   <-- the record sounds -2 semitone(s) against the chart (set tuningSemis)"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Chorus 2\": 10 -> 11 bars (starts bar 36)",
+    "\"Verse 3\": 9 -> 10 bars (starts bar 47)",
+    "\"Chorus 3\": 20 -> 18 bars (starts bar 57)"
+   ]
+  }
+ },
+ "capo": 4,
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": -1,
+  "scale": 0,
+  "why": "in key: diatonic A minor, fast repeated melody; key mode"
+ }
+}

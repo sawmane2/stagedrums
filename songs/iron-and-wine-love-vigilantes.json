@@ -1,0 +1,451 @@
+{
+ "id": "iron-and-wine-love-vigilantes",
+ "title": "Love Vigilantes",
+ "artist": "Iron and Wine (New Order cover)",
+ "bpm": 122,
+ "time": "4/4",
+ "groove": "ballad",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "silence",
+   "bars": [
+    "C",
+    "F6",
+    "G",
+    "C",
+    "C",
+    "F6",
+    "G",
+    "C"
+   ],
+   "fill": false,
+   "crash": false,
+   "lyrics": "",
+   "sheet": "C  F6  G  C",
+   "sheetBars": [
+    8
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "C",
+    "F6",
+    "G",
+    "C",
+    "F6",
+    "G",
+    "C",
+    "C",
+    "C",
+    "F6",
+    "G",
+    "C",
+    "F6",
+    "G",
+    "C",
+    "C"
+   ],
+   "lyrics": "Oh, I've just come from the land of the sun\nFrom a war that must be won in the name of truth\nWith our soldiers so brave, your freedom we will save\nWith our rifles and grenades and some help from God",
+   "sheet": "C                   F6\nOh, I've just come from the land of the sun\nG                                   C\nFrom a war that must be won in the name of truth\n                                 F6\nWith our soldiers so brave, your freedom we will save\nG                                      C\nWith our rifles and grenades and some help from God",
+   "crash": false,
+   "repeat": 1,
+   "sheetBars": [
+    3,
+    4,
+    5,
+    4
+   ]
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "C",
+    "F6",
+    "C",
+    "C",
+    "F6",
+    "G",
+    "C",
+    "C"
+   ],
+   "lyrics": "I want to see my family\nMy wife and child are waiting for me\nI've got to go home\nI've been so alone, you see",
+   "sheet": "C\nI want to see my family\nF6\nMy wife and child are waiting for me\nG\nI've got to go home\n                         C\nI've been so alone, you see",
+   "crash": false,
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "C",
+    "C",
+    "F6",
+    "G",
+    "C",
+    "C",
+    "F6",
+    "G",
+    "C",
+    "C",
+    "G",
+    "F6",
+    "F6",
+    "G",
+    "G",
+    "C"
+   ],
+   "lyrics": "You just can't believe the joy I did receive\nWhen I finally got my leave and I was going home\nOh, I flew through the sky and my convictions could not lie\nFor my country I would die and I will see it soon",
+   "sheet": "C                          F6\nYou just can't believe the joy I did receive\nG                                    C\nWhen I finally got my leave and I was going home\n                                  F6\nOh, I flew through the sky and my convictions could not lie\nG                                     C\nFor my country I would die and I will see it soon",
+   "crash": false,
+   "repeat": 1,
+   "sheetBars": [
+    4,
+    4,
+    3,
+    5
+   ]
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "C",
+    "C",
+    "F6",
+    "F6",
+    "G",
+    "C",
+    "C",
+    "C"
+   ],
+   "lyrics": "And I want to see my family\nMy wife and child are waiting for me\nI've got to go home\nI've been so alone, you see",
+   "sheet": "C\nAnd I want to see my family\nF6\nMy wife and child are waiting for me\nG\nI've got to go home\n                        C\nI've been so alone, you see",
+   "crash": false,
+   "sheetBars": [
+    2,
+    2,
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Interlude",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "C",
+    "C",
+    "F6",
+    "F6",
+    "G",
+    "G",
+    "C"
+   ],
+   "lyrics": "",
+   "sheet": "| C | F6 | G | C |",
+   "crash": false,
+   "sheetBars": [
+    7
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "C",
+    "C",
+    "F6",
+    "F6",
+    "C",
+    "C",
+    "F6",
+    "G",
+    "C",
+    "F6",
+    "G",
+    "C",
+    "C",
+    "F6",
+    "G",
+    "C",
+    "F6"
+   ],
+   "lyrics": "When I walked through the door my wife she laid upon the floor\nAnd with tears her eyes did soar, I did not know why\nThen I looked into her hand and I saw the telegram\nSaid that I was a brave, brave man but that I was dead",
+   "sheet": "C                                 F6\nWhen I walked through the door my wife she laid upon the floor\nG                                       C\nAnd with tears her eyes did soar, I did not know why\n                                  F6\nThen I looked into her hand and I saw the telegram\nG                                       C\nSaid that I was a brave, brave man but that I was dead",
+   "crash": false,
+   "repeat": 1,
+   "sheetBars": [
+    5,
+    3,
+    4,
+    5
+   ],
+   "sheetLead": 1
+  },
+  {
+   "name": "Chorus 3",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "C",
+    "F6",
+    "G",
+    "C",
+    "C",
+    "F6",
+    "G",
+    "C"
+   ],
+   "lyrics": "I want to see my family\nMy wife and child are waiting for me\nI've got to go home\nI've been so alone, you see",
+   "sheet": "C\nI want to see my family\nF6\nMy wife and child are waiting for me\nG\nI've got to go home\n                         C\nI've been so alone, you see",
+   "crash": false,
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Chorus 4",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "C",
+    "G",
+    "G",
+    "C",
+    "C",
+    "F6",
+    "F6",
+    "G",
+    "C"
+   ],
+   "lyrics": "I want to see my family\nMy wife and child are waiting for me\nI've got to go home\nI've been so alone, you see",
+   "sheet": "C\nI want to see my family\nF6\nMy wife and child are waiting for me\nG\nI've got to go home\n                         C\nI've been so alone, you see",
+   "crash": false,
+   "repeat": 1,
+   "sheetBars": [
+    2,
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "C",
+    "F6",
+    "G",
+    "C"
+   ],
+   "lyrics": "",
+   "sheet": "| C | F6 | G | C |",
+   "crash": false,
+   "repeat": 1,
+   "sheetBars": [
+    4
+   ]
+  },
+  {
+   "name": "Fade out",
+   "groove": "silence",
+   "fill": false,
+   "bars": [
+    "F6",
+    "G",
+    "C"
+   ],
+   "crash": false,
+   "repeat": 1,
+   "fade": true
+  }
+ ],
+ "rev": 11,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "noDrums": true,
+ "capo": 3,
+ "chartBars": 45,
+ "audio": {
+  "stems": {
+   "drums": "local/audio/iron-and-wine-love-vigilantes/drums.mp3",
+   "guitar": "local/audio/iron-and-wine-love-vigilantes/guitar.mp3",
+   "vocals": "local/audio/iron-and-wine-love-vigilantes/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "guitar": 0,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   0.2,
+   2.18,
+   4.18,
+   6.15,
+   8.14,
+   10.1,
+   12.04,
+   13.98,
+   15.95,
+   17.92,
+   19.88,
+   21.85,
+   23.82,
+   25.8,
+   27.77,
+   29.72,
+   31.71,
+   33.7,
+   35.68,
+   37.68,
+   39.69,
+   41.67,
+   43.64,
+   45.61,
+   47.62,
+   49.6,
+   51.61,
+   53.59,
+   55.56,
+   57.54,
+   59.54,
+   61.49,
+   63.49,
+   65.48,
+   67.44,
+   69.42,
+   71.42,
+   73.4,
+   75.37,
+   77.31,
+   79.28,
+   81.27,
+   83.24,
+   85.22,
+   87.21,
+   89.15,
+   91.14,
+   93.14,
+   95.09,
+   97.07,
+   99.06,
+   101.04,
+   103.04,
+   105.03,
+   106.98,
+   108.93,
+   110.9,
+   112.87,
+   114.8,
+   116.77,
+   118.71,
+   120.68,
+   122.61,
+   124.59,
+   126.55,
+   128.5,
+   130.48,
+   132.45,
+   134.42,
+   136.38,
+   138.33,
+   140.3,
+   142.28,
+   144.26,
+   146.23,
+   148.2,
+   150.2,
+   152.16,
+   154.06,
+   156.02,
+   157.98,
+   159.96,
+   161.94,
+   163.92,
+   165.88,
+   167.83,
+   169.79,
+   171.75,
+   173.71,
+   175.7,
+   177.68,
+   179.65,
+   181.65,
+   183.61,
+   185.57,
+   187.5,
+   189.44,
+   191.41,
+   193.33,
+   195.29,
+   197.23,
+   199.18,
+   201.13,
+   203.08,
+   205.03
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 20.0,
+   "attack_ms": -9.7
+  },
+  "firstSound": 0.03,
+  "level": {
+   "db": 4.6,
+   "lufs": -22.6,
+   "peak": -0.6,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [
+   "these ran far longer than the sheet describes, so the recording probably has a repeat or an instrumental the chart is missing: Verse 3 (26 bars for 4 lines)",
+   "length interpolated, not measured (no words to go on): Intro, Interlude, Outro"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Verse 1\": 15 -> 16 bars (starts bar 9)",
+    "\"Chorus 1\": 9 -> 8 bars (starts bar 25)",
+    "\"Verse 2\": 14 -> 16 bars (starts bar 33)",
+    "\"Chorus 2\": 10 -> 8 bars (starts bar 49)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": -1,
+  "scale": 0,
+  "why": "in key: diatonic C folk; light"
+ }
+}

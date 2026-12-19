@@ -1,0 +1,383 @@
+{
+ "id": "the-black-keys-little-black-submarines",
+ "title": "Little Black Submarines",
+ "artist": "The Black Keys",
+ "bpm": 74,
+ "time": "4/4",
+ "groove": "rock",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "Am",
+    "Am"
+   ],
+   "lyrics": "",
+   "sheet": "| Am | Am |",
+   "sheetBars": [
+    2
+   ]
+  },
+  {
+   "name": "Verse 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Am G",
+    "D A",
+    "Am G",
+    "A",
+    "Am G",
+    "D A",
+    "Am G",
+    "A"
+   ],
+   "lyrics": "Little black submarines\nOperator please\nPut me back on the line\nTold my girl I'd be back\nOperator please\nThis is wrecking my mind",
+   "sheet": "Am          G\nLittle black submarines\nD      A\nOperator please\nAm         G       A\nPut me back on the line\nAm           G\nTold my girl I'd be back\nD      A\nOperator please\nAm       G          A\nThis is wrecking my mind",
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Am G",
+    "D A",
+    "A B C",
+    "D A",
+    "Am G",
+    "D A",
+    "C D",
+    "A",
+    "A B C",
+    "D A",
+    "A"
+   ],
+   "lyrics": "Oh, can it be\nThe voices calling me\nThey get lost and out of time\nI should've seen it glow\nBut everybody knows\nThat a broken heart is blind\nThat a broken heart is blind",
+   "sheet": "Am         G\nOh, can it be\n    D              A\nThe voices calling me\nA   B   C         D      A\nThey get lost and out of time\n  Am                G\nI should've seen it glow\n    D         A\nBut everybody knows\n       C      D        A\nThat a broken heart is blind\nA   B   C     D        A\nThat a broken heart is blind",
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Am G",
+    "D A",
+    "Am G",
+    "A",
+    "Am G",
+    "D A",
+    "Am G",
+    "A"
+   ],
+   "lyrics": "Pick you up, let you down\nWhen I wanna go\nTo a place I can hide\nYou know me, I had plans\nBut they just disappeared\nTo the back of my mind",
+   "sheet": "Am          G\nPick you up, let you down\nD      A\nWhen I wanna go\nAm         G       A\nTo a place I can hide\nAm           G\nYou know me, I had plans\nD      A\nBut they just disappeared\nAm       G          A\nTo the back of my mind",
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Am G",
+    "D A",
+    "A B C",
+    "D A",
+    "Am G",
+    "D A",
+    "C D",
+    "A",
+    "A B C",
+    "D A"
+   ],
+   "lyrics": "Oh, can it be\nThe voices calling me\nThey get lost and out of time\nI should've seen it glow\nBut everybody knows\nThat a broken heart is blind\nThat a broken heart is blind",
+   "sheet": "Am         G\nOh, can it be\n    D              A\nThe voices calling me\nA   B   C         D      A\nThey get lost and out of time\n  Am                G\nI should've seen it glow\n    D         A\nBut everybody knows\n       C      D        A\nThat a broken heart is blind\nA   B   C     D        A\nThat a broken heart is blind",
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Instrumental",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Am G",
+    "D A",
+    "Am G",
+    "A",
+    "Am G",
+    "D A",
+    "Am G",
+    "A",
+    "Am G",
+    "D A",
+    "Am G",
+    "A"
+   ],
+   "added": "fit_chart"
+  },
+  {
+   "name": "Verse 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Am G",
+    "D A",
+    "Am G",
+    "A",
+    "Am G",
+    "D A",
+    "Am G",
+    "A"
+   ],
+   "lyrics": "Treasure maps, fallen trees\nOperator please\nCall me back when it's time\nStolen friends and disease\nOperator please\nPass me back to my mind",
+   "sheet": "Am          G\nTreasure maps, fallen trees\nD      A\nOperator please\nAm         G       A\nCall me back when it's time\nAm           G\nStolen friends and disease\nD      A\nOperator please\nAm         G       A\nPass me back to my mind",
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Chorus 3",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Am G",
+    "D A",
+    "A B C",
+    "D A",
+    "Am G",
+    "D A",
+    "C D",
+    "A",
+    "A B C",
+    "D A",
+    "A B C",
+    "D A"
+   ],
+   "lyrics": "Oh, can it be\nThe voices calling me\nThey get lost and out of time\nI should've seen it glow\nBut everybody knows\nThat a broken heart is blind\nThat a broken heart is blind\nThat a broken heart is blind",
+   "sheet": "Am         G\nOh, can it be\n    D              A\nThe voices calling me\nA   B   C         D      A\nThey get lost and out of time\n  Am                G\nI should've seen it glow\n    D         A\nBut everybody knows\n       C      D        A\nThat a broken heart is blind\nA   B   C     D        A\nThat a broken heart is blind\nA   B   C     D        A\nThat a broken heart is blind",
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Solo",
+   "groove": "rock",
+   "fill": true,
+   "bars": [
+    "Am G",
+    "D A",
+    "Am G",
+    "A",
+    "Am G",
+    "D A",
+    "Am G",
+    "A",
+    "Am G",
+    "D A",
+    "Am G",
+    "A",
+    "Am G",
+    "D A",
+    "Am G",
+    "A"
+   ]
+  }
+ ],
+ "rev": 8,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "chartBars": 112,
+ "audio": {
+  "stems": {
+   "drums": "local/audio/the-black-keys-little-black-submarines/drums.mp3",
+   "bass": "local/audio/the-black-keys-little-black-submarines/bass.mp3",
+   "guitar": "local/audio/the-black-keys-little-black-submarines/guitar.mp3",
+   "other": "local/audio/the-black-keys-little-black-submarines/other.mp3",
+   "vocals": "local/audio/the-black-keys-little-black-submarines/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
+  "barTimes": [
+   0.292,
+   3.442,
+   6.602,
+   9.742,
+   12.972,
+   16.202,
+   19.422,
+   22.582,
+   25.762,
+   28.962,
+   32.202,
+   35.402,
+   38.522,
+   41.712,
+   44.912,
+   48.092,
+   51.292,
+   54.502,
+   57.712,
+   60.902,
+   64.112,
+   67.302,
+   70.442,
+   73.572,
+   76.742,
+   79.932,
+   83.112,
+   86.292,
+   89.552,
+   92.802,
+   95.952,
+   99.042,
+   102.222,
+   105.462,
+   108.592,
+   111.802,
+   114.992,
+   118.262,
+   121.912,
+   125.752,
+   128.437,
+   131.079,
+   133.721,
+   136.362,
+   138.872,
+   141.382,
+   143.892,
+   146.352,
+   148.892,
+   151.402,
+   153.912,
+   156.362,
+   158.922,
+   161.502,
+   164.082,
+   166.622,
+   169.192,
+   171.772,
+   174.362,
+   176.912,
+   179.522,
+   182.132,
+   184.697,
+   187.262,
+   189.827,
+   192.392,
+   194.982,
+   197.502,
+   200.052,
+   202.492,
+   205.022,
+   207.472,
+   209.932,
+   212.412,
+   214.872,
+   217.382,
+   219.892,
+   222.412,
+   224.902,
+   227.362,
+   229.902,
+   232.412,
+   234.922,
+   237.362,
+   239.802,
+   242.312,
+   244.782,
+   247.237
+  ],
+  "grid": {
+   "source": "measured grid, acoustic half counted in whole bars by ear",
+   "on": "2026-10-11",
+   "why": "the acoustic half (to 2:06) was counted at double time (148); one sung line per bar there is ~74 bpm, and the electric half is ~95 bpm with one line per bar, so the acoustic bar lines were halved; the 4-bar riff before the drums evened out",
+   "attack_ms": -3.8
+  },
+  "fills": [
+   44,
+   46,
+   50,
+   54,
+   62,
+   76,
+   78,
+   82
+  ],
+  "firstSound": 0.23,
+  "startsAt": 0.23,
+  "level": {
+   "db": -5.0,
+   "lufs": -13.0,
+   "peak": -0.0,
+   "target": -18.0
+  }
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [],
+  "on": "2026-10-11",
+  "byEar": "every lyric line checked against the vocal stem; instrumental lengths and bar chords read from the band stems (local/hand/the-black-keys-little-black-submarines.json)"
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: Auerbach's bluesy delivery over Am-G-D-A with a C walk-up; chromatic so the flat-3 and flat-7 stay"
+ }
+}

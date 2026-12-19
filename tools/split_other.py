@@ -30,21 +30,32 @@ def main():
     if x.ndim == 1: x = np.stack([x, x], 1)
     n, hop = 4096, 1024
     res = {p: np.zeros_like(x) for p in parts}
-    for ch in range(2):
-        X = stft(np.ascontiguousarray(x[:, ch]), n, hop)
-        M = {p: mag(f'{dir6}/{p}.wav', ch)[0] for p in parts}
-        T = min([X.shape[1]] + [M[p].shape[1] for p in parts])
-        X = X[:, :T]
-        tot = sum(M[p][:, :T] for p in parts) + 1e-8
+    # Work through the song in blocks of frames: a 15-minute track held whole (spectra of the source and of
+    # three parts, twice) ran past 6 GB and was killed (Voodoo Chile, Nov 2026). The overlap-add is the same
+    # frame by frame, so the result is identical to doing it in one piece.
+    w = np.hanning(n).astype('float32')
+    L6 = min(sf.info(f'{dir6}/{p}.wav').frames for p in parts)
+    T = 1 + (min(len(x), L6) - n) // hop
+    BLOCK = 4000                                        # frames, about 93 s
+    norm = np.zeros(len(x), dtype='float32')
+    for i in range(T): norm[i * hop:i * hop + n] += w * w
+    for f0 in range(0, T, BLOCK):
+        f1 = min(T, f0 + BLOCK); s0 = f0 * hop; ns = (f1 - f0 - 1) * hop + n
+        six = {}
         for p in parts:
-            r = (M[p][:, :T] / tot).astype('float32')
-            Y = X * r
-            # inverse STFT (overlap-add with the same window; hop = n/4 so the windows sum flat)
-            y = np.zeros(len(x), dtype='float32'); w = np.hanning(n).astype('float32'); norm = np.zeros(len(x), dtype='float32')
-            for i in range(T):
-                seg = np.fft.irfft(Y[:, i]).astype('float32')
-                y[i * hop:i * hop + n] += seg * w; norm[i * hop:i * hop + n] += w * w
-            res[p][:, ch] = y / np.maximum(norm, 1e-6)
+            z, _ = sf.read(f'{dir6}/{p}.wav', start=s0, frames=ns, dtype='float32')
+            six[p] = np.stack([z, z], 1) if z.ndim == 1 else z
+        for ch in range(2):
+            X = stft(np.ascontiguousarray(x[s0:s0 + ns, ch]), n, hop)
+            M = {p: np.abs(stft(np.ascontiguousarray(six[p][:, ch]), n, hop)) for p in parts}
+            tot = sum(M[p] for p in parts) + 1e-8
+            for p in parts:
+                Y = X * (M[p] / tot).astype('float32')
+                y = res[p][:, ch]
+                for i in range(f1 - f0):
+                    y[s0 + i * hop:s0 + i * hop + n] += np.fft.irfft(Y[:, i]).astype('float32') * w
+    for p in parts:
+        res[p] /= np.maximum(norm, 1e-6)[:, None]
     for p in parts:
         sf.write(f'{out}/{p}.wav', res[p], sr)
     s = sum(res[p] for p in parts)

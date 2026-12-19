@@ -1,0 +1,369 @@
+{
+ "id": "bahamas-lost-in-the-light",
+ "title": "Lost In The Light",
+ "artist": "Bahamas (Barchords, 2012)",
+ "bpm": 76,
+ "time": "4/4",
+ "groove": "ballad",
+ "sections": [
+  {
+   "name": "Intro",
+   "groove": "hats-only",
+   "fill": false,
+   "bars": [
+    "A",
+    "D",
+    "A",
+    "D"
+   ],
+   "lyrics": "",
+   "sheet": "| A | D | A | D | A | D | A | G |",
+   "repeat": 1,
+   "sheetBars": [
+    4
+   ],
+   "syncStale": true
+  },
+  {
+   "name": "Verse 1",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "G",
+    "G",
+    "A",
+    "A"
+   ],
+   "lyrics": "I'm lost in the light\nI pray for the night\nTo take me, to take you too\nAfter so many words\nStill nothing's heard\nDon't know what we should do\nSo if someone could see me now, let them see you",
+   "sheet": "A            D\nI'm lost in the light\nA            D\nI pray for the night\nA     D            A          G\nTo take me, to take you too\nA            D\nAfter so many words\nA            D\nStill nothing's heard\nA     D           A           G\nDon't know what we should do\nBm            A      G                  A   D\nSo if someone could see me now, let them see you",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Verse 2",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "D",
+    "G",
+    "A",
+    "A",
+    "D",
+    "D",
+    "A"
+   ],
+   "lyrics": "It was my greatest thrill\nWhen we just stood still\nYou let me hold your hand 'til I had my fill\nEven countin' sheep\nDon't help me sleep\nI just toss and turn right there beside you\nSo if someone could help me now, they'd help you too",
+   "sheet": "A            D\nIt was my greatest thrill\nA            D\nWhen we just stood still\nA     D              A                     G\nYou let me hold your hand 'til I had my fill\nA            D\nEven countin' sheep\nA            D\nDon't help me sleep\nA     D            A                   G\nI just toss and turn right there beside you\nBm            A       G                     A   D\nSo if someone could help me now, they'd help you too",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Chorus 1",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "G",
+    "Em",
+    "D",
+    "G",
+    "G",
+    "Em",
+    "Em",
+    "Em",
+    "D",
+    "G",
+    "A"
+   ],
+   "lyrics": "They'd help you too\nSee you through\nAll the hard things we've all gotta do\n'Cause this life is long\nAnd so you wouldn't be wrong\nBeing free, leaving me on my own",
+   "sheet": "G\nThey'd help you too\nA\nSee you through\nEm          D         G\nAll the hard things we've all gotta do\nG\n'Cause this life is long\nEm\nAnd so you wouldn't be wrong\nD                    G\nBeing free, leaving me on my own",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "Solo",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "A",
+    "D",
+    "A",
+    "D"
+   ],
+   "lyrics": "",
+   "sheet": "| A | D | A | D | A | D | A | G |\n| A | D | A | D | A | D | A | G |\n| Bm | A | G | A | D | A | D |",
+   "repeat": 1,
+   "sheetBars": [
+    4,
+    3,
+    4
+   ]
+  },
+  {
+   "name": "Verse 3",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "G",
+    "A",
+    "A",
+    "A"
+   ],
+   "lyrics": "And I held my own\nStill I rattled your bones\nI said some awful things and I take them back\nIf we would try again\nJust remember when\nBefore we were lovers, I swear we were friends\nSo if someone could see me now let them see you",
+   "sheet": "A            D\nAnd I held my own\nA            D\nStill I rattled your bones\nA     D               A                     G\nI said some awful things and I take them back\nA            D\nIf we would try again\nA            D\nJust remember when\nA     D        A             G\nBefore we were lovers, I swear we were friends\nBm           A      G                 A   D\nSo if someone could see me now let them see you",
+   "repeat": 1,
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Chorus 2",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "G",
+    "Em",
+    "D",
+    "G",
+    "G",
+    "Em",
+    "D"
+   ],
+   "lyrics": "Let them see you\nSee you through\nAll the hard things we've all gotta do\n'Cause this life is long\nSo you wouldn't be wrong\nBeing free leaving me on my own",
+   "sheet": "G\nLet them see you\nA\nSee you through\nEm         D         G\nAll the hard things we've all gotta do\nG\n'Cause this life is long\nEm\nSo you wouldn't be wrong\nD                     G\nBeing free leaving me on my own",
+   "sheetBars": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Outro",
+   "groove": "ballad",
+   "fill": true,
+   "bars": [
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "D",
+    "A",
+    "G"
+   ],
+   "lyrics": "",
+   "sheet": "| A | D | A | D | A | D | A | G | A | D |",
+   "repeat": 1,
+   "sheetBars": [
+    8
+   ],
+   "syncStale": true
+  }
+ ],
+ "rev": 9,
+ "band": {
+  "bass": "roots",
+  "keys": "off",
+  "gtr": "off"
+ },
+ "chartBars": 122,
+ "audio": {
+  "stems": {
+   "drums": "local/audio/bahamas-lost-in-the-light/drums.mp3",
+   "bass": "local/audio/bahamas-lost-in-the-light/bass.mp3",
+   "guitar": "local/audio/bahamas-lost-in-the-light/guitar.mp3",
+   "piano": "local/audio/bahamas-lost-in-the-light/piano.mp3",
+   "other": "local/audio/bahamas-lost-in-the-light/other.mp3",
+   "vocals": "local/audio/bahamas-lost-in-the-light/vocals.mp3"
+  },
+  "mix": {
+   "drums": 1,
+   "bass": 1,
+   "guitar": 0,
+   "piano": 1,
+   "other": 1,
+   "vocals": 0
+  },
+  "format": "vbr",
+  "note": "Re-separated from a 320 kbps MP3 (real bandwidth to ~19 kHz), 11 Oct 2026: Demucs htdemucs + hdemucs_mmi averaged, guitar/piano split by htdemucs_6s ratios, folded onto the stems this song already had. Previous stems (from a 128 kbps rip) kept in local/audio/<id>/v1/.",
+  "barTimes": [
+   0.575,
+   3.735,
+   6.915,
+   10.024,
+   13.165,
+   16.284,
+   19.385,
+   22.455,
+   25.604,
+   28.745,
+   31.885,
+   34.965,
+   38.115,
+   41.265,
+   44.395,
+   47.555,
+   50.705,
+   53.845,
+   56.935,
+   60.095,
+   63.265,
+   66.415,
+   69.534,
+   72.655,
+   75.795,
+   78.925,
+   82.095,
+   85.254,
+   88.405,
+   91.545,
+   94.695,
+   97.885,
+   101.105,
+   104.295,
+   107.504,
+   110.675,
+   113.855,
+   117.055,
+   120.245,
+   123.405,
+   126.584,
+   129.744,
+   132.964,
+   136.144,
+   139.304,
+   142.515,
+   145.714,
+   148.894,
+   152.114,
+   155.274,
+   158.445,
+   161.614,
+   164.774,
+   167.955,
+   171.114,
+   174.265,
+   177.404,
+   180.675,
+   183.015,
+   186.214,
+   189.415,
+   192.584,
+   195.755,
+   198.894,
+   202.135,
+   205.355,
+   208.584,
+   211.755,
+   214.894,
+   218.075,
+   221.235,
+   224.394,
+   227.614,
+   230.785,
+   233.955
+  ],
+  "fills": [
+   2,
+   5,
+   18,
+   34,
+   46,
+   49,
+   55,
+   57
+  ],
+  "grid": {
+   "source": "all-in-one beats, beat 1 by ear",
+   "on": "2026-09-27",
+   "bias_ms": 27.5,
+   "attack_ms": -12.8
+  },
+  "firstSound": 0.08,
+  "level": {
+   "db": 1.4,
+   "lufs": -19.4,
+   "peak": -0.3,
+   "target": -18.0
+  },
+  "separation": "hq-1"
+ },
+ "check": {
+  "heard": 1.0,
+  "notes": [
+   "length interpolated, not measured (no words to go on): Intro, Solo, Outro"
+  ],
+  "on": "2026-09-14",
+  "fit": {
+   "on": "2026-09-27",
+   "notes": [
+    "\"Verse 2\": 9 -> 11 bars (starts bar 16)",
+    "\"Chorus 1\": 13 -> 11 bars (starts bar 27)"
+   ]
+  }
+ },
+ "pitchFix": {
+  "on": false,
+  "amount": 0.35,
+  "retune": 0.14,
+  "root": 0,
+  "scale": 0,
+  "why": "chromatic: A with G and Em (mixolydian); chromatic, light"
+ }
+}
