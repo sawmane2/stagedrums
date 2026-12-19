@@ -532,3 +532,38 @@ body.perform .layout > .resizer { display: none; }
 .sl.now .sl-tx { color: #fff; font-weight: 700; }
 .sl-ch { color: var(--accent); }
 @media (max-width: 900px) { .sheet { font-size: 1.1rem; } }
+/* one header row down to a 1280 px laptop: the controls shrink before anything wraps */
+.topbar { flex-wrap: nowrap; gap: 10px; padding-left: 12px; padding-right: 12px; }
+.topbar > * { flex-shrink: 0; }
+.transport { flex-wrap: nowrap; gap: 6px; }
+.tempo { gap: 4px; }
+.tempo input[type=number] { width: 62px; }
+.tempo button.icon { width: 36px; height: 40px; padding: 0; }
+.role { flex-wrap: nowrap; flex-shrink: 1; min-width: 0; gap: 6px; }
+.role select#roleSelect { max-width: 140px; min-width: 0; text-overflow: ellipsis; }
+.role .pill { white-space: nowrap; }
+.nav { margin-left: 4px; }
+.brand { display: none; }   /* the Songs button sits where the name was */
+@media (max-width: 1440px) {
+  #btnPlay { min-width: 104px; height: 44px; font-size: 1rem; padding: 0 16px; }
+  .transport button.icon { width: 40px; height: 40px; }
+  .navbtn { padding: 7px 11px; }
+  .tempo .unit { display: none; }
+  #btnVersion { display: none; }
+  .chk { font-size: .82rem; }
+}
+@media (max-width: 1180px) {
+  .songsbtn span { display: none; }
+  #btnMixer { font-size: 0; width: 40px; padding: 0; } #btnMixer::first-letter { font-size: 1.1rem; }
+  #syncStatus { display: none; }
+}
+.role > button, .role > .pill { flex-shrink: 0; white-space: nowrap; }
+.role > button.icon { height: 40px; padding: 0 12px; }
+.role select#roleSelect { flex: 0 1 140px; width: 140px; }
+.tempo input[type=number] { width: 70px; padding: 6px 4px; }
+@media (max-width: 1440px) { .quit { font-size: 0; width: 40px; padding: 0 !important; } .quit::first-letter { font-size: 1.1rem; } }
+@media (max-width: 1440px) {
+  #btnQuitTop { font-size: 0; width: 40px; padding: 0; }
+  #btnQuitTop::first-letter { font-size: 1.1rem; }
+  .role select#roleSelect { flex-basis: 128px; width: 128px; }
+}
