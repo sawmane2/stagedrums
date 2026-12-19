@@ -2261,6 +2261,48 @@
   });
   $('btnWave').onclick = () => SD.WaveEditor && SD.WaveEditor.open();
 
+  // ---------- the song drawer and the column widths ----------
+  // The song list lives in a drawer: rest the pointer on the left edge of the screen (or press Songs) and it
+  // slides out over the mixer; move off it and it slides away. Picking a song with a touch closes it.
+  (function drawerAndWidths() {
+    const dr = $('songDrawer'), edge = $('drawerEdge'), btn = $('btnSongs'); if (!dr) return;
+    let closeT = 0, pinned = false;
+    const setOpen = (on, pin) => {
+      clearTimeout(closeT); pinned = on && !!pin;
+      dr.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on && pin) setTimeout(() => { const s = $('songSearch'); if (s) s.focus({ preventScroll: true }); }, 60);
+    };
+    const later = () => { if (pinned) return; clearTimeout(closeT); closeT = setTimeout(() => { if (!dr.matches(':hover') && !dr.contains(document.activeElement)) setOpen(false); }, 280); };
+    edge.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !document.body.classList.contains('resizing')) setOpen(true); });
+    dr.addEventListener('pointerenter', () => clearTimeout(closeT));
+    dr.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !document.body.classList.contains('resizing')) later(); });
+    btn.onclick = () => setOpen(!dr.classList.contains('open'), true);
+    document.addEventListener('pointerdown', e => { if (dr.classList.contains('open') && !dr.contains(e.target) && !btn.contains(e.target)) setOpen(false); }, true);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && dr.classList.contains('open')) { setOpen(false); btn.focus(); } });
+    $('songList').addEventListener('click', e => { if (e.target.closest('li') && (pinned || matchMedia('(hover: none)').matches)) setTimeout(() => setOpen(false), 120); });
+
+    // Widths: drag a handle; double-click it to go back to the default. Kept on this computer.
+    const LS_W = 'stagedrums.widths', lim = { mix: [240, 640, 330], drawer: [240, 520, 300] }, cssVar = { mix: '--mixW', drawer: '--drawerW' };
+    let w = {}; try { w = JSON.parse(localStorage.getItem(LS_W) || '{}') || {}; } catch {}
+    const apply = (k, px) => { const [lo, hi] = lim[k]; px = Math.round(Math.max(lo, Math.min(hi, px))); document.documentElement.style.setProperty(cssVar[k], px + 'px'); return px; };
+    for (const k of Object.keys(lim)) if (w[k]) w[k] = apply(k, w[k]);
+    const save = () => { try { localStorage.setItem(LS_W, JSON.stringify(w)); } catch {} };
+    document.querySelectorAll('.resizer').forEach(h => {
+      const k = h.dataset.col; if (!lim[k]) return;
+      h.addEventListener('pointerdown', e => {
+        e.preventDefault(); h.setPointerCapture(e.pointerId); h.classList.add('dragging'); document.body.classList.add('resizing');
+        const move = ev => { w[k] = apply(k, ev.clientX); };
+        const up = () => { h.classList.remove('dragging'); document.body.classList.remove('resizing'); h.removeEventListener('pointermove', move); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); save(); };
+        h.addEventListener('pointermove', move); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+      });
+      h.addEventListener('dblclick', () => { delete w[k]; apply(k, lim[k][2]); save(); });
+      h.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault();
+        const cur = w[k] || lim[k][2]; w[k] = apply(k, cur + (e.key === 'ArrowRight' ? 20 : -20)); save();
+      });
+    });
+  })();
+
   window.stagedrums = { transport, kit, mixer, get song() { return song; }, get tl() { return tl; }, get editMap() { return editMap; }, setSongEdit,
                         get songs() { return songs; }, nextSong };
 })();

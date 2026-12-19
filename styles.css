@@ -407,3 +407,121 @@ canvas.wvmain { width: 100%; height: 240px; display: block; margin-top: 6px; bor
 .songcol #paneSongs { flex: 1 1 auto; min-height: 0; }
 .mixcol { padding-top: 6px; }
 .mixcol .stems { margin-top: 6px; }
+
+/* ================= 0.63 look: the night stage console =================
+   Near-black panels; amber is what's playing now, cyan is what's next. Chords in a monospace you can read
+   from across the room. Fonts ship with the app (vendor/fonts, SIL Open Font License) so a gig with no
+   internet looks the same as rehearsal. */
+@font-face { font-family: "Inter"; src: url(vendor/fonts/inter.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url(vendor/fonts/space-grotesk.woff2) format("woff2"); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(vendor/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 500 700; font-display: swap; }
+:root {
+  --bg: #0E0F12; --panel: #121418; --panel2: #1A1D22; --panel3: #16181D; --line: #262A31; --edge: #2A2E36;
+  --text: #E9EAEC; --muted: #9BA1AB; --accent: #FFB020; --accent2: #4CC9F0; --now: #FFB020;
+  --ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --head: "Space Grotesk", "Inter", -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --mixW: 330px; --drawerW: 300px;
+}
+html, body { font-family: var(--ui); }
+button { border-color: var(--edge); border-radius: 10px; }
+button:hover { border-color: #3A3F48; }
+button.primary { color: #17130A; }
+button.primary:hover { background: #FFC24D; border-color: #FFC24D; }
+input, select, textarea { border-color: var(--edge); border-radius: 9px; }
+input[type=checkbox] { accent-color: var(--accent); }
+input[type=range] { accent-color: var(--accent); }
+
+/* header */
+.topbar { background: var(--panel); border-bottom-color: var(--line); gap: 14px; }
+.brand { display: flex; align-items: center; gap: 9px; font-family: var(--head); font-weight: 700; font-size: 1.2rem; letter-spacing: -.3px; }
+.nav { background: var(--panel2); border-radius: 11px; padding: 3px; }
+.navbtn { border-radius: 8px; }
+.navbtn.on { background: #2A2E36; border-color: transparent; }
+#btnPlay { min-width: 132px; height: 48px; border-radius: 12px; font-size: 1.08rem; }
+.transport button.icon { width: 44px; height: 44px; padding: 0; }
+.tempo input[type=number] { font-family: var(--mono); }
+.songsbtn { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 12px; font-weight: 600; font-size: .92rem; }
+@media (max-width: 1500px) { .brand { font-size: 1.2rem; } .brand span { display: none; } }
+
+/* layout: the stem mixer is the left column, the stage takes the rest; a handle between them resizes */
+.layout { grid-template-columns: var(--mixW) 8px minmax(0, 1fr); position: relative; }
+.mixcol { background: #101216; border-right: 0; padding: 14px 14px 10px; }
+.resizer { cursor: col-resize; background: transparent; position: relative; touch-action: none; z-index: 5; }
+.resizer::after { content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: var(--line); transition: background .12s; }
+.resizer:hover::after, .resizer.dragging::after, .resizer:focus-visible::after { background: var(--accent); }
+.resizer:focus-visible { outline: none; }
+body.resizing, body.resizing * { cursor: col-resize !important; }
+
+/* the song list: a drawer that slides out from the left edge on hover (or the Songs button) */
+.drawer-edge { position: fixed; left: 0; top: 0; bottom: 0; width: 14px; z-index: 39; }
+.drawer { position: fixed; left: 0; top: 0; bottom: 0; width: var(--drawerW); z-index: 40; padding: 16px 18px 16px 16px;
+  transform: translateX(calc(-100% - 12px)); transition: transform .18s ease, box-shadow .18s ease; border-right: 1px solid var(--line);
+  background: var(--panel); padding-top: max(16px, env(safe-area-inset-top)); }
+.drawer.open { transform: none; box-shadow: 12px 0 40px rgba(0,0,0,.55); }
+.drawer-resizer { position: absolute; top: 0; bottom: 0; right: -4px; width: 8px; }
+@media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
+.sidebar h2, .sidebar h3 { font-family: var(--head); font-size: .8rem; letter-spacing: 1.2px; color: var(--muted); }
+.songlist li { padding: 10px 10px; border-radius: 10px; }
+.songlist li:hover { background: var(--panel2); }
+.songlist li.active { background: rgba(255,176,32,.10); border-color: rgba(255,176,32,.5); }
+.songlist li.active > div:first-child { color: var(--accent); }
+.songlist li > div:first-child { font-weight: 600; }
+.search { background: var(--panel2); border-color: var(--edge); height: 38px; border-radius: 9px; }
+
+/* stems as vertical channel strips */
+.stems { border: 0; padding: 0; }
+.stems.has { display: flex; flex-wrap: wrap; gap: 8px; }
+.stems .stem, .stems .stem.vox { flex: 1 1 46px; min-width: 46px; max-width: 96px; display: grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr auto auto;
+  justify-items: center; align-items: center; gap: 8px 4px; padding: 10px 4px; margin: 0; background: var(--panel3); border: 1px solid var(--line); border-radius: 12px;
+  font-size: .78rem; color: var(--text); }
+.stems .stem > span:first-child { grid-column: 1 / -1; font-weight: 600; font-size: .72rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.stems .stem input[type=range] { grid-column: 1 / -1; writing-mode: vertical-lr; direction: rtl; width: 28px; height: clamp(150px, 34vh, 380px); max-width: none; margin: 0; }
+.stems .stem button { width: 30px; height: 30px; padding: 0; font-size: .72rem; font-weight: 700; border-radius: 7px; background: transparent; color: var(--muted); }
+.stems .stem button.on { background: #E5484D; border-color: #E5484D; color: #fff; }
+.stems .stem button.fxbtn.on { background: var(--accent); border-color: var(--accent); color: #17130A; }
+.stems .stem.vox { border-top: 1px solid var(--line); }
+.stems .stem.vox .voxwhat { grid-column: 1 / -1; font-size: .68rem; max-width: 100%; }
+.stems > button { flex: 1 0 100%; }
+
+/* now bar */
+.nowbar { background: linear-gradient(#14161B, var(--bg)); border-bottom-color: var(--line); padding: 16px 24px; }
+.now-chord { font-family: var(--mono); font-weight: 700; color: var(--accent); font-size: 5.2rem; letter-spacing: -1px; }
+.now-section { font-family: var(--head); color: var(--text); font-size: 1.8rem; }
+.now-next span:first-of-type { color: var(--accent2); }
+.beats .beat { background: #3A3F48; border-color: transparent; }
+.bar-counter { font-family: var(--mono); font-size: .9rem; }
+
+/* section pads and live controls */
+.livebar { background: var(--bg); padding: 12px 20px; }
+.pad { background: var(--panel3); border: 1px solid var(--edge); border-radius: 10px; min-height: 52px; }
+.pad.current { border-color: var(--accent); background: rgba(255,176,32,.12); }
+.pad.current.held { border-color: var(--accent); background: rgba(255,176,32,.22); }
+button.live { height: 52px; border-radius: 10px; background: var(--panel2); }
+#btnGo { border-color: var(--accent2); color: var(--accent2); background: rgba(76,201,240,.12); }
+#btnGo.armed { background: var(--accent2); color: #0E0F12; }
+
+/* chart */
+.chart { padding: 20px 24px 60vh; }
+.section { background: var(--panel); border-color: var(--line); border-radius: 14px; }
+.section.current { border-color: rgba(255,176,32,.55); }
+.section-head { border-bottom-color: var(--line); padding: 10px 16px; }
+.section-head .name { font-family: var(--head); font-size: 1.15rem; }
+.bars { gap: 7px; padding: 14px 16px; }
+.bar { font-family: var(--mono); background: var(--panel2); border-color: var(--edge); border-radius: 9px; }
+.bar.done { opacity: .4; }
+.bar.now { background: var(--accent); border-color: var(--accent); color: #17130A; box-shadow: 0 0 22px rgba(255,176,32,.35); }
+.bar.now .num, .bar.now .chord.on, .bar.now .hold { color: #17130A; }
+.sheet, .lyric { font-family: var(--mono); }
+.sl.now { background: rgba(76,201,240,.08); }
+.chd { font-family: var(--mono); background: var(--panel2); border-color: var(--edge); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .layout > .resizer { display: none; }
+  .mixcol { max-height: 34vh; border-bottom: 1px solid var(--line); }
+  .drawer { width: min(86vw, var(--drawerW)); max-height: none; border-bottom: 0; }
+  .stems .stem input[type=range] { height: 110px; }
+}
+body.perform .layout { grid-template-columns: 1fr; }
+body.perform .layout > .resizer { display: none; }

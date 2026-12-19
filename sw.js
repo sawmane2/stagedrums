@@ -1,5 +1,5 @@
-const CACHE = 'stagedrums-v64';
-const ASSETS = ['./', './index.html', './styles.css', './app.js', './drums.js', './edit.js', './wave-editor.js', './parser.js', './sync.js', './midi.js', './instruments.js', './mixer.js', './mixer-ui.js', './gate-worklet.js', './pitch-worklet.js', './punch-worklet.js', './effects.js', './pitch.js', './chords.js', './keyshift-worker.js', './vendor/soundtouch.js', './manifest.json', './icon.svg', './songs/index.json', './version.json', './kits/index.json'];
+const CACHE = 'stagedrums-v65';
+const ASSETS = ['./', './index.html', './styles.css', './app.js', './drums.js', './edit.js', './wave-editor.js', './parser.js', './sync.js', './midi.js', './instruments.js', './mixer.js', './mixer-ui.js', './gate-worklet.js', './pitch-worklet.js', './punch-worklet.js', './effects.js', './pitch.js', './chords.js', './keyshift-worker.js', './vendor/soundtouch.js', './manifest.json', './icon.svg', './songs/index.json', './version.json', './kits/index.json', './vendor/fonts/inter.woff2', './vendor/fonts/space-grotesk.woff2', './vendor/fonts/jetbrains-mono.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => {
     await c.addAll(ASSETS);

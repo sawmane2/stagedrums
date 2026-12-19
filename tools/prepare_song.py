@@ -18,7 +18,7 @@ usage: prepare_song.py <song-json> <work-dir> [name] [--format flac|mp3-320|mp3-
 """
 import sys, os, re, json, subprocess, glob, numpy as np, soundfile as sf
 
-ROOT = '/home/claude/drum-daw'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRUMSEP = {'bombo': 'kick', 'redoblante': 'snare', 'toms': 'toms', 'platillos': 'cymbals'}
 
 def rms_db(x): return 20 * np.log10(np.sqrt((np.asarray(x) ** 2).mean()) + 1e-12)
@@ -85,7 +85,7 @@ def main():
     # guitar / piano split, using the 6-source model only for the ratios
     six = f'{work}/out/htdemucs_6s/{name}'
     if os.path.exists(six + '/guitar.wav'):
-        run(['python3', '/home/claude/tools/split_other.py', f'{ens}/other.wav', six, f'{work}/split'])
+        run(['python3', f'{ROOT}/tools/split_other.py', f'{ens}/other.wav', six, f'{work}/split'])
         for p in ['guitar', 'piano', 'other']:
             if os.path.exists(f'{work}/split/{p}.wav'): os.replace(f'{work}/split/{p}.wav', f'{ens}/{p}.wav')
     # kit parts — optional: without the DrumSep model the song simply ships the whole drums stem,
