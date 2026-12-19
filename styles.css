@@ -525,3 +525,10 @@ button.live { height: 52px; border-radius: 10px; background: var(--panel2); }
 }
 body.perform .layout { grid-template-columns: 1fr; }
 body.perform .layout > .resizer { display: none; }
+/* lyric view, from the design: the line being sung is marked in cyan and lit white; chords stay amber above it */
+.sheet { font-size: 1.3rem; line-height: 1.32; }
+.sl { padding: 4px 10px; border-radius: 8px; }
+.sl.now { background: rgba(76,201,240,.08); box-shadow: inset 3px 0 0 var(--accent2); }
+.sl.now .sl-tx { color: #fff; font-weight: 700; }
+.sl-ch { color: var(--accent); }
+@media (max-width: 900px) { .sheet { font-size: 1.1rem; } }
