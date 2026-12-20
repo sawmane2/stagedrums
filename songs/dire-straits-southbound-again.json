@@ -13,13 +13,14 @@
    "bars": [
     "A5",
     "A5",
+    "A5",
     "A5"
    ],
    "lyrics": "",
    "sheet": "| A5 | A5 | A5 | A5 |",
    "repeat": 1,
    "sheetBars": [
-    3
+    4
    ],
    "syncStale": true
   },
@@ -33,15 +34,9 @@
     "D",
     "A7",
     "A7",
-    "D",
     "A7",
     "D",
-    "A7",
-    "A7",
-    "G",
     "D",
-    "D",
-    "A7",
     "A7",
     "A7",
     "A7",
@@ -54,12 +49,11 @@
    "sheet": "A7               G                   D                A7\nSouthbound again I don't know if I'm going or leaving home\nA7               D                                    A7\nSouthbound again I don't know if I'm going or leaving home\n                    D\nBoy got to be moving\n                               A7\nSeems like the boy is bound to roam",
    "repeat": 1,
    "sheetBars": [
-    6,
+    5,
     5,
     2,
-    8
-   ],
-   "sheetLead": 1
+    3
+   ]
   },
   {
    "name": "Verse 2",
@@ -68,22 +62,28 @@
    "bars": [
     "A7",
     "G",
+    "D",
+    "A7",
     "A7",
     "A7",
     "D",
-    "G",
-    "G",
     "D",
+    "A7",
+    "A7",
+    "A7",
+    "D",
+    "D",
+    "A7",
     "A7"
    ],
    "lyrics": "Every single time I roll across the rolling River Tyne\nEvery single time I roll across the rolling River Tyne\nI get the same old feeling\nEvery time I'm moving down the line",
    "sheet": "A7                  G               D             A7\nEvery single time I roll across the rolling River Tyne\nA7                  D                             A7\nEvery single time I roll across the rolling River Tyne\n                          D\nI get the same old feeling\n                               A7\nEvery time I'm moving down the line",
    "repeat": 1,
    "sheetBars": [
+    5,
+    5,
     2,
-    3,
-    2,
-    2
+    3
    ]
   },
   {
@@ -92,35 +92,34 @@
    "fill": true,
    "bars": [
     "A7",
-    "A7",
     "G",
     "D",
     "A7",
     "A7",
     "A7",
     "D",
+    "D",
     "A7",
     "A7",
     "A7",
+    "D",
     "D",
     "A7",
     "A7",
     "A5",
     "A5",
     "A5",
-    "A7",
-    "A7",
-    "G"
+    "A5"
    ],
    "lyrics": "",
-   "sheet": "| A7 | A7 | G | D | A7 | A7 |\n| A7 | D | A7 | A7 |\n| A7 | D | A7 | A7 |\n| A5 | A5 | A5 | A5 |",
+   "sheet": "| A7 | G | D | A7 | A7 |\n| A7 | D | D | A7 | A7 |\n| A7 | D | D | A7 | A7 |\n| A5 | A5 | A5 | A5 |",
    "repeat": 1,
    "syncStale": true,
    "sheetBars": [
     5,
     5,
     5,
-    5
+    4
    ]
   },
   {
@@ -133,13 +132,15 @@
     "D",
     "A7",
     "A7",
-    "D",
     "A7",
     "D",
-    "A7",
-    "A7",
-    "G",
     "D",
+    "A7",
+    "A7",
+    "A7",
+    "D",
+    "D",
+    "A7",
     "A7"
    ],
    "lyrics": "Southbound again last night I felt like crying\nSouthbound again last night I felt like crying\nRight now I'm sick of living\nBut I'm going to keep on trying",
@@ -149,7 +150,7 @@
     5,
     5,
     2,
-    1
+    3
    ]
   },
   {
@@ -162,16 +163,14 @@
     "A7",
     "A7",
     "A7",
-    "A7",
-    "A7",
     "A7"
    ],
    "lyrics": "",
-   "sheet": "| A7 | A7 | A7 | A7 |",
+   "sheet": "| A7 | A7 | A7 | A7 | A7 | A7 |",
    "repeat": 1,
    "syncStale": true,
    "sheetBars": [
-    8
+    6
    ]
   },
   {
@@ -189,7 +188,7 @@
    "fade": true
   }
  ],
- "rev": 12,
+ "rev": 13,
  "band": {
   "bass": "roots",
   "keys": "off",
@@ -321,7 +320,7 @@
  "check": {
   "heard": 1.0,
   "notes": [
-   "length interpolated, not measured (no words to go on): Instrumental, Outro"
+   "re-laid 2026-12-19 from the vocal stem: every verse is 15 bars (5 + 5 + 2 + 3), lines sung with a pickup into bars 5, 10, 15, 17 of the song"
   ],
   "on": "2026-09-14",
   "fit": {
