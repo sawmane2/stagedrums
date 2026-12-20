@@ -843,6 +843,13 @@
       const top = this._top(), atTop = fromBar === top, startSec = this._startSec || 0;
       const lead = this.countIn && this.audio ? this.countLead(fromBar) : { bar: fromBar, beats: 0, shift: 0 };
       fromBar = lead.bar; this._lead = lead;
+      // Counted in from the top of a song whose music starts a little before bar 1 (a pickup, or a first
+      // chord the grid placed late): the count ends where the sound starts, and bar 1 follows as on the
+      // record. Dalton plays the count's "1 2 3 4" and expects the song on the next beat — music under the
+      // last click (the 0.63 rule) read as the song starting early (Maybe I'm Amazed, Lord Is It Mine).
+      let gap = 0;
+      if (this.countIn && this.audio && atTop && !lead.beats) { const pu = this.pickup(top); if (pu != null) gap = Math.max(0, this.audio.barTimes[top] - pu); }
+      this._puGap = gap;
       this._bar = this.countIn ? -1 : fromBar; this._step = 0;
       this._nextStepTime = now;
       this._countFrom = fromBar; this._barHits = null; this.queued = null;
@@ -865,7 +872,8 @@
       const leadIn = (this.audio && atTop) ? Math.max(0, bt0 - skip) : 0;
       const into = (this.audio && atTop && !this.countIn) ? Math.max(0, skip - bt0) : 0;   // seconds of bar 1 already gone
       this._skipUntil = this.countIn ? this._countEnd : (into ? now : 0);
-      this._anchor = { bar: fromBar, ctxTime: this.countIn ? now + firstBar - lead.shift : now + leadIn - into, bpm: this.bpm, countIn: this.countIn, barSec: firstBar, countShift: lead.beats };
+      this._anchor = { bar: fromBar, ctxTime: this.countIn ? now + firstBar - lead.shift + gap : now + leadIn - into, bpm: this.bpm, countIn: this.countIn, barSec: firstBar,
+        countShift: lead.beats - (gap ? gap / (firstBar / this.tl.sig.beats) : 0) };   // negative: bar 1 comes that many beats after the count
       if (this.audio) {
         this._aSegs = []; this._aSrc = null; this._aNextBarCtx = now + (this.countIn ? 0 : leadIn - into); this._aPrev = null; this._aSec = null; this._aFill = false; this._fading = false;
         // Starting at the top means starting the recording at the top. The bar grid is measured from
@@ -927,13 +935,14 @@
           return;
         }
         // a count that skips silent beats (countShift) ends that many beats after the chart's bar line
-        const shift = countIn ? Math.max(0, state.countShift || 0) : 0; this._fShift = shift;
+        // negative: the music starts before bar 1, so the count ends on the sound and bar 1 comes that many beats later
+        const shift = countIn ? Math.max(-sig.beats, state.countShift || 0) : 0; this._fShift = shift;
         const start = countIn ? anchorCtxTime + shift * beatSec - barSec : anchorCtxTime;
         this._countEnd = countIn ? start + barSec : 0; this._countDur = barSec;
         let beatsAhead = Math.max(0, Math.ceil((now - start) / beatSec));
         this._fNext = start + beatsAhead * beatSec; this._fBarSec = barSec;
         this._fEnter = false;
-        if (countIn) { if (beatsAhead < sig.beats) { this._fBar = -1; this._fBeat = beatsAhead; } else { this._fBar = state.anchorBar; this._fBeat = beatsAhead - sig.beats + shift; } }
+        if (countIn) { if (beatsAhead < sig.beats) { this._fBar = -1; this._fBeat = beatsAhead; } else { this._fBar = state.anchorBar; this._fBeat = Math.max(0, beatsAhead - sig.beats + shift); } }
         else { this._fBar = state.anchorBar + Math.floor(beatsAhead / sig.beats); this._fBeat = beatsAhead % sig.beats; }
         if (!this._follow || !this._timer) { if (this._timer) clearInterval(this._timer); this._timer = setInterval(() => this._scheduleFollow(), this.tick); }
         this._follow = true; this.playing = true;
@@ -993,7 +1002,8 @@
           this._fire(this.onBar, -1, t);
           const lead = this._lead || { beats: 0, shift: 0 };
           this._countEnd = this._skipUntil = t + dur; this._countDur = dur;
-          this._bar = this._countFrom; this._aNextBarCtx = t + dur - lead.shift;
+          const gap = this._puGap || 0;
+          this._bar = this._countFrom; this._aNextBarCtx = t + dur - lead.shift + gap;
           // A count-in *is* the pickup: you count the band in and the band comes in. So the count ends
           // and the song starts, and whatever sits on the tape in front of bar 1 does not sound under
           // the clicks. Treating that material as a pickup worth playing was wrong — across this
@@ -1008,8 +1018,8 @@
           if (lead.beats && this.audio.songStart > 0) from = Math.max(0, Math.min(from, this.audio.songStart - 0.02));
           // A real pickup (up to a couple of beats of music in front of a bar 1 that is right) plays under the
           // end of the count, so the count lands on the song's "1" instead of cutting its first notes off.
-          else if (this._countFrom === this._top()) { const pu = this.pickup(this._countFrom); if (pu != null) from = Math.min(from, pu); }
-          this._aStart(t + dur - (down - from), from);
+          else if (gap) from = Math.min(from, down - gap);   // the first sound lands on the end of the count
+          this._aStart(t + dur + gap - (down - from), from);
           continue;
         }
         // a bar line is about to pass (within lookahead): decide NOW what starts there, so Hold / +1 / Go / queue
@@ -1072,9 +1082,10 @@
         if (beat === 0 || this._fEnter) this._fire(this.onBar, bar, t);
         this._fEnter = false;
         this.kit.click(t, beat === 0); this._fire(this.onBeat, beat, t, bar);
-        beat++; if (beat >= sig.beats) { this._fEnter = bar < 0; beat = bar < 0 ? (this._fShift || 0) : 0; bar = bar < 0 ? this._countFrom : bar + 1; }
+        let wait = 0;   // beats between the end of the count and bar 1, when the music starts before the bar line
+        beat++; if (beat >= sig.beats) { this._fEnter = bar < 0; if (bar < 0 && (this._fShift || 0) < 0) wait = -this._fShift; beat = bar < 0 ? Math.max(0, this._fShift || 0) : 0; bar = bar < 0 ? this._countFrom : bar + 1; }
         this._fBar = bar; this._fBeat = beat;
-        this._fNext = t + (this._fBarSec || this.secPerBar()) / sig.beats;
+        this._fNext = t + (1 + wait) * (this._fBarSec || this.secPerBar()) / sig.beats;
       }
     }
 
