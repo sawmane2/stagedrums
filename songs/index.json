@@ -6237,7 +6237,7 @@
   "groove": "ballad",
   "feel": "loose",
   "swing": 0.33,
-  "rev": 17,
+  "rev": 18,
   "band": {
    "bass": "whole",
    "keys": "organ",
@@ -6642,7 +6642,7 @@
    "edit": {
     "keep": [
      [
-      10.455,
+      9.12,
       null
      ]
     ]

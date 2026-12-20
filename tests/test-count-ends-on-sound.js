@@ -1,6 +1,6 @@
-// Counted in from the top, the count ends where the record starts making sound. A lead-in before bar 1
-// (a pickup, or a first chord the grid put late) sounds right after the last click, not under it, and
-// bar 1 follows as on the record; the iPad's count ends at the same moment and waits for bar 1.
+// Counted in from the top, a lead-in before bar 1 (a pickup, or a first chord the grid put late) sounds
+// after the last click, not under it, and bar 1 follows as on the record — a whole number of the count's
+// beats after the count, so the band still lands on the pulse. The iPad waits the same beats.
 // Jolene with its bar lines moved 0.9 s later stands in for such a song (music out of silence, ~1.7 beats
 // before bar 1).
 const { chromium, SD_BROWSER } = require('./harness');
@@ -32,10 +32,12 @@ const F = (b, m) => { console.log((b ? 'PASS  ' : 'FAIL  ') + m); if (!b) proces
   F(r.gap > 0.3, `there is a lead-in before bar 1 (${(r.gap / r.beat).toFixed(2)} beats)`);
   // when does the recording's first sound (pickup position) reach the speakers?
   const soundAt = r.segCtx + (r.pu - r.segOff);
-  F(Math.abs(soundAt - r.countEnd) < 0.03, `the first sound lands on the end of the count (${((soundAt - r.countEnd) * 1000).toFixed(0)} ms off)`);
-  F(r.segCtx >= r.countEnd - 0.03, `nothing of the record sounds under the clicks (it starts ${((r.segCtx - r.countEnd) * 1000).toFixed(0)} ms after the count ends)`);
+  const lastClick = r.countEnd - r.beat;
+  F(soundAt > lastClick + 0.5 * r.beat && soundAt < r.countEnd + r.beat, `the first sound comes after the last click, by the next beat (${((soundAt - r.countEnd) / r.beat).toFixed(2)} beats from the count's end)`);
+  const waitBeats = (r.bar1 - r.countEnd) / r.beat;
+  F(Math.abs(waitBeats - Math.round(waitBeats)) < 0.05 && Math.round(waitBeats) >= 1, `bar 1 comes a whole number of the count's beats after it (${waitBeats.toFixed(2)})`);
   const bar1Rec = r.segOff + (r.bar1 - r.segCtx);
   F(Math.abs(bar1Rec - r.bt0) < 0.03, `bar 1 fires on the record's bar 1 (${((bar1Rec - r.bt0) * 1000).toFixed(0)} ms off)`);
-  F(Math.abs(r.anchor.countShift + r.gap / r.beat) < 0.05, `the iPad is told bar 1 comes ${(-r.anchor.countShift).toFixed(2)} beats after its count`);
+  F(Math.abs(r.anchor.countShift - Math.round(r.anchor.countShift)) < 0.01 && r.anchor.countShift < 0, `the iPad is told bar 1 comes ${(-r.anchor.countShift).toFixed(2)} beats after its count`);
   await br.close();
 })();

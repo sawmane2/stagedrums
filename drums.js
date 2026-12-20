@@ -847,9 +847,20 @@
       // chord the grid placed late): the count ends where the sound starts, and bar 1 follows as on the
       // record. Dalton plays the count's "1 2 3 4" and expects the song on the next beat — music under the
       // last click (the 0.63 rule) read as the song starting early (Maybe I'm Amazed, Lord Is It Mine).
-      let gap = 0;
-      if (this.countIn && this.audio && atTop && !lead.beats) { const pu = this.pickup(top); if (pu != null) gap = Math.max(0, this.audio.barTimes[top] - pu); }
-      this._puGap = gap;
+      // The wait after the count is whole beats of the count's pulse, so the band still lands on a beat:
+      // a lead-in within 0.3 of a whole number of beats is that many (a note leaning ahead of the beat sounds
+      // just before it, after the last click), anything else rounds up (Need Your Love So Bad's three
+      // guitar notes on 3&, 4, 4& follow a count that ends on beat 3).
+      let gap = 0, puFrom = null;
+      if (this.countIn && this.audio && atTop && !lead.beats) {
+        const pu = this.pickup(top);
+        if (pu != null) {
+          puFrom = pu;
+          const cb = this.countBar(fromBar) / this.tl.sig.beats, k = Math.max(0, this.audio.barTimes[top] - pu) / cb, r = Math.round(k);
+          gap = (Math.abs(k - r) <= 0.3 ? r : Math.ceil(k)) * cb;
+        }
+      }
+      this._puGap = gap; this._puFrom = puFrom;
       this._bar = this.countIn ? -1 : fromBar; this._step = 0;
       this._nextStepTime = now;
       this._countFrom = fromBar; this._barHits = null; this.queued = null;
@@ -1018,7 +1029,7 @@
           if (lead.beats && this.audio.songStart > 0) from = Math.max(0, Math.min(from, this.audio.songStart - 0.02));
           // A real pickup (up to a couple of beats of music in front of a bar 1 that is right) plays under the
           // end of the count, so the count lands on the song's "1" instead of cutting its first notes off.
-          else if (gap) from = Math.min(from, down - gap);   // the first sound lands on the end of the count
+          else if (this._puFrom != null) from = Math.min(from, this._puFrom);   // the lead-in plays from its first sound
           this._aStart(t + dur + gap - (down - from), from);
           continue;
         }
