@@ -6237,7 +6237,7 @@
   "groove": "ballad",
   "feel": "loose",
   "swing": 0.33,
-  "rev": 16,
+  "rev": 17,
   "band": {
    "bass": "whole",
    "keys": "organ",
@@ -6638,6 +6638,14 @@
     "snare": "local/audio/fleetwood-mac-need-your-love-so-bad/kit/snare.mp3",
     "toms": "local/audio/fleetwood-mac-need-your-love-so-bad/kit/toms.mp3",
     "cymbals": "local/audio/fleetwood-mac-need-your-love-so-bad/kit/cymbals.mp3"
+   },
+   "edit": {
+    "keep": [
+     [
+      10.455,
+      null
+     ]
+    ]
    }
   },
   "check": {
