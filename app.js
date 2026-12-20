@@ -909,6 +909,7 @@
       const beat = Math.floor((pos + 1) * beatsPerBar);
       setBeat(beat);
       $('barCounter').textContent = `Bar — / ${tl.total}`;
+      setWhere(`Count-in · ${Math.min(beatsPerBar, Math.max(1, beat + 1))} of ${beatsPerBar}`);
       return;
     }
     const barIdx = Math.min(tl.total - 1, Math.floor(pos));
@@ -935,6 +936,7 @@
     const barsLeft = editMap ? keptIn(barIdx, sec.end) : sec.end - barIdx;
     $('nextIn').textContent = `in ${barsLeft} bar${barsLeft === 1 ? '' : 's'}`;
     $('barCounter').textContent = `Bar ${barIdx + 1} / ${tl.total}  ·  ${sec.name} ${bar.barInSection + 1}/${sec.count}`;
+    setWhere(whereText(barIdx));
     const [lyr, lyrNext] = lyricForBar(barIdx);
     if ($('nowLyric').textContent !== lyr) $('nowLyric').textContent = lyr;
     if ($('nextLyric').textContent !== lyrNext) $('nextLyric').textContent = lyrNext;
@@ -956,6 +958,39 @@
   function setBeat(beat) {
     if (beat === lastBeat) return; lastBeat = beat;
     $('beats').querySelectorAll('.beat').forEach((d, i) => d.classList.toggle('on', i === beat));
+    flashBeat(beat);
+  }
+
+  // ---------- the big "where am I" line ----------
+  // For the stretches you play without the record in your ears (a muted intro, a guitar-and-voice verse):
+  // section, bar of the section, and which lyric line, in type you can read from the mic, plus the beat
+  // as big numbers and a flash of the whole strip on every beat (stronger on 1).
+  let whereLast = '';
+  function setWhere(t) { if (t !== whereLast) { whereLast = t; $('whereText').textContent = t; } }
+  function whereText(barIdx) {
+    const bar = tl.bars[barIdx], sec = tl.sections[bar.section], secDef = song.sections[bar.section] || {};
+    const n = editMap ? keptIn(sec.start, sec.end) : sec.count;
+    const b = editMap ? keptIn(sec.start, barIdx) + 1 : bar.barInSection + 1;
+    let out = `${sec.name} · bar ${b} of ${n}`;
+    const lines = String(secDef.lyrics || '').split('\n').map(s => s.trim()).filter(Boolean);
+    if (lines.length) {
+      // lyric rows carry how many bars each spans (sheetBars); without them, spread the lines evenly
+      let line = 1; const sb = secDef.sheetBars, lead = +secDef.sheetLead || 0;
+      if (Array.isArray(sb) && sb.length === lines.length) { let acc = lead; sb.forEach((k, i) => { if (bar.barInSection >= acc) line = i + 1; acc += k; }); }
+      else line = Math.min(lines.length, Math.floor(bar.barInSection * lines.length / Math.max(1, secDef.bars.length)) + 1);
+      out += ` · line ${line} of ${lines.length}`;
+    }
+    return out;
+  }
+  let whereBeatsN = 0, flashT = 0;
+  function flashBeat(beat) {
+    const n = tl ? tl.sig.beats : 4, box = $('whereBeats');
+    if (whereBeatsN !== n) { whereBeatsN = n; box.innerHTML = Array.from({ length: n }, (_, i) => `<span>${i + 1}</span>`).join(''); }
+    box.querySelectorAll('span').forEach((s, i) => { s.classList.toggle('on', i === beat); s.classList.toggle('one', i === 0 && beat === 0); });
+    if (beat < 0 || !transport.playing) return;
+    const w = $('where'); w.classList.remove('flash', 'flash1'); void w.offsetWidth;
+    w.classList.add(beat === 0 ? 'flash1' : 'flash');
+    clearTimeout(flashT); flashT = setTimeout(() => w.classList.remove('flash', 'flash1'), 140);
   }
 
   function raf() {

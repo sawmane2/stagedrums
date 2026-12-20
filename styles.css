@@ -567,3 +567,17 @@ body.perform .layout > .resizer { display: none; }
   #btnQuitTop::first-letter { font-size: 1.1rem; }
   .role select#roleSelect { flex-basis: 128px; width: 128px; }
 }
+
+/* the big "where am I" line: section · bar of the section · lyric line, the beat as numbers, a flash on each beat */
+.where { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; flex: 0 0 auto;
+  padding: 8px 16px; margin: 10px 20px 0; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); transition: background-color .12s ease; }
+.where-text { font-family: var(--head); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 2.4rem); line-height: 1.15; letter-spacing: -.3px; }
+.where-beats { display: flex; gap: 6px; font-family: var(--mono); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 2.4rem); line-height: 1; }
+.where-beats span { min-width: 1.5em; padding: 4px 0; text-align: center; border-radius: 8px; color: #4A505A; }
+.where-beats span.on { color: #17130A; background: var(--accent); }
+.where-beats span.on.one { background: var(--accent2); }
+.where.flash { background: #262A31; }
+.where.flash1 { background: rgba(76,201,240,.28); border-color: var(--accent2); }
+body.words .where { margin: 6px 12px 0; padding: 4px 10px; }
+body.words .where-text, body.words .where-beats { font-size: clamp(1.1rem, 2vw, 1.6rem); }
+body.perform .where-text, body.perform .where-beats { font-size: clamp(1.8rem, 4vw, 3.4rem); }
