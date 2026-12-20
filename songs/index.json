@@ -26259,7 +26259,7 @@
     "fade": true
    }
   ],
-  "rev": 11,
+  "rev": 12,
   "band": {
    "bass": "roots",
    "keys": "off",
@@ -26284,7 +26284,7 @@
    "format": "vbr",
    "note": "Demucs ensemble (htdemucs_ft + hdemucs_mmi, time-shift averaged); guitar/piano split from the 6-source model's ratios; kit parts from DrumSep. barTimes and fills measured from the drum stem. local/audio/ is not in git.",
    "barTimes": [
-    3.491,
+    2.815,
     6.891,
     10.462,
     14.291,
