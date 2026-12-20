@@ -7,7 +7,7 @@
  "groove": "ballad",
  "feel": "loose",
  "swing": 0.33,
- "rev": 15,
+ "rev": 16,
  "band": {
   "bass": "whole",
   "keys": "organ",
@@ -245,7 +245,8 @@
    "bass": 1,
    "guitar": 0,
    "other": 1,
-   "vocals": 0
+   "vocals": 0,
+   "drums": 1
   },
   "fade": {
    "out": 10
@@ -401,6 +402,12 @@
    "lufs": -19.6,
    "peak": -3.4,
    "target": -18.0
+  },
+  "kit": {
+   "kick": "local/audio/fleetwood-mac-need-your-love-so-bad/kit/kick.mp3",
+   "snare": "local/audio/fleetwood-mac-need-your-love-so-bad/kit/snare.mp3",
+   "toms": "local/audio/fleetwood-mac-need-your-love-so-bad/kit/toms.mp3",
+   "cymbals": "local/audio/fleetwood-mac-need-your-love-so-bad/kit/cymbals.mp3"
   }
  },
  "check": {
